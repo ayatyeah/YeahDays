@@ -1,16 +1,16 @@
 import NetworkStudyRoutes from '@/components/events/NetworkStudyRoutes';
 import { notFound } from "next/navigation";
-import { EVENT_COURSES } from "@/lib/events/courses";
+import { COURSE_DIRECTORY } from "@/lib/events/courses";
 import Link from "next/link";
 import { findFinalEvent } from "@/lib/events/finals";
 import styles from "../../courses.module.css";
 
 export function generateStaticParams() {
-  return EVENT_COURSES.map(course => ({ courseId: course.id }));
+  return COURSE_DIRECTORY.map(course => ({ courseId: course.id }));
 }
 export default async function CourseEventsPage({ params }: { params: Promise<{ courseId: string }> }) {
   const { courseId } = await params;
-  const course = EVENT_COURSES.find(c => c.id === courseId);
+  const course = COURSE_DIRECTORY.find(c => c.id === courseId);
   if (!course) notFound();
   const book = findFinalEvent(course.eventIds[0]);
   if (!book) notFound();

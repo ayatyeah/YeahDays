@@ -33,11 +33,11 @@ try {
   await login(page, user);
   await go('/app');
   await page.getByRole('button', { name: 'Create my study plan', exact: true }).waitFor();
-  check('five original courses and philosophy available', await page.locator('.p-folder').count() === 6);
+  check('retired courses are absent from the desk', await page.locator('.p-folder:is([data-course="computer-networks"], [data-course="philosophy"])').count() === 0);
   await shot('app-desktop');
   await page.getByRole('button', { name: 'Create my study plan', exact: true }).click();
   await page.locator('#study-goal').fill('Understand cloud storage choices');
-  await page.locator('input[name=course]').first().check();
+  await page.getByLabel('What subject are you studying?').fill('Cloud Computing');
   await page.locator('input[name=mode][value=standard]').check();
   // A failed save must retain input and allow a real retry.
   await page.route('**/api/final-study', route => route.request().method() === 'POST' ? route.fulfill({ status: 503, json: { error: 'unavailable' } }) : route.continue());
@@ -73,7 +73,7 @@ try {
     check('owner diagnostics restricted', (await second.request.get('/api/owner/diagnostics')).status() === 403);
   } finally { await second.close(); }
   await go('/events/all');
-  check('events remain available', await page.locator('.p-event-grid a').count() > 0);
+  check('empty library offers a learning pathway', await page.getByRole('link', { name: 'Create a learning pathway' }).isVisible());
   await shot('events');
   await go('/events/cloud-computing-endterm/notes');
   await page.locator('.g-note-paper').first().waitFor();

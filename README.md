@@ -1,5 +1,7 @@
 # YeahGrind
 
+Тема дипломного проекта: **Development of an Intelligent Social Learning Platform with Personalized Microlearning Pathways, Short-Form Video Generation, and Adaptive Knowledge Assessment**.
+
 Ежедневный план, учебные маршруты и прогресс персонажа. Основной сценарий:
 **Сегодня → следующий шаг → выполнение → результат → продолжение или повторение.**
 

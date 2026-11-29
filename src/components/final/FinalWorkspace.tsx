@@ -2,7 +2,6 @@
 import { useEffect, useState } from 'react';
 import { useSession } from 'next-auth/react';
 import Link from 'next/link';
-import Image from 'next/image';
 import { PHASES, type FinalStudy, type FinalTask, type StudyProfile } from '@/lib/finalStudy';
 import { Icon } from './Brand';
 import { EVENT_COURSES } from '@/lib/events/courses';
@@ -81,8 +80,9 @@ function Setup({ busy, act }: { busy: boolean; act: (action: string, extra?: Rec
   const [profile, setProfile] = useState<StudyProfile>({ goal: '', topic: '', difficulty: '', minutes: 15, mode: 'ai' });
   const [consent, setConsent] = useState(false);
   return <form className="g-setup" onSubmit={e => { e.preventDefault(); void act('create', { profile: { ...profile, difficulty: profile.difficulty.trim() || 'Getting started with this goal' }, consent }); }}>
-    <fieldset className="g-course-choices"><legend>What are we learning?</legend><p>Pick the course you want to make progress in.</p><div>{EVENT_COURSES.map(c => <label key={c.id} data-course={c.id} className={profile.topic === c.title ? 'is-selected' : ''}><input type="radio" name="course" required value={c.title} checked={profile.topic === c.title} onChange={() => setProfile({ ...profile, topic: c.title })}/><span className="g-choice-icon"><Image src={c.logo} width={36} height={36} alt=""/></span><span><strong>{c.title}</strong><small>{c.description}</small></span><span className="g-radio-indicator" aria-hidden="true"><Icon name="check" size={13}/></span></label>)}</div><Link href="/events" className="g-setup-library"><Icon name="book" size={20}/><span>Just need your notes?<strong>Open the course library</strong></span><Icon name="arrow" size={19}/></Link></fieldset>
     <section className="g-plan-builder"><div className="g-builder-heading"><span><Icon name="spark" size={22}/></span><div><h2>A plan that starts with you.</h2><p>A goal and a little time are all you need.</p></div></div>
+      <label htmlFor="study-topic">What subject are you studying?</label>
+      <input id="study-topic" name="topic" required minLength={3} maxLength={120} value={profile.topic} onChange={e => setProfile({ ...profile, topic: e.target.value })} placeholder="e.g. Databases"/>
       <label htmlFor="study-goal">What would you like to understand?</label><input id="study-goal" name="goal" autoComplete="off" required minLength={3} maxLength={240} value={profile.goal} onChange={e => setProfile({ ...profile, goal: e.target.value })} placeholder="e.g. How to choose a research method…"/>
       <label htmlFor="study-difficulty">What feels difficult? <span>Optional</span></label><textarea id="study-difficulty" name="difficulty" autoComplete="off" minLength={3} maxLength={400} rows={2} value={profile.difficulty} onChange={e => setProfile({ ...profile, difficulty: e.target.value })} placeholder="A concept you keep getting stuck on…"/>
       <fieldset className="g-duration"><legend>Make a little time</legend><div>{[5,15,25].map(n => <label key={n}><input type="radio" name="minutes" checked={profile.minutes === n} onChange={() => setProfile({ ...profile, minutes:n })}/><span><Icon name="clock" size={17}/>{n} min</span></label>)}</div></fieldset>

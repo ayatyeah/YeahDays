@@ -79,7 +79,7 @@ export default function NewGoal() {
         <h1>{tx("Чему научимся?")}</h1>
         <p>{tx("ИИ построит карту навыков и разобьёт её на микро-юниты по 2–5 минут. Траектория будет подстраиваться под твои ответы.")}</p>
       </header>
-      <form className="path-card path-stack" onSubmit={submit} aria-busy={busy}>
+      <form className="path-card path-stack path-goal-form" onSubmit={submit} aria-busy={busy}>
         <label className="path-label">{tx("Цель")}<textarea className="path-field" value={goal} onChange={(e) => setGoal(e.target.value)} maxLength={600} placeholder={tx("Например: сдать мидтерм по базам данных — JOIN и GROUP BY")} required />
         </label>
         <label className="path-label">{tx("Предмет ")}<span className="path-muted">{tx("(необязательно)")}</span>

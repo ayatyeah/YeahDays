@@ -128,6 +128,12 @@ textarea.path-field { min-height: 110px; resize: vertical; line-height: 1.5; }
   background: var(--color-surface-2);
 }
 .path-choice button[aria-pressed="true"] { background: var(--color-intelligence); border-color: var(--color-intelligence); color: #fff; }
+.path-goal-form .path-choice button[aria-pressed="true"],
+.path-goal-form .path-btn {
+  background: var(--g-accent);
+  border-color: var(--g-accent);
+  color: var(--g-on-accent);
+}
 .path-error { color: var(--color-strength); font-size: 13px; }
 .path-notice {
   border-radius: 16px;

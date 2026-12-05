@@ -47,3 +47,9 @@
   display:inline-flex;width:auto;min-width:max-content;gap:4px;flex:none;
 }
 .yg .yg-study-shell .g-language-options button {width:auto;min-width:44px;min-height:44px}
+@media(max-width:760px) {
+  .yg .yg-study-shell[data-clean-mode=true] .g-notes-toolbar {
+    display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:8px;
+  }
+  .yg .yg-study-shell[data-clean-mode=true] .g-language-options {justify-self:center}
+}

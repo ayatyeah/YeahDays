@@ -3,8 +3,6 @@ import {
   localHour,
   localDateKey,
   preferredHour,
-  morningMessage,
-  eveningMessage,
 } from "./push";
 
 /** Полдень UTC — удобная опора для проверки часовых поясов. */
@@ -45,51 +43,5 @@ describe("подбор времени напоминания", () => {
   it("не вылезает за разумные границы суток", () => {
     expect(preferredHour([0, 0, 0, 0, 0, 0], 20)).toBeGreaterThanOrEqual(6);
     expect(preferredHour([23, 23, 23, 23, 23], 20)).toBeLessThanOrEqual(23);
-  });
-});
-
-describe("тексты уведомлений", () => {
-  it("утром зовёт к плану, если он уже собран", () => {
-    const m = morningMessage({ doneToday: 0, plannedToday: 3, streak: 4 });
-    expect(m.body).toContain("3");
-    expect(m.url).toBe("/today");
-  });
-
-  it("утром зовёт к колоде, если план пуст", () => {
-    const m = morningMessage({ doneToday: 0, plannedToday: 0, streak: 4 });
-    expect(m.url).toBe("/app");
-    expect(m.body).toContain("4"); // упоминаем стрик как мотивацию
-  });
-
-  it("вечером хвалит, если день уже закрыт", () => {
-    const e = eveningMessage({ doneToday: 2, plannedToday: 3, streak: 5 });
-    expect(e.title).toMatch(/засчитан/i);
-  });
-
-  it("если день закрыт и есть дальняя веха — зовёт к ней", () => {
-    const e = eveningMessage({
-      doneToday: 2,
-      plannedToday: 2,
-      streak: 5,
-      goalShort: "120 XP до «Собранного»",
-    });
-    expect(e.body).toContain("120 XP до «Собранного»");
-    // веха важнее упоминания стрика — не льём обе цифры в одно сообщение
-    expect(e.body).not.toContain("Стрик 5");
-  });
-
-  it("без вехи вечернее сообщение прежнее — про стрик", () => {
-    const e = eveningMessage({ doneToday: 2, plannedToday: 2, streak: 5 });
-    expect(e.body).toContain("Стрик 5");
-  });
-
-  it("вечером предупреждает про стрик, если ничего не сделано", () => {
-    const e = eveningMessage({ doneToday: 0, plannedToday: 1, streak: 7 });
-    expect(e.title).toContain("7");
-  });
-
-  it("новичку без стрика не давит цифрами", () => {
-    const e = eveningMessage({ doneToday: 0, plannedToday: 0, streak: 0 });
-    expect(e.title).not.toMatch(/\d/);
   });
 });

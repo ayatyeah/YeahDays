@@ -1,5 +1,5 @@
 /**
- * Консоль владельца: скрытый вход по логотипу, логин с паролем, выход.
+ * Консоль владельца: скрытый вход (десять нажатий по фону начального экрана), логин с паролем, выход.
  *
  * Дверь спрятана, но не заперта на честное слово: пароль проверяется на
  * сервере, попытки ограничены, кука подписана. Тесты проверяют и то, что
@@ -8,22 +8,22 @@
 
 import { acceptPolicy, check, checkText, newUser, openSection, session, test } from "../harness.mjs";
 
-test("Консоль: десять нажатий по логотипу открывают вход в консоль", async () => {
+test("Консоль: десять нажатий по фону начального экрана открывают вход в консоль", async () => {
   const { browser, page } = await session();
   await page.goto("/login", { waitUntil: "networkidle" });
 
-  const logo = page.locator('img[alt="YeahGrind"]').first();
+  const logo = page.getByTestId("console-door");
   for (let i = 0; i < 10; i++) await logo.tap();
   await page.waitForURL(/\/admin\/login/, { timeout: 15_000 });
   check(true, "после десяти нажатий открылся вход в консоль");
   await browser.close();
 });
 
-test("Консоль: случайные редкие нажатия по логотипу никуда не уводят", async () => {
+test("Консоль: случайные редкие нажатия по фону никуда не уводят", async () => {
   const { browser, page } = await session();
   await page.goto("/login", { waitUntil: "networkidle" });
 
-  const logo = page.locator('img[alt="YeahGrind"]').first();
+  const logo = page.getByTestId("console-door");
   // девять нажатий подряд — мало, а после паузы счёт начинается заново
   for (let i = 0; i < 9; i++) await logo.tap();
   await page.waitForTimeout(1200);

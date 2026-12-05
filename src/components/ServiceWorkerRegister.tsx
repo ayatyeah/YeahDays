@@ -128,7 +128,7 @@ export default function ServiceWorkerRegister() {
 
   // Раздел приложения открыт — значит человек вошёл: просим воркер доложить
   // в кэш оболочку разделов, которую он не мог взять до входа (см. sw.js).
-  const inApp = !isAuthPage && !["/", "/terms", "/privacy", "/forgot-password", "/offline"].includes(pathname) && !pathname.startsWith("/invite/");
+  const inApp = !isAuthPage && !["/", "/forgot-password", "/offline"].includes(pathname);
   useEffect(() => {
     if (!inApp || !("serviceWorker" in navigator) || process.env.NODE_ENV !== "production") return;
     navigator.serviceWorker.ready.then((r) => r.active?.postMessage({ type: "PRECACHE" })).catch(() => {});

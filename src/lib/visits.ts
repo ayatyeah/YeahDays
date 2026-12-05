@@ -13,15 +13,13 @@ import { createHash } from "node:crypto";
 
 /** Разделы, которые считаем. Всё остальное сводится к «other» — в таблицу нельзя записать произвольную строку. */
 const SECTIONS = [
-  "/", "/login", "/register", "/forgot-password", "/terms", "/privacy",
-  "/app", "/today", "/calendar", "/progress", "/account", "/settings", "/manage",
-  "/learn", "/events", "/challenge30", "/shop", "/chat", "/community", "/personalization",
+  "/", "/login", "/register", "/forgot-password", "/onboarding",
+  "/schedule", "/deadlines", "/courses", "/settings", "/profile", "/account",
 ];
 
-/** «/events/research-methods-quiz-1» → «/events»: считаем разделы, а не отдельные страницы. */
+/** «/courses/cp» → «/courses»: считаем разделы, а не отдельные страницы. */
 export function sectionOf(pathname: string): string {
   const clean = "/" + (pathname.split("?")[0].split("/")[1] ?? "");
-  if (pathname.startsWith("/invite/")) return "/invite";
   return SECTIONS.includes(clean) ? clean : "other";
 }
 
@@ -33,10 +31,12 @@ export function visitorHash(day: string, ip: string, userAgent: string): string 
 type VisitRow = { day: string; path: string; views: number };
 type VisitorRow = { day: string; authed: boolean };
 
+/** Названия удалённых разделов оставлены: ими подписаны уже собранные посещения. */
 const SECTION_NAMES: Record<string, string> = {
-  "/": "Лендинг", "/login": "Вход", "/register": "Регистрация", "/forgot-password": "Восстановление пароля",
-  "/terms": "Условия", "/privacy": "Политика", "/app": "Колода", "/today": "Сегодня", "/calendar": "Календарь",
-  "/progress": "Прогресс", "/account": "Профиль", "/settings": "Настройки", "/manage": "Управление",
+  "/": "Главная", "/login": "Вход", "/register": "Регистрация", "/forgot-password": "Восстановление пароля",
+  "/terms": "Условия", "/privacy": "Политика", "/onboarding": "Первый вход", "/schedule": "Расписание",
+  "/deadlines": "Дедлайны", "/courses": "Курсы", "/settings": "Настройки", "/profile": "Профиль", "/account": "Аккаунт",
+  "/app": "Колода", "/today": "Сегодня", "/calendar": "Календарь", "/progress": "Прогресс", "/manage": "Управление",
   "/learn": "Учёба", "/events": "Ивенты", "/challenge30": "Челлендж 30", "/shop": "Магазин", "/chat": "ИИ-помощник",
   "/community": "Сообщество", "/personalization": "Мой ритм", "/invite": "Приглашение", other: "Прочее",
 };

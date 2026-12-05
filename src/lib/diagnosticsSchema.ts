@@ -1,9 +1,9 @@
-const ROUTES = new Set(["/", "/login", "/register", "/forgot-password", "/today", "/app", "/learn", "/settings", "/account", "/calendar", "/progress", "/community", "/events", "/chat", "/api/state", "/api/link", "/api/learning", "/api/learning/subjects", "/api/media", "/api/social", "/api/personalization", "/api/account", "/api/account/lms", "/api/ai/planner", "/api/ai/chat", "/api/auth/session", "/api/auth/csrf", "/api/auth/callback/credentials"]);
+const ROUTES = new Set(["/", "/login", "/register", "/forgot-password", "/onboarding", "/schedule", "/deadlines", "/courses", "/settings", "/profile", "/account", "/api/state", "/api/link", "/api/account", "/api/account/lms", "/api/auth/session", "/api/auth/csrf", "/api/auth/callback/credentials"]);
 export function diagnosticRoute(input: unknown) {
   if (typeof input !== "string") return "/other";
   const path = input.split(/[?#]/, 1)[0];
   if (ROUTES.has(path)) return path;
-  for (const prefix of ["/api/media/", "/api/path/", "/learn/g/", "/learn/s/", "/events/", "/stories/"]) if (path.startsWith(prefix)) return prefix + ":item";
+  for (const prefix of ["/courses/"]) if (path.startsWith(prefix)) return prefix + ":item";
   return "/other";
 }
 export const SIGNAL_KINDS = ["browser_error", "server_error", "sync_failure", "api_error", "api_slow"] as const;

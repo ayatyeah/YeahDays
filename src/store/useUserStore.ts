@@ -21,7 +21,8 @@ import { emptyHistory, type HistorySignals } from "@/lib/recommendation";
 import { levelForXp } from "@/lib/leveling";
 import { categorizeTodo, TODO_PRIORITY_XP } from "@/lib/todoCategory";
 import { addSample } from "@/lib/durations";
-import { ALL_FEATURE_IDS } from "@/lib/features";
+/** Список «Что нового» убран вместе со старым интерфейсом; поле seenFeatures осталось ради совместимости синхронизации. */
+const ALL_FEATURE_IDS: string[] = [];
 import { DEFAULT_NOTIFY, type NotifyPrefs } from "@/lib/notifyPlan";
 
 /* ────────────────────────  Типы  ──────────────────────── */

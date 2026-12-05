@@ -1,9 +1,9 @@
 {
-  "id": "/app",
-  "name": "YeahGrind \u2014 Make learning a practice",
+  "id": "/schedule",
+  "name": "YeahGrind",
   "short_name": "YeahGrind",
-  "description": "Personal study plans, focused practice, course events and visible progress.",
-  "start_url": "/app",
+  "description": "Schedule, deadlines and course materials for AITU students.",
+  "start_url": "/schedule",
   "scope": "/",
   "display": "standalone",
   "display_override": [
@@ -12,8 +12,8 @@
     "browser"
   ],
   "orientation": "portrait",
-  "background_color": "#f6f8fc",
-  "theme_color": "#f6f8fc",
+  "background_color": "#0B0B0D",
+  "theme_color": "#0B0B0D",
   "lang": "en",
   "dir": "ltr",
   "prefer_related_applications": false,
@@ -30,19 +30,19 @@
   ],
   "icons": [
     {
-      "src": "/icon-192-oyu-v5.png",
+      "src": "/icon-192-yg1.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/icon-512-oyu-v5.png",
+      "src": "/icon-512-yg1.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/icon-maskable-512-oyu-v5.png",
+      "src": "/icon-maskable-512-yg1.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
@@ -50,22 +50,22 @@
   ],
   "shortcuts": [
     {
-      "name": "Study plan",
-      "short_name": "Study plan",
-      "description": "Continue your next exercise",
-      "url": "/learn?source=shortcut"
+      "name": "Schedule",
+      "short_name": "Schedule",
+      "description": "Today's classes",
+      "url": "/schedule?source=shortcut"
     },
     {
-      "name": "Events",
-      "short_name": "Events",
-      "description": "Open course notes and revision",
-      "url": "/events?source=shortcut"
+      "name": "Deadlines",
+      "short_name": "Deadlines",
+      "description": "Assignments due from Moodle",
+      "url": "/deadlines?source=shortcut"
     },
     {
-      "name": "Progress",
-      "short_name": "Progress",
-      "description": "Review completed tasks and reflections",
-      "url": "/progress?source=shortcut"
+      "name": "Courses",
+      "short_name": "Courses",
+      "description": "Courses and archive",
+      "url": "/courses?source=shortcut"
     }
   ]
 }

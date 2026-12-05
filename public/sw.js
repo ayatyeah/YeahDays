@@ -15,22 +15,17 @@ const STATIC = "yg-static-lecture-v2";
 const MEDIA = "yg-media-lecture-v2";
 
 const PRECACHE = [
-  "/app",
-  "/today",
-  "/calendar",
-  "/progress",
-  "/account",
+  "/schedule",
+  "/deadlines",
+  "/courses",
+  "/profile",
   "/settings",
-  "/learn",
-  "/events",
+  "/account",
   "/offline",
   "/manifest.webmanifest",
-  "/favicon-oyu-v5.png",
-  "/icon-192-oyu-v5.png",
-  "/logo-oyu-v5.webp",
-  "/characters/slim.webp",
-  "/characters/fit.webp",
-  "/characters/jacked.webp",
+  "/favicon-yg1.png",
+  "/icon-192-yg1.png",
+  "/logo-yg.svg",
 ];
 
 /** Сколько записей держим в рантайм-кэшах, чтобы не съесть квоту устройства. */
@@ -49,7 +44,7 @@ self.addEventListener("install", (event) => {
  * Положить в кэш оболочку приложения — то, чего там ещё нет.
  *
  * Ответ после редиректа не берём. Воркер обычно ставится с витрины, когда
- * человек ещё не вошёл: на /today и остальные разделы сервер отвечает
+ * человек ещё не вошёл: на /schedule и остальные разделы сервер отвечает
  * переадресацией на /login, и раньше под адресом раздела в кэш ложилась
  * страница входа. Стоило сети подтормозить после входа — воркер отдавал её
  * вместо раздела, и человек снова видел форму входа, пока не перезагрузит.
@@ -167,13 +162,12 @@ async function staleWhileRevalidate(request, cacheName) {
  * на белый экран, пока телефон заново поднимает соединение с сервером.
  * Вход проверяет SessionGuard в браузере: копия из кэша сервер минует.
  */
-const INSTANT = new Set(["/app", "/today", "/calendar", "/progress", "/account", "/settings", "/learn", "/events", "/community", "/challenge30", "/chat"]);
-/** Страницы ивентов тоже статичные (контент приходит отдельным чанком), их оболочку — сразу из кэша. */
+const INSTANT = new Set(["/schedule", "/deadlines", "/courses", "/profile", "/settings", "/account"]);
 // Пока сервер выбирал версию (обычная или для исследования), отдавать
 // оболочку из кэша было нельзя — могла открыться чужая версия, и мгновенный
 // запуск выключили. Выбора больше нет (layout всегда mode="normal"), и
 // запуск с ярлыка снова не ждёт сеть.
-const isInstant = (path) => INSTANT.has(path) || /^\/events\/[a-z0-9-]+$/.test(path);
+const isInstant = (path) => INSTANT.has(path);
 
 /** Обновить копию раздела в фоне — к следующему запуску она будет свежей. */
 async function refresh(event, cache, path) {
@@ -229,7 +223,7 @@ async function navigate(event) {
     const cached =
       (await cache.match(event.request)) ||
       (await cache.match(new URL(event.request.url).pathname)) ||
-      (await cache.match("/app"));
+      (await cache.match("/schedule"));
     // Ответ «после редиректа» браузер для перехода по ссылке не примет — такой мог остаться от прежней версии воркера.
     const usable = cached && !cached.redirected ? cached : null;
     return usable || (await cache.match("/offline")) || Response.error();
@@ -246,8 +240,7 @@ self.addEventListener("fetch", (event) => {
   // API никогда не кэшируем: /api/state — это синк аккаунта, и ответ из
   // кэша отдавал устаревший снимок («аккаунт не обновляется» при входе).
   const authPage = url.pathname === "/login" || url.pathname.startsWith("/login/") || url.pathname === "/register";
-  const personalReading = /^\/events\/courses\/computer-networks\/(practice$|theory(?:\/|$)|lectures(?:\/|$))/.test(url.pathname);
-  if (url.pathname.startsWith("/api/") || authPage || personalReading) {
+  if (url.pathname.startsWith("/api/") || authPage) {
     if (request.mode === "navigate") {
       // Preload has already sent this request. Ignoring it replays OAuth's
       // single-use code and Microsoft rejects the second exchange (invalid_grant).
@@ -278,13 +271,6 @@ self.addEventListener("fetch", (event) => {
   // Сборочные ассеты неизменяемы по контракту Next — только кэш.
   if (url.pathname.startsWith("/_next/static/")) {
     event.respondWith(cacheFirst(request, STATIC));
-    return;
-  }
-
-  // Содержимое ивента (app/events-data): в адресе id сборки, файл неизменен —
-  // берём из кэша этой сборки без перепроверки, сеть только в первый раз.
-  if (url.pathname.startsWith("/events-data/")) {
-    event.respondWith(cacheFirst(request, SHELL));
     return;
   }
 
@@ -336,8 +322,8 @@ self.addEventListener("push", (event) => {
   event.waitUntil(
     self.registration.showNotification(title, {
       body: data.body || "",
-      icon: "/icon-192-oyu-v5.png",
-      badge: "/favicon-oyu-v5.png",
+      icon: "/icon-192-yg1.png",
+      badge: "/favicon-yg1.png",
       tag,
       // renotify true осмысленно только с тем же тегом: обновление статуса
       // задачи должно заменять прошлое уведомление, а не копиться стопкой
@@ -347,7 +333,7 @@ self.addEventListener("push", (event) => {
       timestamp: Date.now(),
       actions: actionsFor(data),
       data: {
-        url: data.url || "/app",
+        url: data.url || "/schedule",
         key: tag,
         kind: data.kind || "day",
         taskId: data.taskId || null,
@@ -394,7 +380,7 @@ self.addEventListener("notificationclick", (event) => {
         return;
       }
 
-      const target = data.url || "/app";
+      const target = data.url || "/schedule";
       for (const client of clients) {
         if ("focus" in client) {
           client.navigate?.(target);
@@ -429,7 +415,7 @@ self.addEventListener("periodicsync", (event) => {
   event.waitUntil(
     caches.open(SHELL).then((cache) =>
       Promise.all(
-        ["/app", "/today", "/offline"].map((url) =>
+        ["/schedule", "/deadlines", "/offline"].map((url) =>
           cache.add(new Request(url, { cache: "reload" })).catch(() => {}),
         ),
       ),

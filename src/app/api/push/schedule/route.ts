@@ -85,7 +85,7 @@ export async function POST(req: Request) {
         fireAt: new Date(at),
         title,
         body: str(raw.body, 300) ?? "",
-        url: str(raw.url, 200) ?? "/app",
+        url: str(raw.url, 200) ?? "/schedule",
         kind: str(raw.kind, 16) ?? "task",
         taskId: str(raw.taskId, 64),
       };

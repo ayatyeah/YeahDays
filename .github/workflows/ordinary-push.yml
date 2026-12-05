@@ -12,10 +12,6 @@ jobs:
   ping:
     runs-on: ubuntu-latest
     steps:
-      - name: Morning/evening digest (hourly-ish, cheap to call every run)
-        run: |
-          curl --fail --silent --show-error --max-time 90 -X POST "https://yeahgrind.site/api/push/send" \
-            -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}"
       - name: Scheduled task/todo reminders
         run: |
           curl --fail --silent --show-error --max-time 90 -X POST "https://yeahgrind.site/api/push/dispatch" \

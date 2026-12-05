@@ -47,14 +47,6 @@ const nextConfig: NextConfig = {
     staleTimes: { static: 1800 },
   },
 
-  async redirects() {
-    return ["module", "test"].map(prefix => ({
-      source: `/events/network-final/${prefix}-:set.txt`,
-      destination: `/events/courses/computer-networks/practice/${prefix}-:set`,
-      permanent: false,
-    }));
-  },
-
   async headers() {
     return [
       {
@@ -79,21 +71,18 @@ const nextConfig: NextConfig = {
           { key: "Content-Type", value: "application/manifest+json" },
         ],
       },
-      // Иконки, лого и картинки персонажа: имена файлов стабильные, а
+      // Иконки и лого: имена файлов стабильные, а
       // содержимое меняется раз в полгода — держим в кэше долго, но с
       // фоновой ревалидацией. Перечислены явно, без regex в source:
       // синтаксис шаблонов у Next менялся между мажорами, а простые пути
       // работают одинаково во всех версиях.
       ...[
-        "/icon-192.png",
-        "/icon-512.png",
-        "/icon-maskable-512.png",
-        "/apple-icon.png",
-        "/favicon.png",
-        "/logo.png",
-        "/logo-white.png",
-        "/characters/:path*",
-        "/shots/:path*",
+        "/icon-192-yg1.png",
+        "/icon-512-yg1.png",
+        "/icon-maskable-512-yg1.png",
+        "/apple-icon-yg1.png",
+        "/favicon-yg1.png",
+        "/logo-yg.svg",
       ].map((source) => ({
         source,
         headers: [

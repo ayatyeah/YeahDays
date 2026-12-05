@@ -14,7 +14,7 @@ test("Синхронизация: два офлайн-снимка объеди�
  const first = await session({ user });
  // Use a second authenticated request context without mounting a competing UI poller.
  const second = await first.browser.newContext({ storageState: await first.context.storageState(), baseURL: BASE });
- const page = await second.newPage(); await page.goto('/privacy');
+ const page = await second.newPage(); await page.goto('/login');
  try {
    const base = await read(first.page);
    const a = { ...base.data, updatedAt: 9999999999999, todos: [{ ...task('a'), done: true }, task('b'), task('phone')] };

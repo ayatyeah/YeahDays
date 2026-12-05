@@ -7,7 +7,7 @@ import type { MetadataRoute } from "next";
  */
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: [{ userAgent: "*", allow: ["/$", "/login", "/register", "/terms", "/privacy"], disallow: ["/api/", "/admin", "/oauth/"] }],
+    rules: [{ userAgent: "*", allow: ["/$", "/login", "/register"], disallow: ["/api/", "/admin"] }],
     sitemap: "https://yeahgrind.site/sitemap.xml",
     host: "https://yeahgrind.site",
   };

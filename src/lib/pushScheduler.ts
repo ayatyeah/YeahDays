@@ -8,7 +8,7 @@
  * срабатывает ровно по минутам и не зависит от чужой очереди.
  *
  * Отправка идемпотентна (строка забирается атомарно до отправки, см.
- * pushDispatch.ts и pushDigest.ts), так что внешний крон, если он всё же
+ * pushDispatch.ts), так что внешний крон, если он всё же
  * придёт в ту же минуту, дубля не даст.
  *
  * Выключается переменной PUSH_SCHEDULER=off — например, если сервисов
@@ -37,7 +37,6 @@ export function startPushScheduler() {
   console.log("push scheduler: запущен, прогон раз в минуту");
 
   let running = false;
-  let lastDigestHour = -1;
 
   const tick = async () => {
     // долгий прогон не должен наслаиваться на следующий
@@ -47,12 +46,6 @@ export function startPushScheduler() {
     try {
       const { runDispatch } = await import("@/lib/pushDispatch");
       await runTrackedJob("push-dispatch", () => runDispatch(now));
-      // утро/вечер считаются по часам — хватает одного прогона в час
-      if (now.getUTCHours() !== lastDigestHour) {
-        const { runDigest } = await import("@/lib/pushDigest");
-        const result = await runTrackedJob("push-digest", () => runDigest(now));
-        if (result.ok) lastDigestHour = now.getUTCHours();
-      }
     } catch (e) {
       console.error("push scheduler tick failed:", e);
     } finally {

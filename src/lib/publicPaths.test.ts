@@ -1,9 +1,9 @@
 import { expect, it } from "vitest";
 import { needsLogin } from "./publicPaths";
 
-it("содержимое ивентов (статический JSON) отдаётся без входа, а сами экраны — только после входа", () => {
-  expect(needsLogin("/events-data/cloud-computing-midterm")).toBe(false);
-  expect(needsLogin("/events")).toBe(true);
-  expect(needsLogin("/events/cloud-computing-midterm")).toBe(true);
+it("вход, регистрация и юридические страницы открыты, разделы приложения — только после входа", () => {
   expect(needsLogin("/login")).toBe(false);
+  expect(needsLogin("/register")).toBe(false);
+  expect(needsLogin("/admin/login")).toBe(false);
+  expect(needsLogin("/account")).toBe(true);
 });

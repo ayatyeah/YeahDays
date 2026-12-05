@@ -119,7 +119,7 @@ export function taskNotifications(
 
   const planned = Math.max(0, task.duration) * 60_000;
   const items: NotifyItem[] = [];
-  const base = { url: "/app", kind: "task" as const, taskId: task.id };
+  const base = { url: "/schedule", kind: "task" as const, taskId: task.id };
 
   if (planned >= 20 * 60_000) {
     items.push({
@@ -196,7 +196,7 @@ export function todoNotification(todo: TodoInput): NotifyItem | null {
     body: todo.duration
       ? `${todo.title} · ${humanMinutes(todo.duration)}`
       : todo.title,
-    url: "/today",
+    url: "/deadlines",
     kind: "todo",
   };
 }

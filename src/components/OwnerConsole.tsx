@@ -191,7 +191,7 @@ export default function OwnerConsole({
         </div>
         <div className="flex shrink-0 items-baseline gap-4">
           <Link
-            href="/today"
+            href="/schedule"
             className="text-[15px] text-[var(--color-muted)] transition hover:text-[var(--color-fg)]"
           >
             в приложение →

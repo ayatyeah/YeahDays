@@ -4,17 +4,14 @@ const m = vi.hoisted(() => ({
   prisma: {
     user: { upsert: vi.fn() }, event: { findMany: vi.fn() },
     pushSubscription: { upsert: vi.fn(), delete: vi.fn() },
-    pairingCode: { deleteMany: vi.fn(), create: vi.fn() },
   },
 }));
 vi.mock('@/auth', () => ({ auth: m.auth }));
 vi.mock('@/lib/db', () => ({ prisma: m.prisma }));
 vi.mock('@/lib/anonymousUser', () => ({ resolveAnonymousUserId: m.anonymous }));
 vi.mock('@/lib/push', () => ({ preferredHour: () => 20 }));
-vi.mock('@/lib/apiKey', () => ({ generatePairingCode: () => 'TESTCODE' }));
 vi.mock('@/lib/rateLimit', () => ({ clientIp: () => 'test', rateLimit: () => true }));
 import { POST as subscribe, DELETE as unsubscribe } from './route';
-import { POST as pair } from '../../keys/pair/route';
 
 const request = (body: string, method = 'POST') => new Request('https://test/api', { method, body, headers: { 'content-type': 'application/json' } });
 beforeEach(() => {
@@ -24,9 +21,8 @@ beforeEach(() => {
   m.prisma.pushSubscription.delete.mockResolvedValue({});
 });
 
-describe('pairing and push body validation', () => {
+describe('push body validation', () => {
   it.each(['null', '[]', '"text"', '42', '{', ''])('rejects malformed or non-object body %s without auth or writes', async body => {
-    expect((await pair(request(body))).status).toBe(400);
     expect((await subscribe(request(body))).status).toBe(400);
     expect((await unsubscribe(request(body, 'DELETE'))).status).toBe(400);
     expect(m.auth).not.toHaveBeenCalled();
@@ -35,15 +31,9 @@ describe('pairing and push body validation', () => {
   });
   it('bounds streamed bodies even without a Content-Length header', async () => {
     const oversized = JSON.stringify({ userId: 'x'.repeat(6100) });
-    expect((await pair(request(oversized))).status).toBe(413);
     expect((await subscribe(request(oversized))).status).toBe(413);
     expect((await unsubscribe(request(oversized, 'DELETE'))).status).toBe(413);
     expect(m.auth).not.toHaveBeenCalled();
-  });
-  it('still creates codes for the signed-in account, ignoring a supplied account id', async () => {
-    expect((await pair(request(JSON.stringify({ userId: 'other-account' })))).status).toBe(200);
-    expect(m.prisma.pairingCode.create).toHaveBeenCalledWith({ data: expect.objectContaining({ userId: 'signed-in', code: 'TESTCODE' }) });
-    expect(m.anonymous).not.toHaveBeenCalled();
   });
   it('still subscribes valid payloads and returns validation errors for missing fields', async () => {
     expect((await subscribe(request('{}'))).status).toBe(400);

@@ -5,9 +5,8 @@ vi.mock('./db', () => ({ prisma: {
   pushSubscription: { findMany: m.subs, updateMany: m.digestClaim },
   scheduledNotification: { findMany: m.due, updateMany: m.claim, deleteMany: m.cleanup },
 } }));
-vi.mock('./push', () => ({ pushConfigured: true, sendPush: m.send, localHour: () => 8, localDateKey: () => '2026-11-18', morningMessage: () => ({ title: 'Morning' }), eveningMessage: () => ({ title: 'Evening' }) }));
+vi.mock('./push', () => ({ pushConfigured: true, sendPush: m.send, localHour: () => 8, localDateKey: () => '2026-11-18' }));
 import { runDispatch } from './pushDispatch';
-import { runDigest } from './pushDigest';
 const now = new Date('2026-11-18T08:00:00Z');
 const later = new Date('2026-11-18T08:01:00Z');
 beforeEach(() => { vi.resetAllMocks(); m.users.mockResolvedValue([]); m.cleanup.mockResolvedValue({ count: 0 }); });
@@ -52,45 +51,4 @@ it('does not hot-loop failed notifications while draining a full batch', async (
   expect(await runDispatch(now)).toMatchObject({ failed:25, sent:0 });
   expect(m.send).toHaveBeenCalledTimes(25);
   expect(rows.every(r=>r.sentAt===null)).toBe(true);
-});
-it('releases a failed digest claim and retries without repeating a successful digest', async () => {
-  const row = { id:'device',tzOffset:0,morningHour:8,eveningHour:20,lastSentAt:null as Date|null,lastKind:null as string|null,user:{state:{data:{}}} };
-  m.subs.mockImplementation(async()=>[{...row}]);
-  m.digestClaim.mockImplementation(({where,data})=>{
-    if(row.lastSentAt?.getTime()!==where.lastSentAt?.getTime() || row.lastKind!==where.lastKind)return {count:0};
-    Object.assign(row,data);return {count:1};
-  });
-  m.send.mockResolvedValueOnce('failed').mockResolvedValue('sent');
-  expect(await runDigest(now)).toMatchObject({ok:false,failed:1});
-  expect(row.lastSentAt).toBeNull();
-  expect(await runDigest(later)).toMatchObject({ok:true,sent:1});
-  await runDigest(new Date(later.getTime()+60000));
-  expect(m.send).toHaveBeenCalledTimes(2);
-});
-it('does not erase a newer digest claim when a send fails', async () => {
-  const row = { id:'device',tzOffset:0,morningHour:8,eveningHour:20,lastSentAt:null as Date|null,lastKind:null as string|null,user:{state:{data:{}}} };
-  m.subs.mockImplementation(async()=>[{...row}]);
-  m.digestClaim.mockImplementation(({where,data})=>{
-    if(row.lastSentAt?.getTime()!==where.lastSentAt?.getTime() || row.lastKind!==where.lastKind)return {count:0};
-    Object.assign(row,data);return {count:1};
-  });
-  m.send.mockImplementation(async()=>{row.lastSentAt=later;return 'failed';});
-  await runDigest(now);
-  expect(row.lastSentAt).toEqual(later);
-});
-
-it.each([
-  { dailyGoal: 1, done: 1, expectedSent: 0 },
-  { dailyGoal: 5, done: 3, expectedSent: 1 },
-  { dailyGoal: undefined, done: 1, expectedSent: 1 },
-  { dailyGoal: undefined, done: 2, expectedSent: 0 },
-])('uses daily goal $dailyGoal with $done completed tasks for evening reminders', async ({ dailyGoal, done, expectedSent }) => {
-  m.subs.mockResolvedValue([{ id:'device', tzOffset:0, morningHour:20, eveningHour:8, lastSentAt:null, lastKind:null,
-    user:{state:{data:{dailyGoal,plan:Array.from({length:done},()=>({date:'2026-11-18',completed:true,xp:10}))}}},
-  }]);
-  m.digestClaim.mockResolvedValue({count:1});
-  m.send.mockResolvedValue('sent');
-  expect(await runDigest(now)).toMatchObject({ok:true,sent:expectedSent});
-  expect(m.send).toHaveBeenCalledTimes(expectedSent);
-  expect(m.digestClaim).toHaveBeenCalledTimes(expectedSent);
 });

@@ -11,7 +11,7 @@ export default function RuntimeDiagnostics() {
       const url = new URL(typeof input === "string" ? input : input instanceof URL ? input.href : input.url, location.origin);
       const observe = url.origin === location.origin && url.pathname.startsWith("/api/") && url.pathname !== "/api/diagnostics";
       const method = (init?.method ?? (input instanceof Request ? input.method : "GET")).toUpperCase();
-      const write = url.origin === location.origin && ["POST", "PUT", "PATCH", "DELETE"].includes(method) && ["/api/learning", "/api/learning/subjects", "/api/account", "/api/personalization"].includes(url.pathname);
+      const write = url.origin === location.origin && ["POST", "PUT", "PATCH", "DELETE"].includes(method) && ["/api/account", "/api/account/lms"].includes(url.pathname);
       if (write) useSyncStatus.getState().beginWrite();
       const start = performance.now();
       try {

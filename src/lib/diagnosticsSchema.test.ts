@@ -1,8 +1,8 @@
 import { expect, it } from "vitest";
 import { diagnosticRoute, safeSignal, durationBucket } from "./diagnosticsSchema";
 it("never retains free text, personal paths, query parameters or identifiers", () => {
- const signal = safeSignal({ kind: "browser_error", code: "secret task", route: "/api/media/private-user-id?token=secret", message: "my homework", stack: "private", userId: "123", ip: "1.2.3.4", status: 500, duration: "5-10s" });
- expect(signal).toEqual({ kind: "browser_error", code: "error", route: "/api/media/:item", status: 500, duration: "5-10s" });
+ const signal = safeSignal({ kind: "browser_error", code: "secret task", route: "/courses/private-user-id?token=secret", message: "my homework", stack: "private", userId: "123", ip: "1.2.3.4", status: 500, duration: "5-10s" });
+ expect(signal).toEqual({ kind: "browser_error", code: "error", route: "/courses/:item", status: 500, duration: "5-10s" });
  expect(diagnosticRoute("/private-name-and-email")).toBe("/other");
  expect(diagnosticRoute("/api/state?userId=secret")).toBe("/api/state");
 });

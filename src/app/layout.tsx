@@ -6,6 +6,7 @@ import "./globals.css";
 import "@/components/final/final.css";
 import "@/components/final/studio.css";
 import "@/components/final/prime.css";
+import { ygFonts } from "@/components/yg/fonts";
 import Shell from "@/components/Shell";
 import ServiceWorkerRegister from "@/components/ServiceWorkerRegister";
 import ErrorBoundary from "@/components/ErrorBoundary";
@@ -21,7 +22,7 @@ import "@/components/final/performance.css";
  * зустанд не восстановит значение из localStorage. Ключ и форма записи
  * должны совпадать с persist-конфигом useThemeStore.
  */
-const THEME_INIT_SCRIPT = `(function(){try{var raw=localStorage.getItem('yeahdays-theme');var theme=raw?JSON.parse(raw).state.theme:'light';document.documentElement.setAttribute('data-theme',theme==='dark'?'dark':'light');}catch(e){}})();`;
+const THEME_INIT_SCRIPT = `(function(){try{var raw=localStorage.getItem('yeahdays-theme');var theme=raw?JSON.parse(raw).state.theme:'dark';document.documentElement.setAttribute('data-theme',theme==='dark'?'dark':'light');}catch(e){}})();`;
 
 /**
  * Язык, отличный от русского, переводится на странице уже после отрисовки
@@ -132,16 +133,16 @@ export const metadata: Metadata = {
   // добавленного ярлыка. Новое имя — единственный надёжный сброс.
   icons: {
     icon: [
-      { url: "/favicon-oyu-v5.png", sizes: "64x64", type: "image/png" },
-      { url: "/icon-192-oyu-v5.png", sizes: "192x192", type: "image/png" },
-      { url: "/icon-512-oyu-v5.png", sizes: "512x512", type: "image/png" },
+      { url: "/favicon-yg1.png", sizes: "64x64", type: "image/png" },
+      { url: "/icon-192-yg1.png", sizes: "192x192", type: "image/png" },
+      { url: "/icon-512-yg1.png", sizes: "512x512", type: "image/png" },
     ],
-    apple: "/apple-icon-oyu-v5.png",
+    apple: "/apple-icon-yg1.png",
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f6f8fc",
+  themeColor: "#0B0B0D",
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
@@ -162,7 +163,7 @@ export default async function RootLayout({
   // клиентский рендер этого атрибута расходятся намеренно; это ожидаемо
   // и не патчится React, но без флага заливает консоль лишним варнингом.
   return (
-    <html lang="en" className={`${inter.variable} ${manrope.variable} ${reader.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${ygFonts} ${inter.variable} ${manrope.variable} ${reader.variable}`} suppressHydrationWarning>
       <body>
         {/* eslint-disable-next-line @next/next/no-sync-scripts */}
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT + PERFORMANCE_INIT_SCRIPT }} />

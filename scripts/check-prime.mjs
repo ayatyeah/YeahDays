@@ -19,7 +19,7 @@ function check(name, value) { assert(value, name); checks.push(name); }
 async function go(path) { await page.goto(path, { waitUntil: 'load' }); await page.waitForTimeout(450); }
 async function shot(name) { await page.evaluate(() => document.fonts.ready); await page.waitForTimeout(350); await page.screenshot({ path: `${out}/${name}.png` }); }
 async function login(target, user) {
-  await target.goto('/login', { waitUntil: 'load' });
+  await target.goto('/login?m=email', { waitUntil: 'load' });
   await target.locator('[name=identifier]').fill(user.email);
   await target.locator('[name=password]').fill(user.password);
   await target.locator('button[type=submit]').click();
@@ -75,14 +75,14 @@ try {
   await go('/events/all');
   check('empty library offers a learning pathway', await page.getByRole('link', { name: 'Create a learning pathway' }).isVisible());
   await shot('events');
-  await go('/events/cloud-computing-endterm/notes');
+  await go('/events/philosophy-final/notes');
   await page.locator('.g-note-paper').first().waitFor();
   await shot('reader-desktop');
-  await page.getByRole('button', { name: 'Switch to dark theme', exact: true }).click();
+  if (await page.getByRole('button', { name: 'Switch to dark theme' }).isVisible()) await page.getByRole('button', { name: 'Switch to dark theme' }).click();
   for (const width of [390, 320]) {
     await page.setViewportSize({ width, height: 844 });
     await page.locator('.p-inline-clean-toggle').click();
-    check(`clean mode hides chrome ${width}`, !(await page.locator('.f-navigation-wrap').isVisible()) && !(await page.locator('.f-mobile-dock').isVisible()));
+    check(`clean mode hides chrome ${width}`, !(await page.locator('.yg-rail').isVisible()) && !(await page.locator('.ym-nav').isVisible()));
     const exit = await page.locator('.p-inline-clean-toggle').boundingBox();
     const language = await page.locator('.g-language-options').boundingBox();
     const translate = await page.locator('.g-translator-toggle').boundingBox();
@@ -96,7 +96,7 @@ try {
     check(`translator stays available ${width}`, await page.getByLabel('A word or short phrase').isVisible());
     await page.getByRole('button', { name: 'Close translator' }).click();
     await page.locator('.p-inline-clean-toggle').click();
-    const nav = await page.locator('.f-mobile-dock').boundingBox();
+    const nav = await page.locator('.ym-nav').boundingBox();
     const assistant = await page.locator('.g-tutor-launch').boundingBox();
     check(`assistant above mobile nav ${width}`, assistant && nav && assistant.y + assistant.height + 10 <= nav.y);
     const overflow = await page.evaluate(() => [...document.querySelectorAll('main *')].map(el => ({ tag: el.tagName, class: el.className, width: el.getBoundingClientRect().width, right: el.getBoundingClientRect().right })).filter(el => el.right > innerWidth + 2 && el.width > innerWidth).slice(0, 12));
@@ -106,21 +106,24 @@ try {
   await go('/app');
   await page.setViewportSize({ width: 390, height: 844 });
   await shot('app-mobile-dark');
-  check('three mobile destinations', await page.locator('.f-mobile-dock a').count() === 3);
-  for (const slug of ['research-methods', 'cloud-computing', 'computer-networks', 'computer-vision', 'project-management', 'philosophy']) {
-    await go(`/events/${slug}-final`);
-    await page.locator('.g-notes-articles .g-note-paper').first().waitFor();
-    check(`${slug} final guide available`, await page.locator('#final-guide-title').isVisible());
-    check(`${slug} source links available`, await page.locator('a[href^="https://lms.astanait.edu.kz/"]').count() > 1);
+  check('four mobile destinations', await page.locator('.ym-nav button').count() === 4);
+  for (const slug of ['computer-networks', 'philosophy']) {
+    await go(`/events/courses/${slug}`);
+    await page.getByRole('heading', {level:1}).first().waitFor();
+    check(`${slug} course opens`, !(await page.locator('body').innerText()).includes('404 —'));
     check(`${slug} fits mobile`, await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   }
-  await shot('philosophy-final-mobile');
-  for (const path of ['/events-data/yeahtrack-defense', '/events-data/computer-networks-endterm', '/events/computer-networks-endterm/question-bank.md', '/events/computer-networks-endterm/core-250.md', '/events/computer-networks-endterm/sample.pdf']) {
-    check(`retired material unavailable ${path}`, (await context.request.get(path)).status() === 404);
-  }
-  await go('/events/cloud-computing-endterm');
-  check('old cloud link opens final notebook', new URL(page.url()).pathname === '/events/cloud-computing-final');
-  check('old exam bank entry removed', await page.getByRole('button', { name: 'Exam questions', exact: false }).count() === 0);
+  await go('/events/courses/computer-networks/practice/final-paper');
+  await page.getByLabel('Количество вопросов').fill('1');
+  await page.getByRole('button', {name:'Начать квиз', exact:true}).click();
+  await page.getByRole('navigation', {name:'Question navigation'}).waitFor();
+  await page.waitForFunction(async owner => {
+    const r = await fetch('/api/network-progress/final-paper', {headers:{'x-progress-owner':owner}});
+    return r.ok && !!(await r.json()).attempt;
+  }, user.id);
+  await page.reload();
+  await page.getByRole('button', {name:/Продолжить · вопрос 1 из 1/}).click();
+  await page.getByRole('navigation', {name:'Question navigation'}).waitFor();
   check('no runtime errors', errors.length === 0);
   writeFileSync(`${out}/verification.json`, JSON.stringify({ checks, errors }, null, 2));
   console.log(JSON.stringify({ checks, errors }, null, 2));

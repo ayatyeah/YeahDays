@@ -9,6 +9,7 @@
 export const PUBLIC_PATHS = new Set([
   "/",
   "/versions",
+  "/welcome",
   "/research",
   "/ordinary",
   "/rmt-privacy",

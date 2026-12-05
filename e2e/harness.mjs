@@ -209,7 +209,7 @@ export async function session({ user, engine = process.env.E2E_ENGINE || "webkit
   page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
 
   if (user) {
-    await page.goto("/login", { waitUntil: "networkidle" });
+    await page.goto("/login?m=email", { waitUntil: "networkidle" });
     await page.fill('input[name="identifier"]', user.email);
     await page.fill('input[name="password"]', user.password);
     await page.click('button[type=submit]');

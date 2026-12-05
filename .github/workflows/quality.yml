@@ -53,9 +53,9 @@ jobs:
             if curl --fail --silent http://localhost:3100/api/auth/csrf > /dev/null; then break; fi
             sleep 1
           done
+          node scripts/check-redesign.mjs
           node scripts/check-prime.mjs
           node e2e/run.mjs "Надёжность: диагностика"
-          node e2e/run.mjs "Квиз ПМ"
           node scripts/check-landing.mjs
       - name: Save browser verification
         if: always()

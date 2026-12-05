@@ -17,6 +17,14 @@ const MEDIA = "yg-media-lecture-v2";
 const PRECACHE = [
   "/app",
   "/today",
+  "/schedule",
+  "/deadlines",
+  "/courses",
+  "/workspace",
+  "/profile",
+  "/logo-yg.svg",
+  "/favicon-yg1.png",
+  "/icon-192-yg1.png",
   "/calendar",
   "/progress",
   "/account",
@@ -167,7 +175,7 @@ async function staleWhileRevalidate(request, cacheName) {
  * на белый экран, пока телефон заново поднимает соединение с сервером.
  * Вход проверяет SessionGuard в браузере: копия из кэша сервер минует.
  */
-const INSTANT = new Set(["/app", "/today", "/calendar", "/progress", "/account", "/settings", "/learn", "/events", "/community", "/challenge30", "/chat"]);
+const INSTANT = new Set(["/schedule", "/deadlines", "/courses", "/profile", "/workspace", "/app", "/today", "/calendar", "/progress", "/account", "/settings", "/learn", "/events", "/community", "/challenge30", "/chat"]);
 /** Страницы ивентов тоже статичные (контент приходит отдельным чанком), их оболочку — сразу из кэша. */
 // Пока сервер выбирал версию (обычная или для исследования), отдавать
 // оболочку из кэша было нельзя — могла открыться чужая версия, и мгновенный

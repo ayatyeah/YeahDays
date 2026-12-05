@@ -1,5 +1,6 @@
 'use client';
 
+import { Icon, YgMark } from '@/components/yg/Icon';
 import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
 import { useSession } from 'next-auth/react';
@@ -13,11 +14,11 @@ import s from './study.module.css';
 type Participant = NonNullable<ReturnType<typeof publicResearch>>;
 type Config = { enabled: boolean; contact: string; deleteAt: string };
 const tabs = [
-  { id: 'home', href: '/rmt', label: 'Главная', icon: '◈' },
-  { id: 'today', href: '/rmt/tasks', label: 'Задания', icon: '✓' },
-  { id: 'calendar', href: '/rmt/calendar', label: 'Календарь', icon: '▦' },
-  { id: 'progress', href: '/rmt/progress', label: 'Прогресс', icon: '↗' },
-  { id: 'account', href: '/rmt/account', label: 'Профиль', icon: '○' },
+  { id: 'home', href: '/rmt', label: 'Главная', icon: 'squares-four' },
+  { id: 'today', href: '/rmt/tasks', label: 'Задания', icon: 'list-checks' },
+  { id: 'calendar', href: '/rmt/calendar', label: 'Календарь', icon: 'calendar-dots' },
+  { id: 'progress', href: '/rmt/progress', label: 'Прогресс', icon: 'target' },
+  { id: 'account', href: '/rmt/account', label: 'Профиль', icon: 'user-circle' },
 ];
 const date = (value: string | number | Date) => new Date(value).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', timeZone: 'Asia/Almaty' });
 const minutes = (seconds: number | null) => seconds === null ? '—' : seconds < 60 ? `${Math.round(seconds)} с` : `${Math.round(seconds / 60)} мин`;
@@ -89,7 +90,7 @@ export default function StudyApp({ view }: { view: TabKey }) {
   </article>;
   const feedbackCard = <section className={`${s.card} ${s.feedback}`}><div className={s.eyebrow}>ОБРАТНАЯ СВЯЗЬ</div><h2>Поддержка на следующем шаге</h2><p>{feedback || 'Получите обратную связь, прежде чем продолжить. После завершения задания она появится здесь автоматически.'}</p><button className={s.secondary} disabled={busy || !active} onClick={async () => { setBusy(true); await getFeedback(); setBusy(false); }}>Получить обратную связь <span aria-hidden>↗</span></button>{feedbackError && <p role="alert" className={s.error}>{feedbackError}</p>}</section>;
   return <div className={s.frame} data-study-app>
-    <aside className={s.sidebar}><Link href="/rmt" className={s.brand}><span className={s.brandMark}>Y</span>YeahGrind<span className={s.brandDot}>●</span></Link><p className={s.sideCaption}>Маленькие шаги. Видимый прогресс.</p><nav aria-label="Основная навигация">{tabs.map(tab => <Link key={tab.id} href={tab.href} aria-current={view === tab.id ? 'page' : undefined}><span aria-hidden>{tab.icon}</span>{tab.label}{tab.id === 'today' && !!available.length && <small>{available.length}</small>}</Link>)}</nav><div className={s.sideBottom}><Link href="/app">← Обычное приложение</Link><span className={s.eyebrow}>ВАШ МАРШРУТ</span><strong>4 недели действий</strong><p>Один понятный шаг за раз.</p><Link href="/rmt-privacy">Как мы используем данные ↗</Link></div></aside>
+    <aside className={s.sidebar}><Link href="/rmt" className={s.brand}><YgMark size={34}/>YeahGrind<span className={s.brandDot}>●</span></Link><p className={s.sideCaption}>Маленькие шаги. Видимый прогресс.</p><nav aria-label="Основная навигация">{tabs.map(tab => <Link key={tab.id} href={tab.href} aria-current={view === tab.id ? 'page' : undefined}><Icon name={tab.icon} fill={view === tab.id} style={{width:20,height:20}}/>{tab.label}{tab.id === 'today' && !!available.length && <small>{available.length}</small>}</Link>)}</nav><div className={s.sideBottom}><Link href="/app">← Обычное приложение</Link><span className={s.eyebrow}>ВАШ МАРШРУТ</span><strong>4 недели действий</strong><p>Один понятный шаг за раз.</p><Link href="/rmt-privacy">Как мы используем данные ↗</Link></div></aside>
     <div className={s.workspace}>
       <header className={s.topbar}><Link href="/rmt" className={s.mobileBrand}>YeahGrind<span>●</span></Link><Link href="/app" className={s.breadcrumb}>Обычное приложение</Link><span className={s.breadcrumb}>{tabs.find(t => t.id === view)?.label}</span><div className={s.topRight}>{participant && !participant.withdrawnAt && <span className={s.tag}>Неделя {week} / 4</span>}<Link href="/rmt/account" className={s.avatar} aria-label="Открыть профиль">{session?.user?.name?.slice(0, 1).toUpperCase() || 'Y'}</Link></div></header>
       <main className={s.main}>
@@ -125,6 +126,6 @@ export default function StudyApp({ view }: { view: TabKey }) {
       </main>
       <footer className={s.footer}><Link href="/app">Обычное приложение</Link><span>YeahGrind · маленькие действия каждый день</span><Link href="/rmt-terms">Условия</Link><Link href="/rmt-privacy">Приватность</Link></footer>
     </div>
-    <nav className={s.mobileNav} aria-label="Мобильная навигация">{tabs.map(t => <Link href={t.href} key={t.id} aria-current={view===t.id ? 'page' : undefined}><span aria-hidden>{t.icon}</span>{t.label}</Link>)}</nav>
+    <nav className={s.mobileNav} aria-label="Мобильная навигация">{tabs.map(t => <Link href={t.href} key={t.id} aria-current={view===t.id ? 'page' : undefined}><Icon name={t.icon} fill={view === t.id} style={{width:20,height:20}}/>{t.label}</Link>)}</nav>
   </div>;
 }

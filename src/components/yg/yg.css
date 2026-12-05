@@ -451,7 +451,7 @@
 .ym{position:relative;height:100vh;height:100dvh;overflow:hidden;background:#0B0B0D;color:#EDEDEF;--ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.34,1.56,.64,1);-webkit-tap-highlight-color:transparent}
 .ym-sc{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;scrollbar-width:none}
 .ym-sc::-webkit-scrollbar{display:none}
-.ym-page{min-height:100%;box-sizing:border-box;padding:calc(14px + env(safe-area-inset-top)) 16px calc(120px + env(safe-area-inset-bottom));will-change:transform}
+.ym-page{min-height:100%;box-sizing:border-box;padding:calc(14px + env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) calc(120px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));will-change:transform}
 .ym-page.tab0{animation:ym-tab0 .42s var(--ease) both}.ym-page.tab1{animation:ym-tab1 .42s var(--ease) both}
 .ym-page.push0{animation:ym-push0 .42s var(--ease) both}.ym-page.push1{animation:ym-push1 .42s var(--ease) both}
 .ym-page.pop0{animation:ym-pop0 .42s var(--ease) both}.ym-page.pop1{animation:ym-pop1 .42s var(--ease) both}
@@ -492,6 +492,17 @@
 .ym-chip[aria-pressed=true]>span{color:#5F5F68}
 .ym-chip[aria-pressed=true]>b{color:#0B0B0D}
 .ym-chip.today>span{color:var(--acc)}
+/* полоса дат: зажать и вести, как в нижней навигации */
+.ym-chips{touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;transition:transform .3s var(--ease)}
+.ym-chips.scrub{transform:scale(1.02)}
+.ym-chips.scrub .ym-chip-ind{box-shadow:0 10px 26px -8px rgba(255,255,255,.5)}
+.ym-chips.out .ym-chip-ind{opacity:.35;transition:opacity .2s}
+.ym-chips.scrub .ym-chip[aria-pressed=true]:not(.hov)>b{color:#EDEDEF}
+.ym-chips.scrub .ym-chip[aria-pressed=true]:not(.hov)>span{color:#A1A1AA}
+.ym-chips.scrub .ym-chip.hov>b{color:#0B0B0D}
+.ym-chips.scrub .ym-chip.hov>span{color:#5F5F68}
+.ym-chips.scrub .ym-chip>b{transition:color .15s,transform .25s var(--spring)}
+.ym-chips.scrub .ym-chip.hov>b{transform:translateY(-1px) scale(1.08)}
 .ym-chip.today::after{content:'';position:absolute;bottom:6px;width:4px;height:4px;border-radius:50%;background:var(--acc)}
 .ym-chip-hol{position:absolute;top:4px;right:5px;width:12px;height:12px;color:var(--hc)}
 .ym-chip.hol>b{color:var(--hc)}
@@ -625,7 +636,7 @@
 .ym-srow.wrap .yg-chips{justify-content:flex-start}
 .ym-srow.wrap .yg-set-seg{flex-wrap:wrap}
 /* ---- нижняя панель ---- */
-.ym-nav{position:absolute;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:20;display:grid;grid-template-columns:repeat(4,1fr);height:66px;padding:0 6px;border-radius:26px;background:#141418;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 18px 40px -12px rgba(0,0,0,.8),0 2px 0 rgba(255,255,255,.02) inset;transition:transform .45s var(--ease),opacity .3s;contain:layout paint}
+.ym-nav{position:absolute;left:max(12px, env(safe-area-inset-left));right:max(12px, env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom));z-index:20;display:grid;grid-template-columns:repeat(4,1fr);height:66px;padding:0 6px;border-radius:26px;background:#141418;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 18px 40px -12px rgba(0,0,0,.8),0 2px 0 rgba(255,255,255,.02) inset;transition:transform .45s var(--ease),opacity .3s;contain:layout paint}
 .ym-nav.hide{transform:translateY(calc(100% + 24px));opacity:0}
 .ym-nav{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .ym-nav.scrub{transform:scale(1.03)}

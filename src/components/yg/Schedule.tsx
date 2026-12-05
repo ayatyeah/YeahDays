@@ -222,6 +222,83 @@ function Skeleton() {
 
 /* ================= Телефон ================= */
 
+const vib = (p: number | number[]) => { try { navigator.vibrate?.(p); } catch { /* вибрации нет */ } };
+
+/**
+ * Полоса дат, как нижняя навигация: зажми дату (или сразу веди пальцем вбок),
+ * плашка едет за пальцем, отпусти — откроется этот день. Палец далеко вверх
+ * или вниз — отмена.
+ */
+function useDayScrub(day: number, pick: (d: number) => void) {
+  const ref = useRef<HTMLDivElement>(null);
+  const dayRef = useRef(day), pickRef = useRef(pick);
+  useEffect(() => { dayRef.current = day; pickRef.current = pick; });
+  useEffect(() => {
+    const box = ref.current;
+    if (!box) return;
+    const N = 6;
+    let s: { id: number; x0: number; y0: number; i: number; on: boolean; out: boolean; t?: number } | null = null;
+    let suppress = 0;
+    const ind = () => box.querySelector<HTMLElement>(".ym-chip-ind")!;
+    const chips = () => box.querySelectorAll<HTMLElement>(".ym-chip");
+    const geo = () => { const r = box.getBoundingClientRect(); return { r, w: (r.width - 8 - 4 * (N - 1)) / N }; };
+    const hover = (i: number) => { if (!s || s.i === i) return; s.i = i; chips().forEach((c, j) => c.classList.toggle("hov", j === i)); vib(6); };
+    const move = (x: number) => {
+      const { r, w } = geo();
+      const px = Math.max(0, Math.min((w + 4) * (N - 1), x - r.left - 4 - w / 2));
+      ind().style.transform = `translateX(${px.toFixed(1)}px)`;
+      hover(Math.max(0, Math.min(N - 1, Math.floor((x - r.left - 4) / (w + 4)))));
+    };
+    const start = (x: number) => { if (!s) return; s.on = true; box.classList.add("scrub"); ind().style.transition = "none"; try { box.setPointerCapture(s.id); } catch { /* ignore */ } vib(12); move(x); };
+    const end = (cancel: boolean) => {
+      if (!s) return; clearTimeout(s.t);
+      const was = s.on, i = s.i, out = s.out; s = null;
+      if (!was) return;
+      suppress = performance.now();
+      box.classList.remove("scrub", "out"); chips().forEach((c) => c.classList.remove("hov"));
+      const el = ind();
+      // плашка доезжает до выбранного дня пружиной (как обычное нажатие)
+      requestAnimationFrame(() => { el.style.transition = ""; el.style.transform = ""; });
+      if (!cancel && !out && i >= 0 && i !== dayRef.current) pickRef.current(i);
+    };
+    const down = (e: PointerEvent) => {
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      const x = e.clientX;
+      s = { id: e.pointerId, x0: e.clientX, y0: e.clientY, i: -1, on: false, out: false };
+      s.t = window.setTimeout(() => { if (s && !s.on) start(x); }, 260);
+    };
+    const mv = (e: PointerEvent) => {
+      if (!s || e.pointerId !== s.id) return;
+      const dx = e.clientX - s.x0, dy = e.clientY - s.y0;
+      if (!s.on) {
+        if (Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy)) { clearTimeout(s.t); start(e.clientX); }
+        else if (Math.abs(dy) > 14) { clearTimeout(s.t); s = null; }
+        return;
+      }
+      e.stopPropagation();
+      const out = Math.abs(dy) > 70;
+      if (out !== s.out) { s.out = out; box.classList.toggle("out", out); if (!out) vib(6); }
+      move(e.clientX);
+    };
+    const up = () => end(false), cancel = () => end(true);
+    const click = (e: Event) => { if (suppress && performance.now() - suppress < 350) { e.stopPropagation(); e.preventDefault(); } };
+    const menu = (e: Event) => e.preventDefault();
+    box.addEventListener("pointerdown", down);
+    box.addEventListener("pointermove", mv);
+    box.addEventListener("pointerup", up);
+    box.addEventListener("pointercancel", cancel);
+    box.addEventListener("click", click, true);
+    box.addEventListener("contextmenu", menu);
+    return () => {
+      clearTimeout(s?.t);
+      box.removeEventListener("pointerdown", down); box.removeEventListener("pointermove", mv);
+      box.removeEventListener("pointerup", up); box.removeEventListener("pointercancel", cancel);
+      box.removeEventListener("click", click, true); box.removeEventListener("contextmenu", menu);
+    };
+  }, []);
+  return ref;
+}
+
 function MobileSchedule() {
   const w = useWeek();
   const { openClass, loading, zones } = useYg();
@@ -237,6 +314,7 @@ function MobileSchedule() {
     window.addEventListener("yg-retap", f);
     return () => window.removeEventListener("yg-retap", f);
   });
+  const chipsRef = useDayScrub(sel.d, pick);
   const d = sel.d;
   const date = w.dateOf(d);
   const isToday = d === w.today;
@@ -247,7 +325,7 @@ function MobileSchedule() {
   const hol = w.holOf(d);
   return <>
     <header className="ym-hd"><div><h1>{title}</h1><p>{sub}</p></div></header>
-    <div className="ym-chips" style={{ ["--di" as string]: d }}>
+    <div className="ym-chips" ref={chipsRef} style={{ ["--di" as string]: d }}>
       <span className="ym-chip-ind" aria-hidden="true" />
       {DAYS.map((label, i) => {
         const h = w.holOf(i);

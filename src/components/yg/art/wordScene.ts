@@ -43,7 +43,8 @@ export function createWordScene(el: HTMLCanvasElement, o: WordSceneOpts): (() =>
     { s: SPARK, ax: 0.5, ay: 0.05, R: 10, a: 0.2 }, { s: SPARK, ax: 0.93, ay: 0.46, R: 12, a: 0.3 }, { s: SPARK, ax: 0.07, ay: 0.5, R: 10, a: 0 }, { s: SPARK, ax: 0.5, ay: 0.95, R: 11, a: 0.2 },
   ];
   const reduce = o.reduce, ornA = o.ornA ?? 1;
-  let LAY = DESK, mob = false, sc = 1, cols = 0, rows = 0;
+  let LAY = DESK, mob = false, sc = 1, cols = 0, rows = 0, cw = 7;
+  let dots: [number, number][] = [];
   let orn: { px: number; py: number }[] = [];
   let word: { fs: number; cy: number; letters: [string, number][]; left0: number } | null = null;
   let mouse: { x: number; y: number } | null = null;
@@ -52,7 +53,10 @@ export function createWordScene(el: HTMLCanvasElement, o: WordSceneOpts): (() =>
     if (!c2.setup()) return;
     const { W, H } = c2;
     ctx.font = "500 11px " + o.mono;
-    cols = Math.ceil(W / (ctx.measureText("M").width || 7)); rows = Math.ceil(H / 14);
+    cw = ctx.measureText("M").width || 7;
+    cols = Math.ceil(W / cw); rows = Math.ceil(H / 14);
+    dots = [];
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) if (hash(c * 7 + 3, r * 13 + 1) < 0.004) dots.push([c, r]);
     sc = Math.max(0.5, Math.min(1.25, Math.min(W / 1440, H / 900)));
     mob = W < 600; LAY = mob ? MOB : DESK;
     ctx.save(); ctx.font = "800 100px " + o.sans;
@@ -83,15 +87,7 @@ export function createWordScene(el: HTMLCanvasElement, o: WordSceneOpts): (() =>
     const t = (now - t0) / 1000, T = reduce ? 99 : t;
     const dt = ot < 0 ? 0 : Math.min(0.1, t - ot); ot = t;
     const mx = mouse ? mouse.x : -9999, my = mouse ? mouse.y : -9999, sway = reduce ? 0 : 1;
-    c2.paint(reduce ? 3 : t, o.tone, o.wordBase ?? "#EDEDEF", o.tone, mx, my, reduce ? "r" : String(Math.floor(t * 12)));
-    ctx.clearRect(0, 0, W, H);
-    const bigR = Math.max(W, H) * 0.42;
-    c2.layer((m) => c2.put(m, ROSETTE, W * 0.9, H * 1.04, 0.15 + (reduce ? 0 : t * 0.012), bigR), 0.09 * clamp01((T - 0.2) / 1.8), "accent");
-    // мерцающие точки
-    const tw = Math.floor(t * 1.5);
-    ctx.fillStyle = "rgba(200,203,212,0.18)"; ctx.font = "500 11px " + o.mono; ctx.textBaseline = "top";
-    for (let r = 0; r < rows; r++) { let lD = "", hD = false; for (let c = 0; c < cols; c++) { if (hash(c * 7 + 3, r * 13 + 1) < 0.004 && hash(c + tw, r) < 0.75) { lD += "."; hD = true; } else lD += " "; } if (hD) ctx.fillText(lD, 0, r * 14); }
-    // слово
+    // слово и сбои
     let bands: { y: number; h: number; dx: number }[] | undefined;
     const w = word;
     if (o.glitch && !reduce) {
@@ -103,15 +99,21 @@ export function createWordScene(el: HTMLCanvasElement, o: WordSceneOpts): (() =>
     }
     let wa = 1;
     if (o.flicker && !reduce) { const ph = t % 3.4; if ((ph > 2.6 && ph < 2.68) || (ph > 2.76 && ph < 2.82) || (ph > 2.9 && ph < 3.05)) wa = 0.22; }
-    const wordFn = (ox: number, oy: number) => (m: CanvasRenderingContext2D) => {
-      m.font = "800 " + w.fs + "px " + o.sans; m.textBaseline = "middle";
-      m.translate(w.left0, w.cy);
-      w.letters.forEach((L, i) => { const e = easeOut((T - 0.3 - i * 0.09) / 0.7); if (e <= 0) return; m.globalAlpha = e; m.fillText(L[0], L[1] - w.left0 + ox, oy + (1 - e) * 22 * sc); });
-    };
     const off = Math.max(4, w.fs * 0.03);
-    c2.layer(wordFn(off, off * 1.15), 0.6 * wa, "accent", bands);
-    c2.layer(wordFn(0, 0), wa, "light", bands);
-    // орнаменты
+    c2.paint(reduce ? 3 : t, o.tone, o.wordBase ?? "#EDEDEF", o.tone, mx, my, [w.cy - w.fs * 0.62, w.cy + w.fs * 0.62 + off * 1.2], reduce);
+    ctx.clearRect(0, 0, W, H);
+    // мерцающие точки (клетки выбраны заранее)
+    const tw = Math.floor(t * 1.5);
+    ctx.fillStyle = "rgba(200,203,212,0.18)"; ctx.font = "500 11px " + o.mono; ctx.textBaseline = "top";
+    for (const [c, r] of dots) if (hash(c + tw, r) < 0.75) ctx.fillText(".", c * cw, r * 14);
+    const letters = (m: CanvasRenderingContext2D, ox: number, oy: number, a: number) => {
+      m.save(); m.font = "800 " + w.fs + "px " + o.sans; m.textBaseline = "middle";
+      m.translate(w.left0, w.cy);
+      w.letters.forEach((L, i) => { const e = easeOut((T - 0.3 - i * 0.09) / 0.7); if (e <= 0) return; m.globalAlpha = e * a; m.fillText(L[0], L[1] - w.left0 + ox, oy + (1 - e) * 22 * sc); });
+      m.restore();
+    };
+    // Акцентная фактура одним проходом: орнаменты и тень слова.
+    // Во время сбоя тень идёт отдельным слоем — полосы сдвигают только слово.
     c2.layer((m) => {
       for (let i = 0; i < LAY.length; i++) {
         const q = LAY[i], st = orn[i];
@@ -126,12 +128,17 @@ export function createWordScene(el: HTMLCanvasElement, o: WordSceneOpts): (() =>
           const damp = 1 - Math.min(1, 1.4 * dt); st.px *= damp; st.py *= damp;
         }
         const a = q.a + (1 - e) * 1.6 * (i % 2 ? 1 : -1) + sway * Math.sin(t * 0.21 + i) * 0.06;
+        m.globalAlpha = ornA;
         c2.put(m, q.s, x + st.px, y + st.py, a, q.R * (mob ? 1 : sc) * (0.5 + 0.5 * e));
       }
-    }, ornA, "accent");
+      if (!bands) letters(m, off, off * 1.15, 0.6 * wa);
+    }, 1, "accent");
+    if (bands) c2.layer((m) => letters(m, off, off * 1.15, 1), 0.6 * wa, "accent", bands);
+    c2.layer((m) => letters(m, 0, 0, 1), wa, "light", bands);
   };
   let raf = 0, lastF = 0;
-  const loop = (now: number) => { raf = requestAnimationFrame(loop); if (now - lastF < 33) return; lastF = now; draw(now); };
+  // 60 кадров; на экранах 120 Гц — каждый второй кадр браузера.
+  const loop = (now: number) => { raf = requestAnimationFrame(loop); if (now - lastF < 15) return; lastF = now; draw(now); };
   if (reduce) { draw(performance.now()); document.fonts?.ready.then(() => { if (alive) draw(performance.now()); }); }
   else raf = requestAnimationFrame(loop);
   return () => { alive = false; cancelAnimationFrame(raf); window.removeEventListener("resize", setup); window.removeEventListener("pointermove", onMove); };

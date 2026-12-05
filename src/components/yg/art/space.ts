@@ -87,14 +87,16 @@ export function createSpace(el: HTMLCanvasElement, o: { from: Vec; to: Vec; intr
     dim += (dimT - dim) * Math.min(1, dt * 1.6);
     const ex = cam.x + par.x, ey = cam.y + par.y;
     const acc = o.accent();
-    c2.paint(reduce ? 3 : t, acc, "#EDEDEF", acc, mouse ? mouse.x : -9999, mouse ? mouse.y : -9999, acc + (reduce ? "r" : Math.floor(t * 12)));
+    // Слово YEAHGRIND: вперёд — пролетаем сквозь него, назад — выплывает из-за спины.
+    const zr = WZ - cam.z;
+    const ws = zr > NEAR ? WZ / zr : 0, wk = zr > NEAR ? f / zr : 0;
+    const wx = cx - ex * wk, wyS = cy + (word.wy - ey) * wk;
+    const wa = zr > NEAR ? clamp01((zr - NEAR) / 0.55) * clamp01((4.5 - zr) / 1.5) * dim : 0;
+    const half = word.fs0 * ws * 0.62;
+    c2.paint(reduce ? 3 : t, acc, "#EDEDEF", acc, mouse ? mouse.x : -9999, mouse ? mouse.y : -9999, wa > 0.01 ? [wyS - half, wyS + half + 8 * ws] : null, reduce);
     ctx.clearRect(0, 0, W, H);
 
-    // 1. Дальний цветок почти не смещается — от этого и чувство глубины.
-    const big = Math.max(W, H) * 0.62;
-    c2.layer((m) => c2.put(m, ROSETTE, cx - par.x * 60 - cam.x * 30, cy - par.y * 60 - cam.y * 30, t * 0.015, big), 0.05 * clamp01((T - 0.2) / 1.5) * dim, "accent");
-
-    // 2. Звёзды-символы; на скорости тянутся штрихами по направлению полёта.
+    // 1. Звёзды-символы; на скорости тянутся штрихами по направлению полёта.
     ctx.font = "500 11px " + o.mono; ctx.textBaseline = "middle"; ctx.textAlign = "center";
     for (const s of stars) {
       const z = (((s.z - cam.z) % D) + D) % D + NEAR, rx = wrap(s.x - ex, XR * 1.3), ry = wrap(s.y - ey, YR * 1.3), k = f / z;
@@ -110,38 +112,35 @@ export function createSpace(el: HTMLCanvasElement, o: { from: Vec; to: Vec; intr
     }
     ctx.textAlign = "start"; ctx.textBaseline = "top";
 
-    // 3. YEAHGRIND: вперёд — пролетаем сквозь него, назад — выплывает из-за спины.
-    const zr = WZ - cam.z;
-    if (zr > NEAR) {
-      const s = WZ / zr, k = f / zr, wx = cx - ex * k, wyS = cy + (word.wy - ey) * k;
-      const wa = clamp01((zr - NEAR) / 0.55) * clamp01((4.5 - zr) / 1.5) * dim;
-      const w = word;
-      if (wa > 0.01) {
-        const wf = (ox: number, oy: number) => (m: CanvasRenderingContext2D) => {
-          m.translate(wx, wyS); m.scale(s, s);
-          m.font = "800 " + w.fs0 + "px " + o.sans; m.textBaseline = "middle";
-          w.letters.forEach((L, i) => { const e = easeOut((T - 0.5 - i * 0.08) / 0.7); if (e <= 0) return; m.globalAlpha = e; m.fillText(L[0], L[1] + ox, oy + (1 - e) * 22); });
-        };
-        c2.layer(wf(5, 6), 0.55 * wa, "accent");
-        c2.layer(wf(0, 0), wa, "light");
-      }
-    }
+    const w = word;
+    const letters = (m: CanvasRenderingContext2D, ox: number, oy: number, a: number) => {
+      m.save(); m.translate(wx, wyS); m.scale(ws, ws);
+      m.font = "800 " + w.fs0 + "px " + o.sans; m.textBaseline = "middle";
+      w.letters.forEach((L, i) => { const e = easeOut((T - 0.5 - i * 0.08) / 0.7); if (e <= 0) return; m.globalAlpha = e * a; m.fillText(L[0], L[1] + ox, oy + (1 - e) * 22); });
+      m.restore();
+    };
 
-    // 4. Орнаменты от дальних к ближним; у центральной оси приглушены, чтобы не спорить с формой.
+    // 2. Всё акцентной фактурой — одним проходом: орнаменты от дальних к ближним и тень слова.
     const list = objs.map((p) => ({ p, z: (((p.z - cam.z) % D) + D) % D + NEAR, rx: wrap(p.x - ex, XR), ry: wrap(p.y - ey, YR) })).sort((a, b) => b.z - a.z);
     c2.layer((m) => {
       for (const it of list) {
         const k = f / it.z, x = cx + it.rx * k, y = cy + it.ry * k, R = it.p.r * k;
         if (x + R < 0 || x - R > W || y + R < 0 || y - R > H) continue;
+        // у центральной оси приглушены, чтобы не спорить с формой
         const q = Math.max(Math.abs(it.rx) / 0.55, Math.abs(it.ry) / 0.6), cf = 0.3 + 0.7 * clamp01((q - 0.5) / 0.6);
-        m.globalAlpha = clamp01((D - it.z) / 0.9) * clamp01((it.z - NEAR) / 0.4) * (0.28 + 0.72 * (1 - it.z / D)) * cf;
+        m.globalAlpha = clamp01((D - it.z) / 0.9) * clamp01((it.z - NEAR) / 0.4) * (0.28 + 0.72 * (1 - it.z / D)) * cf * dim;
         c2.put(m, it.p.s, x, y, it.p.a + t * it.p.spin, R);
       }
-    }, dim, "accent");
+      if (wa > 0.01) letters(m, 5, 6, 0.55 * wa);
+    }, 1, "accent");
+
+    // 3. Само слово — светлой фактурой.
+    if (wa > 0.01) c2.layer((m) => letters(m, 0, 0, 1), wa, "light");
   };
 
   let raf = 0, lastF = 0;
-  const loop = (now: number) => { raf = requestAnimationFrame(loop); if (now - lastF < 33) return; lastF = now; draw(now); };
+  // 60 кадров; на экранах 120 Гц — каждый второй кадр браузера.
+  const loop = (now: number) => { raf = requestAnimationFrame(loop); if (now - lastF < 15) return; lastF = now; draw(now); };
   if (reduce) {
     // Без анимаций: кадр перерисовывается только когда что-то меняется.
     const redraw = () => { if (alive) draw(performance.now()); };

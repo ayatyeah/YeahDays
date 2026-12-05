@@ -79,8 +79,13 @@ export interface Canvas2 {
   ctx: CanvasRenderingContext2D;
   /** пересчитать размеры (resize, загрузка шрифтов) */
   setup: () => boolean;
-  /** обновить фактуры: раз в ~80 мс, у курсора символы перебираются быстрее */
-  paint: (t: number, base: string, wordBase: string, glintA: string, mx: number, my: number, key: string) => void;
+  /**
+   * Обновить фактуры. Вызывается каждый кадр и перерисовывает лишь полосу строк
+   * (каждая строка обновляется ~12 раз в секунду): работа размазана по кадрам,
+   * без всплесков. light — строки светлой фактуры (где сейчас слово); null — не нужна.
+   * all — перерисовать всё сразу (первый кадр, режим без анимаций).
+   */
+  paint: (t: number, base: string, wordBase: string, glintA: string, mx: number, my: number, light: [number, number] | null, all?: boolean) => void;
   /** слой: fn рисует силуэты в маску m, затем фактура → основной холст */
   layer: (fn: (m: CanvasRenderingContext2D) => void, alpha: number, tex: "accent" | "light", bands?: { y: number; h: number; dx: number }[]) => void;
   put: (m: CanvasRenderingContext2D, s: Shape, x: number, y: number, a: number, r: number) => void;
@@ -92,7 +97,10 @@ export function canvas2(el: HTMLCanvasElement, mono: string): Canvas2 | null {
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   const TEX_FONT = "600 9px " + mono, TH = 10, SET = "@#%&*+@#$%";
   let mc: HTMLCanvasElement | null = null, m: CanvasRenderingContext2D | null = null;
-  let texA: HTMLCanvasElement | null = null, texL: HTMLCanvasElement | null = null, texKey = "";
+  let texA: HTMLCanvasElement | null = null, texL: HTMLCanvasElement | null = null;
+  // строк за кадр: при 60 кадрах каждая строка обновляется ~12 раз в секунду
+  const SLICES = 5;
+  let curA = 0, curL = 0, fresh = true;
   let tcw = 5.4, tCols = 0, tRows = 0, seed = new Float32Array(0);
   const api: Canvas2 = {
     W: 0, H: 0, dpr, ctx,
@@ -108,20 +116,22 @@ export function canvas2(el: HTMLCanvasElement, mono: string): Canvas2 | null {
       tCols = Math.ceil(api.W / tcw); tRows = Math.ceil(api.H / TH);
       seed = new Float32Array(tCols * tRows);
       for (let r = 0; r < tRows; r++) for (let c = 0; c < tCols; c++) seed[r * tCols + c] = hash(c * 3 + 1, r * 5 + 2);
-      texKey = "";
+      curA = 0; curL = 0; fresh = true;
       return !!m;
     },
-    paint(t, base, wordBase, glintA, mx, my, key) {
-      if (!texA || !texL || key === texKey) return;
-      texKey = key;
-      const paintOne = (cv: HTMLCanvasElement, col: string, glint: string, under: number, tt: number) => {
+    paint(t, base, wordBase, glintA, mx, my, light, all) {
+      if (!texA || !texL || !tRows) return;
+      const near = mx > -999;
+      /** строки [r0, r1) одной фактуры: очистить полосу, подложка, символы */
+      const rows = (cv: HTMLCanvasElement, col: string, glint: string, under: number, tt: number, r0: number, r1: number) => {
+        if (r1 <= r0) return;
         const x = cv.getContext("2d")!;
-        x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.clearRect(0, 0, cv.width, cv.height);
+        x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1;
+        x.clearRect(0, Math.floor(r0 * TH * dpr), cv.width, Math.ceil((r1 - r0) * TH * dpr) + 1);
         x.setTransform(dpr, 0, 0, dpr, 0, 0);
-        x.globalAlpha = under; x.fillStyle = col; x.fillRect(0, 0, api.W, api.H);
+        x.globalAlpha = under; x.fillStyle = col; x.fillRect(0, r0 * TH, api.W, (r1 - r0) * TH);
         x.font = TEX_FONT; x.textBaseline = "top";
-        const near = mx > -999;
-        for (let r = 0; r < tRows; r++) {
+        for (let r = r0; r < r1; r++) {
           let sN = "", sG = "", hasG = false;
           const py = r * TH;
           for (let c = 0; c < tCols; c++) {
@@ -135,8 +145,25 @@ export function canvas2(el: HTMLCanvasElement, mono: string): Canvas2 | null {
           if (hasG) { x.globalAlpha = 0.95; x.fillStyle = glint; x.fillText(sG, 0, py); }
         }
       };
-      paintOne(texA, base, "#FFFFFF", 0.22, t);
-      paintOne(texL, wordBase, glintA, 0.12, t + 7);
+      const step = Math.ceil(tRows / SLICES);
+      if (all || fresh) {
+        rows(texA, base, "#FFFFFF", 0.22, t, 0, tRows);
+        rows(texL, wordBase, glintA, 0.12, t + 7, 0, tRows);
+        fresh = false;
+        return;
+      }
+      rows(texA, base, "#FFFFFF", 0.22, t, curA, Math.min(tRows, curA + step));
+      curA = curA + step >= tRows ? 0 : curA + step;
+      // Светлая фактура нужна только под словом: рисуем лишь его строки.
+      if (light) {
+        const l0 = Math.max(0, Math.floor(light[0] / TH)), l1 = Math.min(tRows, Math.ceil(light[1] / TH) + 1);
+        if (l1 > l0) {
+          const lstep = Math.max(1, Math.ceil((l1 - l0) / SLICES));
+          if (curL < l0 || curL >= l1) curL = l0;
+          rows(texL, wordBase, glintA, 0.12, t + 7, curL, Math.min(l1, curL + lstep));
+          curL = curL + lstep >= l1 ? l0 : curL + lstep;
+        }
+      }
     },
     layer(fn, alpha, tex, bands) {
       if (!m || !mc) return;

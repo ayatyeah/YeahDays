@@ -25,6 +25,16 @@ import "@/components/final/performance.css";
 const THEME_INIT_SCRIPT = `(function(){try{var raw=localStorage.getItem('yeahdays-theme');var theme=raw?JSON.parse(raw).state.theme:'dark';document.documentElement.setAttribute('data-theme',theme==='dark'?'dark':'light');}catch(e){}})();`;
 
 /**
+ * Запуск с ярлыка на домашнем экране всегда открывает расписание. Ярлык,
+ * добавленный до 5 декабря 2026, хранит старый start_url (/app, раньше
+ * /today), а iOS его не обновляет. Сами /app и /today живы (учебный план),
+ * поэтому уводим только первую страницу сессии в режиме приложения:
+ * переходы по ссылкам внутри открывают их как обычно. Скрипт стоит до
+ * разметки, так что старый экран не успевает мелькнуть.
+ */
+const LAUNCH_SCRIPT = `(function(){try{var s=sessionStorage,k='yg-launched';if(s.getItem(k))return;s.setItem(k,'1');var app=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;if(app&&/^\\/(app|today)\\/?$/.test(location.pathname))location.replace('/schedule');}catch(e){}})();`;
+
+/**
  * Язык, отличный от русского, переводится на странице уже после отрисовки
  * (см. src/i18n/DomTranslator.tsx). Чтобы человек не видел, как русский
  * текст на глазах сменяется казахским, экран на это мгновение скрыт; через
@@ -166,7 +176,7 @@ export default async function RootLayout({
     <html lang="en" className={`${ygFonts} ${inter.variable} ${manrope.variable} ${reader.variable}`} suppressHydrationWarning>
       <body>
         {/* eslint-disable-next-line @next/next/no-sync-scripts */}
-        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT + PERFORMANCE_INIT_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: LAUNCH_SCRIPT + THEME_INIT_SCRIPT + PERFORMANCE_INIT_SCRIPT }} />
         {/* eslint-disable-next-line @next/next/no-sync-scripts */}
 
         <ThemeApplier />

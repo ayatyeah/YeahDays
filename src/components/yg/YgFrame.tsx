@@ -58,7 +58,22 @@ export default function YgFrame({ children, requireElective = true }: { children
   }, []);
 
   const pendingAnim = useRef<Anim>("tab");
-  const go = useCallback((href: string, anim: Anim = "tab") => { pendingAnim.current = anim; router.push(href); }, [router]);
+  // Куда уже нажали, пока страница ещё не пришла: подсветка вкладки
+  // переезжает сразу, а не после ответа сервера.
+  const [navTo, setNavTo] = useState<string | null>(null);
+  const go = useCallback((href: string, anim: Anim = "tab") => { pendingAnim.current = anim; setNavTo(href.split("?")[0]); router.push(href); }, [router]);
+  useEffect(() => { setNavTo(null); }, [path]);
+  const navPath = navTo ?? path;
+
+  // Все вкладки подгружаются заранее, когда телефон свободен: переход между
+  // ними не ждёт сервер (на мобильной сети это 0,5–1 с на каждое нажатие).
+  useEffect(() => {
+    const warm = () => { for (const href of PREFETCH) router.prefetch(href); };
+    const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number; cancelIdleCallback?: (id: number) => void };
+    if (w.requestIdleCallback) { const id = w.requestIdleCallback(warm, { timeout: 2000 }); return () => w.cancelIdleCallback?.(id); }
+    const t = setTimeout(warm, 600);
+    return () => clearTimeout(t);
+  }, [router]);
 
   const [sheet, setSheet] = useState<[number, number] | null>(null);
   const [ctxMenu, setCtxMenu] = useState<{ key: string; y: number } | null>(null);
@@ -89,8 +104,8 @@ export default function YgFrame({ children, requireElective = true }: { children
     <YgContext.Provider value={ctx}>
       <div className="yg" data-no-i18n={requireElective ? true : undefined} style={{ position: "relative", minHeight: "100vh", background: "var(--yg-app-bg, #0B0B0D)", color: "var(--yg-app-ink, #EDEDEF)", WebkitFontSmoothing: "antialiased", ["--acc" as string]: accent }}>
         {isMob
-          ? <Mobile path={path} calm={motion === "less"} pendingAnim={pendingAnim} sheet={sheet} setSheet={setSheet} ctxMenu={ctxMenu} setCtxMenu={setCtxMenu} refresh={refresh} toast={toastS}>{children}</Mobile>
-          : <Desktop path={path} calm={motion === "less"} sheet={sheet} setSheet={setSheet} menuOpen={menuOpen} setMenuOpen={setMenuOpen} toast={toastS}>{children}</Desktop>}
+          ? <Mobile path={path} navPath={navPath} calm={motion === "less"} pendingAnim={pendingAnim} sheet={sheet} setSheet={setSheet} ctxMenu={ctxMenu} setCtxMenu={setCtxMenu} refresh={refresh} toast={toastS}>{children}</Mobile>
+          : <Desktop path={path} navPath={navPath} calm={motion === "less"} sheet={sheet} setSheet={setSheet} menuOpen={menuOpen} setMenuOpen={setMenuOpen} toast={toastS}>{children}</Desktop>}
       </div>
     </YgContext.Provider>
   );
@@ -111,8 +126,8 @@ function useSoon() {
   return { soon: active.filter((x) => x.rel < 2 * 1440).length, urgent: active.filter((x) => x.rel >= 0 && x.rel < 1440).length };
 }
 
-function Desktop({ path, calm, sheet, setSheet, menuOpen, setMenuOpen, toast, children }: {
-  path: string; calm: boolean; sheet: [number, number] | null; setSheet: (s: null) => void;
+function Desktop({ path, navPath, calm, sheet, setSheet, menuOpen, setMenuOpen, toast, children }: {
+  path: string; navPath: string; calm: boolean; sheet: [number, number] | null; setSheet: (s: null) => void;
   menuOpen: boolean; setMenuOpen: (v: boolean) => void; toast: { t: string; n: number } | null; children: React.ReactNode;
 }) {
   const collapsed = useYgStore((s) => s.collapsed);
@@ -131,7 +146,7 @@ function Desktop({ path, calm, sheet, setSheet, menuOpen, setMenuOpen, toast, ch
         <div className="yg-sep" />
         <nav aria-label="Разделы" style={{ display: "flex", flexDirection: "column", gap: 6 }}>
           {NAV.map((n, i) => {
-            const on = path === n.href || path.startsWith(n.href + "/") || (n.href === "/courses" && (path === "/events" || path.startsWith("/events/")));
+            const on = navPath === n.href || navPath.startsWith(n.href + "/") || (n.href === "/courses" && (navPath === "/events" || navPath.startsWith("/events/")));
             return (
               <button key={n.href} className="yg-ri" onClick={() => go(n.href)} aria-current={on ? "page" : undefined} aria-label={n.label} data-tip={n.label}>
                 <span className="yg-tile"><Icon name={n.icon} fill={on} />{n.href === "/deadlines" && soon > 0 && <span className="yg-badge">{soon}</span>}</span>
@@ -232,6 +247,9 @@ function ClassSheet({ at, onClose }: { at: [number, number]; onClose: () => void
 
 /* ================= Телефон ================= */
 
+/** Что подгружать заранее: вкладки обеих навигаций и настройки. */
+const PREFETCH = ["/schedule", "/deadlines", "/courses", "/profile", "/workspace", "/settings"];
+
 const MNAV = [
   { href: "/schedule", label: "Календарь", icon: "calendar-dots" },
   { href: "/deadlines", label: "Дедлайны", icon: "hourglass-medium" },
@@ -244,8 +262,8 @@ function tabIndex(path: string) {
 }
 const tabOf = (path: string) => (path.startsWith("/settings") || path.startsWith("/account") || path === "/today" || path.startsWith("/today/") ? 3 : path === "/events" || path.startsWith("/events/") ? 2 : tabIndex(path));
 
-function Mobile({ path, calm, pendingAnim, sheet, setSheet, ctxMenu, setCtxMenu, refresh, toast, children }: {
-  path: string; calm: boolean; pendingAnim: React.MutableRefObject<Anim>;
+function Mobile({ path, navPath, calm, pendingAnim, sheet, setSheet, ctxMenu, setCtxMenu, refresh, toast, children }: {
+  path: string; navPath: string; calm: boolean; pendingAnim: React.MutableRefObject<Anim>;
   sheet: [number, number] | null; setSheet: (s: [number, number] | null) => void;
   ctxMenu: { key: string; y: number } | null; setCtxMenu: (c: { key: string; y: number } | null) => void;
   refresh: () => Promise<void>; toast: { t: string; n: number } | null; children: React.ReactNode;
@@ -257,6 +275,8 @@ function Mobile({ path, calm, pendingAnim, sheet, setSheet, ctxMenu, setCtxMenu,
   const navRef = useRef<HTMLElement>(null);
   const sheetRef = useRef<HTMLElement>(null);
   const tabI = tabOf(path);
+  // подсветка — по нажатой вкладке, не дожидаясь, пока придёт страница
+  const navI = tabOf(navPath);
 
   // Анимация страницы: вкладка, вглубь (push) или назад (pop).
   const [pageCls, setPageCls] = useState("");
@@ -507,10 +527,10 @@ function Mobile({ path, calm, pendingAnim, sheet, setSheet, ctxMenu, setCtxMenu,
       <div className="ym-sc" ref={scRef}>
         <div className={"ym-page " + pageCls}>{children}</div>
       </div>
-      <nav data-no-i18n className="ym-nav" ref={navRef} style={{ ["--ni" as string]: tabI }} aria-label="Разделы">
+      <nav data-no-i18n className="ym-nav" ref={navRef} style={{ ["--ni" as string]: navI }} aria-label="Разделы">
         <span className="ym-nav-pill" aria-hidden="true"><i /></span>
         {MNAV.map((n, i) => {
-          const on = i === tabI;
+          const on = i === navI;
           return (
             <button key={n.href} className={"ym-ni" + (on ? " on b" + (navN.current % 2) : "")} onClick={() => navGo.current[i]()} aria-current={on ? "page" : undefined} aria-label={n.label}>
               <span className="ym-ni-ic">

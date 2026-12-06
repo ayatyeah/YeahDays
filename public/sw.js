@@ -14,28 +14,27 @@ const STATIC = "yg-static-lecture-v2";
 /** Картинки и иконки — тоже переживают деплой. */
 const MEDIA = "yg-media-lecture-v2";
 
+/*
+ * Только разделы нового интерфейса: после каждого деплоя воркер скачивает
+ * этот список заново, и на телефоне он делит сеть с первым запуском.
+ * Остальные разделы ложатся в кэш сами, когда их открывают (navigate).
+ * /app и /today оставлены: старые ярлыки на домашнем экране запускаются с
+ * них, и скрипт запуска в layout сразу уводит в расписание, не дожидаясь сети.
+ */
 const PRECACHE = [
-  "/app",
-  "/today",
   "/schedule",
   "/deadlines",
   "/courses",
-  "/workspace",
   "/profile",
+  "/settings",
+  "/workspace",
+  "/app",
+  "/today",
+  "/offline",
+  "/manifest.webmanifest",
   "/logo-yg-original-blue-tight.png",
   "/favicon-yg2.png",
   "/icon-192-yg2.png",
-  "/calendar",
-  "/progress",
-  "/account",
-  "/settings",
-  "/learn",
-  "/events",
-  "/offline",
-  "/manifest.webmanifest",
-  "/characters/slim.webp",
-  "/characters/fit.webp",
-  "/characters/jacked.webp",
 ];
 
 /** Сколько записей держим в рантайм-кэшах, чтобы не съесть квоту устройства. */

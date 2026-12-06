@@ -1,0 +1,220 @@
+{
+  "algorithms": [
+    {
+      "title": "Types and expressions",
+      "concept": "Integer division in C++ discards the fractional part. The expression is evaluated before assignment.",
+      "exercise": "What does double x = 7 / 2; store? How would you get 3.5?",
+      "solution": "It stores 3. Both operands are integers. Writing 7.0 / 2 makes the division floating-point."
+    },
+    {
+      "title": "Statements and control flow",
+      "concept": "A switch can fall through into the next case until a break or the end of the block.",
+      "exercise": "Start with x = 0. Inside switch(1), run case 1: x += 2; case 2: x += 3; break; What is x?",
+      "solution": "5. The first case adds 2 and falls through to the second, which adds another 3."
+    },
+    {
+      "title": "Arrays and strings",
+      "concept": "Indices start at zero. An in-place update can change the value read in the next iteration.",
+      "exercise": "Starting with [2,3,4], run a[i] += a[i-1] for i from 1 through 2. What remains?",
+      "solution": "[2,5,9]. The final addition uses the updated value 5."
+    },
+    {
+      "title": "Functions and recursion",
+      "concept": "Identify the base case, list the calls, then evaluate the returns in reverse order.",
+      "exercise": "Given f(0)=1 and f(n)=n*f(n-1), find f(3) and count all calls including the first.",
+      "solution": "6 and 4 calls. The calls visit 3, 2, 1, 0 and return 1, 1, 2, 6 on the way back."
+    },
+    {
+      "title": "Searching and sorting",
+      "concept": "Binary search discards half of a sorted range. Insertion sort maintains a sorted prefix.",
+      "exercise": "Search for 11 in [2,5,8,11,14] using a midpoint rounded down. Which values are checked?",
+      "solution": "8, then 11. After 8 the remaining indices are 3 and 4, whose lower midpoint is 3."
+    },
+    {
+      "title": "Asymptotic complexity",
+      "concept": "Track how the problem size changes. Doubling a counter until n takes logarithmically many steps.",
+      "exercise": "An outer loop runs n times. Inside, i doubles from 1 up to n. What is the time complexity?",
+      "solution": "Θ(n log n). Each of the n iterations runs about log₂ n inner steps."
+    },
+    {
+      "title": "Stacks, queues and lists",
+      "concept": "A stack removes the newest element and a queue removes the oldest. Deleting after a known node in a linked list requires relinking nodes.",
+      "exercise": "Insert A, B, C and remove twice. What does each structure return?",
+      "solution": "The queue returns A then B. The stack returns C then B. Mark both ends before each operation."
+    },
+    {
+      "title": "Hashing and collisions",
+      "concept": "Linear probing advances to the next slot until it finds space, wrapping to zero after the last slot.",
+      "exercise": "For a table of size 7 with h(k)=k mod 7, insert 6, 13, 20 in order. Which slots do they occupy?",
+      "solution": "6, 0, 1. All three hash to 6, so collisions force the search around the end of the table."
+    },
+    {
+      "title": "Trees and binary heaps",
+      "concept": "A search tree places smaller keys on the left and larger ones on the right. A min-heap orders parents before children but does not order sibling branches.",
+      "exercise": "Insert 8, 3, 10, 6 into an empty search tree. Which path finds 6?",
+      "solution": "8 → 3 → 6. Go left at 8 and right at 3. Heap order alone cannot guide this search."
+    },
+    {
+      "title": "Graphs and paths",
+      "concept": "BFS explores an unweighted graph in layers using a queue. DFS explores deeply using a stack. Dijkstra handles nonnegative weights.",
+      "exercise": "Road A–C has length 10. Roads A–B and B–C each have length 2. Which paths minimize road count and total distance?",
+      "solution": "A–C uses one road. Dijkstra chooses A–B–C with total distance 4 because 2+2 is less than 10."
+    }
+  ],
+  "databases": [
+    {
+      "title": "Relational model",
+      "concept": "A relation contains tuples sharing a schema. A domain defines permitted attribute values. Relational calculus describes the condition the result must satisfy.",
+      "exercise": "What does the row (7, Ali) represent in Student(id, name)?",
+      "solution": "A tuple containing two attribute values. The value 7 belongs to the domain of id."
+    },
+    {
+      "title": "Data integrity",
+      "concept": "A domain limits field values. Referential integrity connects rows across tables. Business rules can compare multiple fields.",
+      "exercise": "Which constraints check that an order customer exists and that end_date ≥ start_date?",
+      "solution": "FOREIGN KEY checks the customer reference. CHECK compares dates within the row."
+    },
+    {
+      "title": "DBMS architectures",
+      "concept": "In a three-tier system the client calls an application server, which queries the database.",
+      "exercise": "Where would you check authorization and prevent duplicate order numbers?",
+      "solution": "The application server checks authorization. A unique database constraint protects order numbers even during concurrent requests."
+    },
+    {
+      "title": "Relational algebra",
+      "concept": "Selection keeps matching rows, projection keeps attributes, and a join pairs rows across relations.",
+      "exercise": "How do you retrieve names of second-year students from one relation?",
+      "solution": "Select rows with course=2, then project name. Projection in classical relational algebra removes duplicates."
+    },
+    {
+      "title": "ER diagrams",
+      "concept": "An entity has attributes of its own. A relationship describes an association and may carry attributes too.",
+      "exercise": "A student takes multiple courses. Where should the date of enrolment in a particular course live?",
+      "solution": "On the enrolment relationship between student and course. The date belongs to that pair."
+    },
+    {
+      "title": "Dependencies and keys",
+      "concept": "X → Y means equal X values imply equal Y values. A candidate key determines the whole row and is minimal.",
+      "exercise": "Suppose id determines email and name, and email is unique and mandatory. Which candidate keys exist?",
+      "solution": "Both id and email individually. The pair (id,email) contains a redundant attribute."
+    },
+    {
+      "title": "Relationships and foreign keys",
+      "concept": "Place a foreign key on the many side of a one-to-many relationship. Use a junction table for many-to-many relationships.",
+      "exercise": "A book may have several authors and each author may write several books. How do you represent authorship?",
+      "solution": "Use BookAuthor(book_id,author_id) with two foreign keys. A unique pair prevents duplicate associations."
+    },
+    {
+      "title": "Aggregate functions",
+      "concept": "COUNT(*) counts rows. COUNT(x) and AVG(x) skip NULL values.",
+      "exercise": "For x values 2, NULL, 4, find COUNT(*), COUNT(x) and AVG(x).",
+      "solution": "3, 2 and 3. The average is (2+4)/2."
+    },
+    {
+      "title": "Search and filtering",
+      "concept": "WHERE retains rows for which its condition is true. Test for missing values with IS NULL.",
+      "exercise": "Discounts are 0, NULL and 10. How many rows match WHERE discount IS NULL OR discount = 0?",
+      "solution": "Two. The zero and missing discounts satisfy different branches of the condition."
+    },
+    {
+      "title": "Sorting and grouping",
+      "concept": "GROUP BY forms groups, HAVING tests a group aggregate, and ORDER BY controls output order.",
+      "exercise": "City A has sales of 20 and 50. City B has 60. Which survives GROUP BY city HAVING SUM(amount)>60?",
+      "solution": "Only A. Its total is 70. B equals the threshold and fails the strict comparison."
+    },
+    {
+      "title": "Multi-table queries",
+      "concept": "LEFT JOIN preserves left-side rows without matches. Count a non-null key on the right to count actual matches.",
+      "exercise": "Anna has no orders. After a left join grouped by customer, what are COUNT(*) and COUNT(orders.id) for Anna?",
+      "solution": "1 and 0. The join retains a row with NULL on the right, which COUNT(orders.id) skips."
+    },
+    {
+      "title": "Changing a schema",
+      "concept": "CREATE defines an object and ALTER changes its structure. DELETE removes rows while DROP removes the table.",
+      "exercise": "How would you add an optional email column to a populated Students table?",
+      "solution": "ALTER TABLE Students ADD email VARCHAR(255). If it allows NULL and has no default, existing rows receive NULL."
+    },
+    {
+      "title": "Nested and correlated queries",
+      "concept": "A correlated subquery refers to the current outer row. EXISTS checks whether any matching row exists.",
+      "exercise": "How do you keep only customers who have orders using EXISTS?",
+      "solution": "Filter the Orders subquery by orders.customer_id = customers.id. Without correlation, a single order makes the condition true for every customer."
+    },
+    {
+      "title": "Design stages",
+      "concept": "Model entities and relationships first, then map them to relations and keys. Physical design chooses storage and indexes.",
+      "exercise": "At what stage would you choose an index to speed up order-date searches?",
+      "solution": "During physical design. The logical schema already identifies the table and date attribute."
+    },
+    {
+      "title": "Normalization",
+      "concept": "1NF requires atomic values. For 2NF, a non-prime attribute must depend on the whole composite candidate key. Check transitive dependencies when moving to 3NF.",
+      "exercise": "Enrolment has key (student_id,course_id), but name depends only on student_id. How can you avoid repeated names?",
+      "solution": "Move name to Students(student_id,name). Depending on only part of the enrolment key violates 2NF."
+    },
+    {
+      "title": "SQL Server storage",
+      "concept": "Tables and views are logical objects. Physical storage uses files, and the transaction log records changes for recovery.",
+      "exercise": "Which helps recover committed changes after a crash, a view or the transaction log?",
+      "solution": "The transaction log. A view describes a logical query and does not maintain an operation history."
+    }
+  ],
+  "readiness": [
+    {
+      "title": "Comparing quantities",
+      "concept": "Convert both quantities to the same unit and identify the base of each percentage.",
+      "exercise": "Which is larger, 18% of 250 or 25% of 180?",
+      "solution": "They are equal. Both 0.18 × 250 and 0.25 × 180 give 45."
+    },
+    {
+      "title": "Word problems",
+      "concept": "Define the unknown and write a relationship before calculating. Keep length and area units separate.",
+      "exercise": "A rectangle has perimeter 30 m and length 3 m greater than width. Find its area.",
+      "solution": "With width x, 2(x+x+3)=30. Width is 6 m, length 9 m, area 54 m²."
+    },
+    {
+      "title": "Tables and charts",
+      "concept": "Read the axis and its unit first. Percentage growth uses the starting value as its denominator.",
+      "exercise": "A table shows attendance rising from 80 to 100. What is the percentage increase?",
+      "solution": "Divide the gain of 20 by the initial 80. The increase is 25%."
+    },
+    {
+      "title": "Completing a passage",
+      "concept": "Identify the relationship between adjoining statements: cause, consequence or contrast.",
+      "exercise": "“Applications rose. ___, the number of places stayed the same.” What relation belongs here?",
+      "solution": "Contrast. “However” fits because only one of the two quantities changed."
+    },
+    {
+      "title": "Drawing conclusions",
+      "concept": "Check whether the passage alone supports a claim. Pay attention to words such as “all” and “some”.",
+      "exercise": "“Some students took the practice test twice.” Does this show that most did so?",
+      "solution": "No. It establishes that such students exist but gives no proportion."
+    },
+    {
+      "title": "Comparing sources",
+      "concept": "Check dates, units and populations before comparing figures.",
+      "exercise": "Report A counts 100 applications. Report B counts 90 distinct applicants. Do they conflict?",
+      "solution": "Not necessarily. One person might submit multiple applications. Check how each total was counted."
+    }
+  ],
+  "english": [
+    {
+      "title": "Listening",
+      "concept": "Identify the detail the question asks for before listening. Watch for corrections. Use the official audio sample linked in this section.",
+      "exercise": "In “We planned to meet at nine, but moved it to half past ten”, what is the final meeting time?",
+      "solution": "10:30. Nine describes the original plan, while “moved it” introduces the change."
+    },
+    {
+      "title": "Vocabulary and grammar",
+      "concept": "Identify the time frame and sequence of events. Check voice and subject–verb agreement when choosing a form.",
+      "exercise": "Choose a form: By the time we arrived, the train ___ (left / had left).",
+      "solution": "Had left. The departure preceded another past event, which is expressed here using the past perfect."
+    },
+    {
+      "title": "Reading",
+      "concept": "Find textual support for each option. Distinguish an observation from an assumption about its cause.",
+      "exercise": "“The library extended its hours during exams. Visits rose that month.” Does the passage establish causation?",
+      "solution": "No. It reports both facts but does not establish why visits rose. Choose an answer limited to the observed change."
+    }
+  ]
+}

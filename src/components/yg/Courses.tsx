@@ -1,5 +1,6 @@
 "use client";
 
+import CourseLink from "@/app/events/courses/kt-m094/CourseLink";
 import Link from "next/link";
 import { useYgStore } from "@/store/useYgStore";
 import { COURSES, SCHEDULE_ORDER, type CourseKey } from "@/lib/yg/data";
@@ -30,6 +31,7 @@ export function Courses() {
     return <>
       <header className="ym-hd"><div><h1>Курсы</h1><p>{courses.length} курсов</p></div></header>
       <Link className="yg-library-link" href="/events">Экзамены и конспекты <Icon name="caret-right" /></Link>
+      <CourseLink className="yg-library-link" />
       {loading ? <div className="ym-sk-wrap">{[1, 2, 3, 4, 5].map((k) => <div key={k} className="ym-sk-crs"><i className="ym-sk" style={{ width: 44, height: 22 }} /><i className="ym-sk" style={{ width: "70%" }} /><i className="ym-sk" style={{ width: "46%" }} /></div>)}</div> : (
         <div className="ym-fade ym-list">
           {courses.map((c) => (
@@ -47,6 +49,7 @@ export function Courses() {
     <h1 style={{ margin: 0, fontSize: 28, fontWeight: 700, letterSpacing: "-0.02em" }}>Курсы</h1>
     <p style={{ margin: "6px 0 0", fontFamily: "var(--yg-mono)", fontSize: 13, color: "#8B8B93" }}>Текущий семестр · {courses.length} курсов</p>
     <Link className="yg-library-link" href="/events">Экзамены и конспекты <Icon name="caret-right" /></Link>
+    <CourseLink className="yg-library-link" />
     <div className="yg-crs-grid">
       {courses.map((c) => (
         <button key={c.key} className="yg-crs-card" onClick={() => go("/courses/" + c.key)} onMouseMove={spotMove} style={{ ["--c" as string]: c.color }}>

@@ -1,17 +1,48 @@
 import Image from "next/image";
 import Link from "next/link";
 import { EVENT_COURSES, courseHref } from "@/lib/events/courses";
-import CourseLink from "./courses/kt-m094/CourseLink";
+import { Icon } from "@/components/yg/Icon";
+import CourseLink from "@/app/events/courses/kt-m094/CourseLink";
 import styles from "./courses.module.css";
 
+export const metadata = { title: "Экзамены и конспекты · YeahGrind" };
+
 export default function EventsPage() {
-  return <section className={styles.catalog} lang="en" data-no-i18n>
-    <header className={styles.header}><span className="f-section-kicker">Your learning library</span><h1>Your course library.</h1><p>Choose a course to explore its lessons.</p></header>
-    {!EVENT_COURSES.length && <Link className="f-button" href="/learn/new">Create a learning pathway →</Link>}
-    <div className={styles.grid}><CourseLink card />{EVENT_COURSES.map(course => <Link key={course.id} href={courseHref(course.id)} className={styles.course} data-course={course.id}>
-      <Image src={course.logo} width={72} height={72} alt="" className={styles.logo} />
-      <div className={styles.text}><h2 lang="en">{course.title}</h2><p>{course.description}</p><span className={styles.count}>{course.id === 'philosophy' ? 'Lectures & essay practice' : 'Lectures & tests'}</span></div>
-      <span className={styles.arrow} aria-hidden="true">→</span>
-    </Link>)}</div>
-  </section>;
+  return (
+    <section className={styles.libCatalog}>
+      <header className={styles.libHeader}>
+        <span className={styles.libKicker}>Библиотека</span>
+        <h1>Экзамены и конспекты</h1>
+      </header>
+      {!EVENT_COURSES.length && (
+        <Link className={styles.libCreate} href="/learn/new">
+          Создать маршрут обучения
+          <Icon name="caret-right" style={{ width: 18, height: 18, flex: "none" }} />
+        </Link>
+      )}
+      <div className={styles.libGrid}>
+        <CourseLink card />
+        {EVENT_COURSES.map((course) => (
+          <Link
+            key={course.id}
+            href={courseHref(course.id)}
+            className={styles.libCourse}
+            data-course={course.id}
+          >
+            <Image src={course.logo} width={72} height={72} alt="" className={styles.libLogo} />
+            <div className={styles.libText}>
+              <h2 lang="en">{course.title}</h2>
+              <p lang="en">{course.description}</p>
+              <span className={styles.libCount}>
+                {course.id === "philosophy" ? "Лекции и эссе" : "Лекции и тесты"}
+              </span>
+            </div>
+            <span className={styles.libArrow} aria-hidden="true">
+              <Icon name="caret-right" style={{ width: 20, height: 20 }} />
+            </span>
+          </Link>
+        ))}
+      </div>
+    </section>
+  );
 }

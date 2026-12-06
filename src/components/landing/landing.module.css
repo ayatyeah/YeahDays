@@ -6,7 +6,7 @@
   --color-fg-dim: #b4b8ae;
   --color-surface: #1c201a;
   --color-border-strong: #3b4036;
-  background: #10120f;
+  background: #10120f var(--yg-starfield) repeat;
   color: #f2f3ed;
   min-height: 100vh;
   font-family: var(--font-inter), sans-serif;

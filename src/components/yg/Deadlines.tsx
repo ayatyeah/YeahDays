@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
-import { clock, fmtLong } from "@/lib/yg/time";
+import { MON, W7, clock, fmtLong, isoDay } from "@/lib/yg/time";
+import { useTicker } from "./fx";
 import { Icon } from "./Icon";
 import { dayWord } from "./YgFrame";
 import { useDeadlines, useWeek, useYg, type DeadlineRow } from "./state";
@@ -14,6 +15,14 @@ const EMPTY: Record<Tab, [string, string]> = {
   done: ["Пока ничего не сдано", "Отмечай сделанное кружком или свайпом вправо"],
   over: ["Просроченных нет", "Так держать"],
 };
+
+const plainNum = (n: number) => String(n);
+
+/** Моно-цифра счётчика с плавной сменой значения (useTicker). */
+function TickNum({ value }: { value: number }) {
+  const setEl = useTicker(value, plainNum);
+  return <span ref={setEl}>{value}</span>;
+}
 
 export default function Deadlines() {
   const { isMob, now, loading, zones, dlAct } = useYg();
@@ -71,6 +80,67 @@ export default function Deadlines() {
   const paneCls = tab.dir ? `in-${tab.dir}${tab.n % 2}` : "";
   const empty = !groups.length && !loading;
   const noLms = !list.length && !loading;
+  const emptyTitle = noLms && tab.k === "todo" ? "Пока нет заданий" : EMPTY[tab.k][0];
+
+  const todayN = todo.filter((x) => dayOff(x) === 0).length;
+  const weekN = todo.filter((x) => dayOff(x) > 0 && x.due.getTime() <= weekEnd).length;
+  const laterN = todo.filter((x) => dayOff(x) > 0 && x.due.getTime() > weekEnd).length;
+  const overN = over.length;
+  const dueByDay = new Map<string, string[]>();
+  for (const x of [...todo, ...over]) {
+    const key = isoDay(x.due);
+    const cols = dueByDay.get(key) ?? [];
+    if (!cols.includes(x.color)) cols.push(x.color);
+    dueByDay.set(key, cols);
+  }
+  const scrollToDate = (iso: string) => {
+    const el = document.querySelector(`[data-due="${iso}"]`);
+    const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el?.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "center" });
+  };
+  const onCalDay = (iso: string) => {
+    if (document.querySelector(`[data-due="${iso}"]`)) { scrollToDate(iso); return; }
+    const dayItems = [...todo, ...over].filter((x) => isoDay(x.due) === iso);
+    if (!dayItems.length) return;
+    pick(dayItems.some((x) => x.rel < 0) ? "over" : "todo");
+    window.setTimeout(() => scrollToDate(iso), 80);
+  };
+  const MONTHS_NOM = ["Январь", "Февраль", "Март", "Апрель", "Май", "Июнь", "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"];
+  const calCells: ReactNode[] = (() => {
+    const y = now.getFullYear(), mo = now.getMonth();
+    const lead = (new Date(y, mo, 1).getDay() + 6) % 7;
+    const days = new Date(y, mo + 1, 0).getDate();
+    const cells: ReactNode[] = [];
+    for (let i = 0; i < lead; i++) cells.push(<span key={"b" + i} className="yg-cal-day blank" aria-hidden="true" />);
+    for (let d = 1; d <= days; d++) {
+      const iso = isoDay(new Date(y, mo, d));
+      const cols = dueByDay.get(iso);
+      const isToday = d === now.getDate();
+      const inner = <><span>{d}</span>{cols && <span className="yg-cal-dots" aria-hidden="true">{cols.slice(0, 4).map((c, i) => <i key={i} style={{ ["--c" as string]: c }} />)}</span>}</>;
+      cells.push(
+        cols
+          ? <button key={d} type="button" className={"yg-cal-day" + (isToday ? " today" : "")} onClick={() => onCalDay(iso)} aria-label={`${d} ${MON[mo]} — дедлайны`}>{inner}</button>
+          : <span key={d} className={"yg-cal-day" + (isToday ? " today" : "")}>{inner}</span>,
+      );
+    }
+    return cells;
+  })();
+  const sidePanel = <>
+    <section className="yg-side-card" aria-label="Сводка">
+      <div className="yg-side-head"><span className="yg-side-k">Сводка</span></div>
+      <div className="yg-side-counts">
+        <div><span className="n"><TickNum value={todayN} /></span><span className="l">Сегодня</span></div>
+        <div><span className="n"><TickNum value={weekN} /></span><span className="l">Эта неделя</span></div>
+        <div><span className="n"><TickNum value={laterN} /></span><span className="l">Позже</span></div>
+        <div className={overN ? "over" : ""}><span className="n"><TickNum value={overN} /></span><span className="l">Просрочено</span></div>
+      </div>
+    </section>
+    <section className="yg-side-card" aria-label="Календарь дедлайнов">
+      <div className="yg-cal-title">{MONTHS_NOM[now.getMonth()]} {now.getFullYear()}</div>
+      <div className="yg-cal-dow" aria-hidden="true">{W7.map((d) => <span key={d}>{d}</span>)}</div>
+      <div className="yg-cal-grid">{calCells}</div>
+    </section>
+  </>;
 
   if (isMob) return <>
     <header className="ym-hd"><div><h1>Дедлайны</h1><p>{sub}</p></div></header>
@@ -96,35 +166,40 @@ export default function Deadlines() {
             ); })}</div>
           </section>
         ))}
-        {empty && <div className="ym-empty"><Icon name="confetti" /><b>{EMPTY[tab.k][0]}</b><span>{noLms ? <NoLms /> : EMPTY[tab.k][1]}</span></div>}
+        {empty && <div className="ym-empty"><Icon name="confetti" /><b>{emptyTitle}</b><span>{noLms ? <NoLms /> : EMPTY[tab.k][1]}</span></div>}
       </div>
     )}
   </>;
 
-  return <>
+  return <div className="yg-page">
     <h1 style={{ margin: 0, fontSize: 28, fontWeight: 700, letterSpacing: "-0.02em" }}>Дедлайны</h1>
     <p style={{ margin: "6px 0 0", fontFamily: "var(--yg-mono)", fontSize: 13, color: "#8B8B93" }}>{sub}</p>
     <div className="yg-tabs3" style={{ ["--ti" as string]: ti }} role="tablist">
       <span className="yg-tabs3-ind" aria-hidden="true" />
       {tabs.map(([k, l, n]) => <button key={k} role="tab" className={k === "over" && n ? "warn" : ""} aria-selected={k === tab.k} onClick={() => pick(k)}>{l}<i>{n}</i></button>)}
     </div>
-    <div key={tab.n} className={"yg-dlwrap " + paneCls} style={{ display: "flex", flexDirection: "column", gap: 26, marginTop: 24, maxWidth: 860 }}>
-      {groups.map(([title, color, items]) => (
-        <section key={title}>
-          <h2 className="yg-dlh" style={{ color }}><span>{title}</span><span className="yg-dlh-n">{items.length}</span></h2>
-          <div className="yg-dlg">{items.map((x) => { const r = row(x); return (
-            <div key={x.id} className={"yg-dlr " + r.cls} style={{ ["--c" as string]: x.color }}>
-              <span className="yg-dlr-bar" />
-              <div className="yg-dlr-main"><b>{x.title}</b><span>{x.courseLabel}</span></div>
-              <div className="yg-dlr-when"><span className="yg-dlr-pill"><i /><span>{r.countdown}</span></span><small>{r.due}</small></div>
-              {doneBtn(x, r)}
-            </div>
-          ); })}</div>
-        </section>
-      ))}
+    <div className="yg-layout">
+      <div className="yg-layout-main">
+        <div key={tab.n} className={"yg-dlwrap " + paneCls} style={{ display: "flex", flexDirection: "column", gap: 26, marginTop: 24 }}>
+          {groups.map(([title, color, items]) => (
+            <section key={title}>
+              <h2 className="yg-dlh" style={{ color }}><span>{title}</span><span className="yg-dlh-n">{items.length}</span></h2>
+              <div className="yg-dlg">{items.map((x) => { const r = row(x); return (
+                <div key={x.id} data-due={isoDay(x.due)} className={"yg-dlr " + r.cls} style={{ ["--c" as string]: x.color }}>
+                  <span className="yg-dlr-bar" />
+                  <div className="yg-dlr-main"><b>{x.title}</b><span>{x.courseLabel}</span></div>
+                  <div className="yg-dlr-when"><span className="yg-dlr-pill"><i /><span>{r.countdown}</span></span><small>{r.due}</small></div>
+                  {doneBtn(x, r)}
+                </div>
+              ); })}</div>
+            </section>
+          ))}
+        </div>
+        {empty && <div className="yg-dl-empty2" style={{ marginTop: 24 }}><Icon name="confetti" /><b>{emptyTitle}</b><span>{noLms ? <NoLms /> : EMPTY[tab.k][1]}</span></div>}
+      </div>
+      <aside className="yg-side">{sidePanel}</aside>
     </div>
-    {empty && <div className="yg-dl-empty2" style={{ marginTop: 24 }}><Icon name="confetti" /><b>{EMPTY[tab.k][0]}</b><span>{noLms ? <NoLms /> : EMPTY[tab.k][1]}</span></div>}
-  </>;
+  </div>;
 }
 
 /** Пока дедлайнов нет совсем — скорее всего не подключён календарь LMS. */

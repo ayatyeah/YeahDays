@@ -1,0 +1,782 @@
+[
+  {
+    "topic": 1,
+    "correct": [
+      2
+    ],
+    "ru": {
+      "question": "В C++ переменные n и k типа int равны 11 и 4. Чему будет равен x после присваивания double x = n / k?",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "2.75",
+        "3"
+      ],
+      "explanation": "Оба операнда имеют тип int. Деление даёт 2, и только при присваивании этот результат преобразуется в double."
+    },
+    "kk": {
+      "question": "C++ тілінде int типті n және k мәндері 11 және 4. double x = n / k өрнегі бойынша инициализациядан кейін x неге тең?",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "2.75",
+        "3"
+      ],
+      "explanation": "Екі операнд та int типті. Бүтін сандарды бөлгенде 2 шығады. Меншіктеу кезінде ғана бұл мән double типіне түрленеді."
+    },
+    "en": {
+      "question": "In C++, the int variables n and k are 11 and 4. What value does x hold after the declaration double x = n / k?",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "2.75",
+        "3"
+      ],
+      "explanation": "Both operands are int, so the division yields 2. Assignment then converts that result to double."
+    }
+  },
+  {
+    "topic": 1,
+    "correct": [
+      4
+    ],
+    "ru": {
+      "question": "В C++ переменные a и b типа int равны 7 и 4. Чему равно (a % b) + static_cast<double>(b) / (a + 1)?",
+      "options": [
+        "1.25",
+        "4.75",
+        "1.5",
+        "2",
+        "3.5"
+      ],
+      "explanation": "Остаток от 7 / 4 равен 3. После приведения b деление вещественное: 4.0 / 8 = 0.5. Сумма равна 3.5."
+    },
+    "kk": {
+      "question": "C++ тілінде int типті a және b мәндері 7 және 4. (a % b) + static_cast<double>(b) / (a + 1) өрнегінің мәні қандай?",
+      "options": [
+        "1.25",
+        "4.75",
+        "1.5",
+        "2",
+        "3.5"
+      ],
+      "explanation": "7-ні 4-ке бөлгендегі қалдық 3. b түрленген соң бөлу нақты сандармен орындалады: 4.0 / 8 = 0.5. Қосындысы 3.5."
+    },
+    "en": {
+      "question": "In C++, int variables a and b hold 7 and 4. Evaluate (a % b) + static_cast<double>(b) / (a + 1).",
+      "options": [
+        "1.25",
+        "4.75",
+        "1.5",
+        "2",
+        "3.5"
+      ],
+      "explanation": "The remainder of 7 divided by 4 is 3. Casting b makes the division floating-point: 4.0 / 8 = 0.5. The sum is 3.5."
+    }
+  },
+  {
+    "topic": 2,
+    "correct": [
+      1
+    ],
+    "ru": {
+      "question": "Каково конечное значение s в C++? int s=0; for(int i=1;i<=5;++i){ if(i%2==0) continue; s+=i; }",
+      "options": [
+        "4",
+        "9",
+        "10",
+        "12",
+        "15"
+      ],
+      "explanation": "continue пропускает прибавление при i=2 и i=4. Остаётся 1+3+5=9."
+    },
+    "kk": {
+      "question": "Мына C++ кодынан кейін s неге тең? int s=0; for(int i=1;i<=5;++i){ if(i%2==0) continue; s+=i; }",
+      "options": [
+        "4",
+        "9",
+        "10",
+        "12",
+        "15"
+      ],
+      "explanation": "i=2 және i=4 кезінде continue қосу амалын өткізіп жібереді. Сонда 1+3+5=9."
+    },
+    "en": {
+      "question": "What is the final value of s in C++? int s=0; for(int i=1;i<=5;++i){ if(i%2==0) continue; s+=i; }",
+      "options": [
+        "4",
+        "9",
+        "10",
+        "12",
+        "15"
+      ],
+      "explanation": "continue skips the addition when i is 2 or 4. The remaining terms are 1+3+5=9."
+    }
+  },
+  {
+    "topic": 2,
+    "correct": [
+      3
+    ],
+    "ru": {
+      "question": "Сколько раз выполнится ++s? int s=0; for(int i=1;i<=3;++i){ for(int j=0;j<4;++j){ if(j==i) break; ++s; }}",
+      "options": [
+        "3",
+        "4",
+        "5",
+        "6",
+        "9"
+      ],
+      "explanation": "break завершает только внутренний цикл. При i=1, 2 и 3 прибавление выполняется соответственно 1, 2 и 3 раза: всего 6."
+    },
+    "kk": {
+      "question": "++s неше рет орындалады? int s=0; for(int i=1;i<=3;++i){ for(int j=0;j<4;++j){ if(j==i) break; ++s; }}",
+      "options": [
+        "3",
+        "4",
+        "5",
+        "6",
+        "9"
+      ],
+      "explanation": "break тек ішкі циклді аяқтайды. i=1, 2 және 3 болғанда қосу тиісінше 1, 2 және 3 рет орындалады. Барлығы 6 рет."
+    },
+    "en": {
+      "question": "How many times does ++s run? int s=0; for(int i=1;i<=3;++i){ for(int j=0;j<4;++j){ if(j==i) break; ++s; }}",
+      "options": [
+        "3",
+        "4",
+        "5",
+        "6",
+        "9"
+      ],
+      "explanation": "break exits only the inner loop. For i=1, 2 and 3, the increment runs 1, 2 and 3 times respectively, giving 6."
+    }
+  },
+  {
+    "topic": 3,
+    "correct": [
+      0
+    ],
+    "ru": {
+      "question": "Строка s в C++ равна \"BANANA\". Что вернёт s.substr(1,3)?",
+      "options": [
+        "ANA",
+        "BAN",
+        "NAN",
+        "AN",
+        "NANA"
+      ],
+      "explanation": "Первый параметр — индекс с нуля, второй — длина. Символы с индексами 1, 2 и 3 образуют ANA."
+    },
+    "kk": {
+      "question": "C++ тіліндегі s жолы \"BANANA\" мәніне тең. s.substr(1,3) нені қайтарады?",
+      "options": [
+        "ANA",
+        "BAN",
+        "NAN",
+        "AN",
+        "NANA"
+      ],
+      "explanation": "Бірінші параметр — нөлден басталатын индекс, екіншісі — ұзындық. 1, 2 және 3 индекстеріндегі таңбалар ANA жолын береді."
+    },
+    "en": {
+      "question": "The C++ string s is \"BANANA\". What does s.substr(1,3) return?",
+      "options": [
+        "ANA",
+        "BAN",
+        "NAN",
+        "AN",
+        "NANA"
+      ],
+      "explanation": "The first argument is a zero-based index and the second is a length. Characters at indices 1, 2 and 3 spell ANA."
+    }
+  },
+  {
+    "topic": 3,
+    "correct": [
+      2
+    ],
+    "ru": {
+      "question": "Массив a = [1,3,4,8]. Как он изменится после for(int i=2;i>=0;--i) a[i]+=a[i+1];?",
+      "options": [
+        "[1,3,4,8]",
+        "[2,6,8,8]",
+        "[16,15,12,8]",
+        "[4,7,12,8]",
+        "[1,4,8,16]"
+      ],
+      "explanation": "Идём справа налево: a[2]=4+8=12, затем a[1]=3+12=15, затем a[0]=1+15=16."
+    },
+    "kk": {
+      "question": "a = [1,3,4,8] массиві берілген. for(int i=2;i>=0;--i) a[i]+=a[i+1]; орындалған соң массив қандай болады?",
+      "options": [
+        "[1,3,4,8]",
+        "[2,6,8,8]",
+        "[16,15,12,8]",
+        "[4,7,12,8]",
+        "[1,4,8,16]"
+      ],
+      "explanation": "Оңнан солға жүреміз: a[2]=4+8=12, одан кейін a[1]=3+12=15 және a[0]=1+15=16."
+    },
+    "en": {
+      "question": "Array a starts as [1,3,4,8]. What is its value after for(int i=2;i>=0;--i) a[i]+=a[i+1];?",
+      "options": [
+        "[1,3,4,8]",
+        "[2,6,8,8]",
+        "[16,15,12,8]",
+        "[4,7,12,8]",
+        "[1,4,8,16]"
+      ],
+      "explanation": "Work from right to left: a[2]=4+8=12, then a[1]=3+12=15, then a[0]=1+15=16."
+    }
+  },
+  {
+    "topic": 4,
+    "correct": [
+      4
+    ],
+    "ru": {
+      "question": "Функция f(n) возвращает 2 при n=0 и f(n−1)+n в остальных случаях. Найди f(4).",
+      "options": [
+        "6",
+        "8",
+        "10",
+        "16",
+        "12"
+      ],
+      "explanation": "Начни с f(0)=2 и прибавь 1, 2, 3 и 4. Получится 12."
+    },
+    "kk": {
+      "question": "f(n) функциясы n=0 кезінде 2, қалған жағдайда f(n−1)+n қайтарады. f(4) мәнін тап.",
+      "options": [
+        "6",
+        "8",
+        "10",
+        "16",
+        "12"
+      ],
+      "explanation": "f(0)=2 мәніне ретімен 1, 2, 3 және 4 қосқанда 12 шығады."
+    },
+    "en": {
+      "question": "Function f(n) returns 2 when n=0 and f(n−1)+n otherwise. Find f(4).",
+      "options": [
+        "6",
+        "8",
+        "10",
+        "16",
+        "12"
+      ],
+      "explanation": "Start with f(0)=2 and add 1, 2, 3 and 4. The result is 12."
+    }
+  },
+  {
+    "topic": 4,
+    "correct": [
+      0
+    ],
+    "ru": {
+      "question": "Функция visit(n) сразу возвращается при n<=1. Иначе она дважды вызывает visit(n/2), где деление целое. Сколько всего вызовов, включая начальный и базовые, произойдёт при visit(4)?",
+      "options": [
+        "7",
+        "3",
+        "4",
+        "6",
+        "8"
+      ],
+      "explanation": "На первом уровне один вызов с 4. Он порождает два вызова с 2, каждый из них — два с 1. Всего 1+2+4=7."
+    },
+    "kk": {
+      "question": "visit(n) функциясы n<=1 болса бірден аяқталады. Әйтпесе visit(n/2) функциясын екі рет шақырады, бөлу бүтін санды. visit(4) орындалғанда бастапқы және базалық шақыруларды қоса алғанда барлығы неше шақыру болады?",
+      "options": [
+        "7",
+        "3",
+        "4",
+        "6",
+        "8"
+      ],
+      "explanation": "Алғашқы шақыруда n=4. Ол n=2 болатын екі шақыру туғызады, ал олардың әрқайсысы n=1 болатын екі шақыру жасайды. Барлығы 1+2+4=7."
+    },
+    "en": {
+      "question": "visit(n) returns immediately for n<=1. Otherwise it calls visit(n/2) twice, using integer division. How many calls, including the initial and base calls, does visit(4) make?",
+      "options": [
+        "7",
+        "3",
+        "4",
+        "6",
+        "8"
+      ],
+      "explanation": "One call with 4 produces two with 2. Each produces two with 1. The total is 1+2+4=7."
+    }
+  },
+  {
+    "topic": 5,
+    "correct": [
+      3
+    ],
+    "ru": {
+      "question": "Сортируем [5,2,4,1] вставками по возрастанию. Каков массив сразу после вставки элемента с исходным индексом 1 в отсортированный префикс? Индексы начинаются с нуля.",
+      "options": [
+        "[2,4,5,1]",
+        "[1,2,4,5]",
+        "[4,5,2,1]",
+        "[2,5,4,1]",
+        "[5,4,2,1]"
+      ],
+      "explanation": "Префикс пока состоит только из 5. Вставляем 2 перед 5. Элементы 4 и 1 ещё не обрабатывались."
+    },
+    "kk": {
+      "question": "[5,2,4,1] массивін кірістіру арқылы өсу ретімен сұрыптаймыз. Бастапқы индексі 1 элементті сұрыпталған префикске кірістіргеннен кейін массив қандай болады? Индекстер нөлден басталады.",
+      "options": [
+        "[2,4,5,1]",
+        "[1,2,4,5]",
+        "[4,5,2,1]",
+        "[2,5,4,1]",
+        "[5,4,2,1]"
+      ],
+      "explanation": "Префиксте әзірге тек 5 бар. 2 санын 5-тің алдына қоямыз. 4 пен 1 әлі өңделген жоқ."
+    },
+    "en": {
+      "question": "Insertion sort orders [5,2,4,1] ascending. What is the array just after inserting the element originally at index 1 into the sorted prefix? Indexing starts at zero.",
+      "options": [
+        "[2,4,5,1]",
+        "[1,2,4,5]",
+        "[4,5,2,1]",
+        "[2,5,4,1]",
+        "[5,4,2,1]"
+      ],
+      "explanation": "The prefix initially contains only 5. Insert 2 before 5; 4 and 1 have not been processed."
+    }
+  },
+  {
+    "topic": 5,
+    "correct": [
+      1
+    ],
+    "ru": {
+      "question": "В массиве [1,3,3,3,8,10] ищут первый индекс, где a[i]>=3. Начинают с полуинтервала [0,6); если a[mid]>=3, то right=mid, иначе left=mid+1. Какой индекс вернётся?",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "explanation": "Первый mid=3 сужает правую границу до 3; mid=1 — до 1. При mid=0 значение 1 меньше 3, поэтому left=1, и границы совпадают."
+    },
+    "kk": {
+      "question": "[1,3,3,3,8,10] массивінен a[i]>=3 болатын алғашқы индексті іздейді. Бастапқы аралық [0,6); егер a[mid]>=3 болса, right=mid, әйтпесе left=mid+1. Нәтижесі қай индекс?",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "explanation": "Алғашқы mid=3 кезінде оң шек 3-ке, mid=1 кезінде 1-ге түседі. mid=0 кезіндегі 1 мәні 3-тен кіші, сондықтан left=1 болып, шектер теңеседі."
+    },
+    "en": {
+      "question": "Find the first index where a[i]>=3 in [1,3,3,3,8,10]. Start with [0,6); set right=mid if a[mid]>=3, otherwise set left=mid+1. Which index is returned?",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "explanation": "The first midpoint 3 reduces right to 3; midpoint 1 reduces it to 1. At midpoint 0 the value is 1, so left becomes 1 and meets right."
+    }
+  },
+  {
+    "topic": 6,
+    "correct": [
+      1
+    ],
+    "ru": {
+      "question": "Для положительного n цикл повторяет n=floor(n/3), пока n>0. Какова точная асимптотическая оценка числа итераций по исходному n?",
+      "options": [
+        "Θ(1)",
+        "Θ(log n)",
+        "Θ(n)",
+        "Θ(n log n)",
+        "Θ(n²)"
+      ],
+      "explanation": "На каждом шаге размер задачи уменьшается примерно втрое. Число итераций равно floor(log₃ n)+1."
+    },
+    "kk": {
+      "question": "Оң n үшін цикл n>0 болғанша n=floor(n/3) амалын қайталайды. Итерациялар санының бастапқы n арқылы тығыз асимптотикалық бағасы қандай?",
+      "options": [
+        "Θ(1)",
+        "Θ(log n)",
+        "Θ(n)",
+        "Θ(n log n)",
+        "Θ(n²)"
+      ],
+      "explanation": "Әр қадамда сан шамамен үш есе азаяды. Итерациялар саны floor(log₃ n)+1 болады."
+    },
+    "en": {
+      "question": "For positive n, a loop repeats n=floor(n/3) while n>0. What is the tight asymptotic bound on the number of iterations in terms of the original n?",
+      "options": [
+        "Θ(1)",
+        "Θ(log n)",
+        "Θ(n)",
+        "Θ(n log n)",
+        "Θ(n²)"
+      ],
+      "explanation": "Each step reduces the size by roughly a factor of three. The exact iteration count is floor(log₃ n)+1."
+    }
+  },
+  {
+    "topic": 6,
+    "correct": [
+      4
+    ],
+    "ru": {
+      "question": "Пусть n=2ᵏ. Внешний цикл перебирает i=1,2,4,…,n. При каждом i внутренний цикл выполняет ровно i операций. Какова точная асимптотика их общего числа?",
+      "options": [
+        "Θ(log n)",
+        "Θ((log n)²)",
+        "Θ(n log n)",
+        "Θ(n²)",
+        "Θ(n)"
+      ],
+      "explanation": "Складываем длины внутренних циклов: 1+2+4+…+n=2n−1. Это линейный рост."
+    },
+    "kk": {
+      "question": "n=2ᵏ болсын. Сыртқы цикл i=1,2,4,…,n мәндерін алады. Әр i үшін ішкі цикл дәл i амал орындайды. Амалдардың жалпы санының тығыз асимптотикалық бағасы қандай?",
+      "options": [
+        "Θ(log n)",
+        "Θ((log n)²)",
+        "Θ(n log n)",
+        "Θ(n²)",
+        "Θ(n)"
+      ],
+      "explanation": "Ішкі циклдердің ұзындықтарын қосамыз: 1+2+4+…+n=2n−1. Өсуі сызықтық."
+    },
+    "en": {
+      "question": "Let n=2ᵏ. An outer loop takes i=1,2,4,…,n. For each i, its inner loop performs exactly i operations. What is the tight bound on the total operation count?",
+      "options": [
+        "Θ(log n)",
+        "Θ((log n)²)",
+        "Θ(n log n)",
+        "Θ(n²)",
+        "Θ(n)"
+      ],
+      "explanation": "Sum the inner loop lengths: 1+2+4+…+n=2n−1, so growth is linear."
+    }
+  },
+  {
+    "topic": 7,
+    "correct": [
+      3
+    ],
+    "ru": {
+      "question": "В пустую очередь добавили A, затем B, затем C. Два первых элемента по очереди переложили на вершину пустого стека. Каков порядок выдачи, если сначала забрать остаток очереди, затем опустошить стек?",
+      "options": [
+        "A, B, C",
+        "B, A, C",
+        "C, A, B",
+        "C, B, A",
+        "A, C, B"
+      ],
+      "explanation": "Из очереди ушли A, затем B, остался C. В стеке сверху лежит B, под ним A."
+    },
+    "kk": {
+      "question": "Бос кезекке A, кейін B, кейін C қосылды. Алғашқы екі элемент ретімен бос стекке салынды. Әуелі кезекте қалған элементтерді, кейін стектегі элементтерді алсақ, қандай рет шығады?",
+      "options": [
+        "A, B, C",
+        "B, A, C",
+        "C, A, B",
+        "C, B, A",
+        "A, C, B"
+      ],
+      "explanation": "Кезектен A мен B алынып, C қалды. Стектің төбесінде B, оның астында A тұр."
+    },
+    "en": {
+      "question": "A, then B, then C enter an empty queue. Move its first two elements, in order, onto an empty stack. In what order are elements returned if the remaining queue is drained first and the stack second?",
+      "options": [
+        "A, B, C",
+        "B, A, C",
+        "C, A, B",
+        "C, B, A",
+        "A, C, B"
+      ],
+      "explanation": "Moving A and B leaves C in the queue. B is on top of A in the stack."
+    }
+  },
+  {
+    "topic": 7,
+    "correct": [
+      0
+    ],
+    "ru": {
+      "question": "Дан односвязный список A→B→C→D. Какое одно присваивание удалит C из цепочки, начинающейся в A, сохранив все остальные узлы и их порядок?",
+      "options": [
+        "B.next = D",
+        "A.next = D",
+        "D.next = B",
+        "B.next = C",
+        "C.next = B"
+      ],
+      "explanation": "Предшественник C — узел B. Если B будет указывать сразу на D, из A станут достижимы A, B и D в прежнем порядке."
+    },
+    "kk": {
+      "question": "A→B→C→D бірбағытты тізімі берілген. Қай бір меншіктеу C түйінін A-дан басталатын тізбектен шығарып, қалған түйіндер мен олардың ретін сақтайды?",
+      "options": [
+        "B.next = D",
+        "A.next = D",
+        "D.next = B",
+        "B.next = C",
+        "C.next = B"
+      ],
+      "explanation": "C-нің алдындағы түйін — B. B бірден D-ге сілтесе, A-дан A, B және D түйіндеріне бұрынғы ретімен жетуге болады."
+    },
+    "en": {
+      "question": "Given singly linked list A→B→C→D, which single assignment removes C from the chain starting at A while retaining every other node in order?",
+      "options": [
+        "B.next = D",
+        "A.next = D",
+        "D.next = B",
+        "B.next = C",
+        "C.next = B"
+      ],
+      "explanation": "B is the predecessor of C. Pointing B directly at D leaves A, B and D reachable in their original order."
+    }
+  },
+  {
+    "topic": 8,
+    "correct": [
+      2
+    ],
+    "ru": {
+      "question": "В пустую таблицу из 7 ячеек вставляют 6, 13, 20 с h(k)=k mod 7 и линейным пробированием (шаг +1 по кругу). В какую ячейку попадёт 13? Индексы с нуля.",
+      "options": [
+        "4",
+        "6",
+        "0",
+        "1",
+        "3"
+      ],
+      "explanation": "У ключей одинаковый начальный индекс 6. Его уже занял ключ 6, поэтому ключ 13 после перехода через конец таблицы попадает в ячейку 0."
+    },
+    "kk": {
+      "question": "7 ұяшықтан тұратын бос кестеге 6, 13, 20 кілттері ретімен енгізіледі. h(k)=k mod 7, сызықтық сынамалау қадамы шеңбер бойымен +1. Индекстер нөлден басталады. 13 қай ұяшыққа түседі?",
+      "options": [
+        "4",
+        "6",
+        "0",
+        "1",
+        "3"
+      ],
+      "explanation": "Бастапқы индекс барлық кілт үшін 6. Оны 6 кілті иеленгендіктен, 13 кілті кестенің басына өтіп, 0 ұяшығына түседі."
+    },
+    "en": {
+      "question": "Insert 6, 13 and 20 in order into an empty table of size 7 with h(k)=k mod 7 and linear probing (+1, wrapping around). Which zero-based slot receives 13?",
+      "options": [
+        "4",
+        "6",
+        "0",
+        "1",
+        "3"
+      ],
+      "explanation": "All keys start at index 6. Key 6 already occupies it, so 13 wraps around and takes slot 0."
+    }
+  },
+  {
+    "topic": 8,
+    "correct": [
+      3
+    ],
+    "ru": {
+      "question": "При поиске ключа линейным пробированием встретились: другой ключ, метка удаления, искомый ключ, пустая ячейка. Сколько ячеек проверит корректный поиск?",
+      "options": [
+        "1",
+        "2",
+        "4",
+        "3",
+        "5"
+      ],
+      "explanation": "Метка удаления не завершает поиск: за ней может быть ключ, сдвинутый коллизией. Поиск остановится в третьей ячейке при совпадении ключей."
+    },
+    "kk": {
+      "question": "Кілтті сызықтық сынамалаумен іздегенде басқа кілт, өшірілген ұяшық белгісі, ізделетін кілт, бос ұяшық ретімен орналасқан. Дұрыс іздеу неше ұяшықты тексереді?",
+      "options": [
+        "1",
+        "2",
+        "4",
+        "3",
+        "5"
+      ],
+      "explanation": "Өшіру белгісі іздеуді тоқтатпайды: коллизия салдарынан кілт одан кейін орналасуы мүмкін. Ізделген кілт үшінші ұяшықтан табылғанда іздеу аяқталады."
+    },
+    "en": {
+      "question": "A linear-probing search encounters, in order, a different key, a deletion marker, the target key and a never-used slot. How many slots does a correct search inspect?",
+      "options": [
+        "1",
+        "2",
+        "4",
+        "3",
+        "5"
+      ],
+      "explanation": "A deletion marker does not end a search; a displaced key may lie beyond it. The search stops on the match in the third slot."
+    }
+  },
+  {
+    "topic": 9,
+    "correct": [
+      0
+    ],
+    "ru": {
+      "question": "В пустое двоичное дерево поиска вставили 6,4,8,2,5. Каков результат симметричного обхода (левое поддерево, корень, правое поддерево)?",
+      "options": [
+        "2, 4, 5, 6, 8",
+        "6, 4, 2, 5, 8",
+        "2, 5, 4, 8, 6",
+        "6, 8, 4, 5, 2",
+        "4, 2, 5, 6, 8"
+      ],
+      "explanation": "У корня 6 левое поддерево с корнем 4 и детьми 2, 5; справа находится 8. Обход сначала выдаёт 2, 4, 5, затем 6 и 8."
+    },
+    "kk": {
+      "question": "Бос екілік іздеу ағашына 6,4,8,2,5 ретімен енгізілді. Симметриялық аралау (сол жақ ішкі ағаш, түбір, оң жақ ішкі ағаш) қандай нәтиже береді?",
+      "options": [
+        "2, 4, 5, 6, 8",
+        "6, 4, 2, 5, 8",
+        "2, 5, 4, 8, 6",
+        "6, 8, 4, 5, 2",
+        "4, 2, 5, 6, 8"
+      ],
+      "explanation": "6 түбірінің сол жағында 4 тұр, оның балалары 2 және 5. Оң жағында 8 тұр. Аралау реті: 2, 4, 5, 6, 8."
+    },
+    "en": {
+      "question": "Insert 6,4,8,2,5 into an empty binary search tree. What is its inorder traversal (left subtree, root, right subtree)?",
+      "options": [
+        "2, 4, 5, 6, 8",
+        "6, 4, 2, 5, 8",
+        "2, 5, 4, 8, 6",
+        "6, 8, 4, 5, 2",
+        "4, 2, 5, 6, 8"
+      ],
+      "explanation": "Root 6 has left child 4 with children 2 and 5, and right child 8. Visiting the left subtree first gives 2, 4, 5, then 6 and 8."
+    }
+  },
+  {
+    "topic": 9,
+    "correct": [
+      4
+    ],
+    "ru": {
+      "question": "Min-куча задана массивом [1,4,3,8,6,9] по уровням. Удаляют минимум, переносят последний элемент в корень и просеивают вниз, меняя с меньшим ребёнком. Какой массив получится?",
+      "options": [
+        "[9,4,3,8,6]",
+        "[4,6,3,8,9]",
+        "[3,4,6,8,9]",
+        "[3,9,4,8,6]",
+        "[3,4,9,8,6]"
+      ],
+      "explanation": "После переноса 9 в корень его дети — 4 и 3. Меняем 9 с 3. У новой позиции 9 детей уже нет; остальные элементы остаются на месте."
+    },
+    "kk": {
+      "question": "Минимум үймесі деңгейлер бойынша [1,4,3,8,6,9] массивімен берілген. Минимумды алып, соңғы элементті түбірге көшіреді де, кіші баласымен алмастырып төмен түсіреді. Қандай массив шығады?",
+      "options": [
+        "[9,4,3,8,6]",
+        "[4,6,3,8,9]",
+        "[3,4,6,8,9]",
+        "[3,9,4,8,6]",
+        "[3,4,9,8,6]"
+      ],
+      "explanation": "9 түбірге көшкен соң оның балалары 4 пен 3 болады. 9 бен 3 орын ауыстырады. Жаңа орнында 9-дың балалары жоқ, қалған элементтер орнында қалады."
+    },
+    "en": {
+      "question": "A min-heap in level order is [1,4,3,8,6,9]. Remove the minimum, move the last element to the root and sift down by swapping with the smaller child. What array results?",
+      "options": [
+        "[9,4,3,8,6]",
+        "[4,6,3,8,9]",
+        "[3,4,6,8,9]",
+        "[3,9,4,8,6]",
+        "[3,4,9,8,6]"
+      ],
+      "explanation": "Moving 9 to the root gives it children 4 and 3. Swap 9 with 3. Its new position has no children; other elements stay in place."
+    }
+  },
+  {
+    "topic": 10,
+    "correct": [
+      1
+    ],
+    "ru": {
+      "question": "В неориентированном графе есть только рёбра A–B, A–C, B–D, D–E и C–E. Сколько рёбер в кратчайшем пути из A в E?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "explanation": "Из A на первом слое BFS находятся B и C. Из C достижима E на втором слое, прямого ребра A–E нет."
+    },
+    "kk": {
+      "question": "Бағытталмаған графта тек A–B, A–C, B–D, D–E және C–E қырлары бар. A-дан E-ге дейінгі ең қысқа жолда неше қыр бар?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "explanation": "BFS бірінші қабатта A-ның көршілері B және C-ні табады. C арқылы E-ге екінші қабатта жетеміз; A–E тікелей қыры жоқ."
+    },
+    "en": {
+      "question": "An undirected graph has only edges A–B, A–C, B–D, D–E and C–E. How many edges are in a shortest path from A to E?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "explanation": "The first BFS layer from A contains B and C. C reaches E in the second layer, and there is no direct A–E edge."
+    }
+  },
+  {
+    "topic": 10,
+    "correct": [
+      2
+    ],
+    "ru": {
+      "question": "Даны только дуги A→B (7), A→C (2), C→B (1), B→D (2), C→D (6). Какое кратчайшее расстояние от A до D получит алгоритм Дейкстры?",
+      "options": [
+        "3",
+        "4",
+        "5",
+        "7",
+        "8"
+      ],
+      "explanation": "Через C расстояние до B улучшается с 7 до 3. Затем путь через B даёт D значение 3+2=5, что лучше пути A→C→D стоимостью 8."
+    },
+    "kk": {
+      "question": "Тек A→B (7), A→C (2), C→B (1), B→D (2), C→D (6) доғалары берілген. Дейкстра алгоритмі A-дан D-ге дейін қандай ең қысқа қашықтық табады?",
+      "options": [
+        "3",
+        "4",
+        "5",
+        "7",
+        "8"
+      ],
+      "explanation": "C арқылы B-ге дейінгі қашықтық 7-ден 3-ке қысқарады. Енді B арқылы D-ге қашықтық 3+2=5 болады. Бұл құны 8 болатын A→C→D жолынан қысқа."
+    },
+    "en": {
+      "question": "The only directed edges are A→B (7), A→C (2), C→B (1), B→D (2), C→D (6). What shortest distance from A to D does Dijkstra’s algorithm find?",
+      "options": [
+        "3",
+        "4",
+        "5",
+        "7",
+        "8"
+      ],
+      "explanation": "Going through C reduces the distance to B from 7 to 3. From B, D costs 3+2=5, improving on A→C→D with cost 8."
+    }
+  }
+]

@@ -128,16 +128,16 @@ export const metadata: Metadata = {
     // ориентируются именно на него
     "mobile-web-app-capable": "yes",
   },
-  // Суффикс -oyu-v5 в именах иконок: iOS и Safari кэшируют файл по адресу и
+  // Суффикс -yg2 в именах иконок: iOS и Safari кэшируют файл по адресу и
   // после смены картинки продолжали показывать старую даже у заново
   // добавленного ярлыка. Новое имя — единственный надёжный сброс.
   icons: {
     icon: [
-      { url: "/favicon-yg1.png", sizes: "64x64", type: "image/png" },
-      { url: "/icon-192-yg1.png", sizes: "192x192", type: "image/png" },
-      { url: "/icon-512-yg1.png", sizes: "512x512", type: "image/png" },
+      { url: "/favicon-yg2.png", sizes: "64x64", type: "image/png" },
+      { url: "/icon-192-yg2.png", sizes: "192x192", type: "image/png" },
+      { url: "/icon-512-yg2.png", sizes: "512x512", type: "image/png" },
     ],
-    apple: "/apple-icon-yg1.png",
+    apple: "/apple-icon-yg2.png",
   },
 };
 

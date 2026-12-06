@@ -22,9 +22,9 @@ const PRECACHE = [
   "/courses",
   "/workspace",
   "/profile",
-  "/logo-yg.svg",
-  "/favicon-yg1.png",
-  "/icon-192-yg1.png",
+  "/logo-yg-original-blue-tight.png",
+  "/favicon-yg2.png",
+  "/icon-192-yg2.png",
   "/calendar",
   "/progress",
   "/account",
@@ -33,9 +33,6 @@ const PRECACHE = [
   "/events",
   "/offline",
   "/manifest.webmanifest",
-  "/favicon-oyu-v5.png",
-  "/icon-192-oyu-v5.png",
-  "/logo-oyu-v5.webp",
   "/characters/slim.webp",
   "/characters/fit.webp",
   "/characters/jacked.webp",
@@ -50,7 +47,7 @@ self.addEventListener("install", (event) => {
   // НЕ вызываем skipWaiting: новый воркер ждёт, пока пользователь сам нажмёт
   // «Обновить» или переоткроет приложение. Подмена кэша под открытой сессией
   // ломает ленивые чанки — экран падает в белое на ровном месте.
-  event.waitUntil(fillShell());
+  event.waitUntil(caches.open(SHELL).then(cache => cache.add("/offline")));
 });
 
 /**
@@ -68,17 +65,15 @@ async function fillShell() {
   const cache = await caches.open(SHELL);
   // addAll падает целиком, если хоть один адрес отдал не 200; кладём по
   // одному, чтобы единственная неудача не оставила приложение без кэша
-  await Promise.all(
-    PRECACHE.map(async (url) => {
-      try {
-        if (await cache.match(url)) return;
-        const res = await fetch(new Request(url, { cache: "reload" }));
-        if (res.ok && !res.redirected) await cache.put(url, res);
-      } catch {
-        /* нет сети — докладём в следующий раз */
-      }
-    }),
-  );
+  for (const url of PRECACHE) {
+    try {
+      if (await cache.match(url)) continue;
+      const res = await fetch(new Request(url, { cache: "reload" }));
+      if (res.ok && !res.redirected) await cache.put(url, res);
+    } catch {
+      /* нет сети — докладём в следующий раз */
+    }
+  }
 }
 
 self.addEventListener("activate", (event) => {
@@ -229,15 +224,14 @@ async function navigate(event) {
         setTimeout(() => reject(new Error("slow-network")), 3500),
       ),
     ]);
-    if (fresh && fresh.ok) {
+    if (fresh && fresh.ok && !fresh.redirected && isInstant(path)) {
       cache.put(event.request, fresh.clone()).catch(() => {});
     }
     return fresh;
   } catch {
     const cached =
       (await cache.match(event.request)) ||
-      (await cache.match(new URL(event.request.url).pathname)) ||
-      (await cache.match("/app"));
+      (await cache.match(new URL(event.request.url).pathname));
     // Ответ «после редиректа» браузер для перехода по ссылке не примет — такой мог остаться от прежней версии воркера.
     const usable = cached && !cached.redirected ? cached : null;
     return usable || (await cache.match("/offline")) || Response.error();
@@ -344,8 +338,8 @@ self.addEventListener("push", (event) => {
   event.waitUntil(
     self.registration.showNotification(title, {
       body: data.body || "",
-      icon: "/icon-192-oyu-v5.png",
-      badge: "/favicon-oyu-v5.png",
+      icon: "/icon-192-yg2.png",
+      badge: "/favicon-yg2.png",
       tag,
       // renotify true осмысленно только с тем же тегом: обновление статуса
       // задачи должно заменять прошлое уведомление, а не копиться стопкой
@@ -435,12 +429,6 @@ self.addEventListener("sync", (event) => {
 self.addEventListener("periodicsync", (event) => {
   if (event.tag !== "yd-refresh-shell") return;
   event.waitUntil(
-    caches.open(SHELL).then((cache) =>
-      Promise.all(
-        ["/app", "/today", "/offline"].map((url) =>
-          cache.add(new Request(url, { cache: "reload" })).catch(() => {}),
-        ),
-      ),
-    ),
+    fillShell(),
   );
 });

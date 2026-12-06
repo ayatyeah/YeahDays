@@ -1,0 +1,434 @@
+[
+  {
+    "topic": 1,
+    "correct": [
+      1
+    ],
+    "ru": {
+      "question": "Мастерская А расходует 18 л воды на 120 деталей, мастерская Б — 2,1 м³ на 15 000 деталей. Какой вывод верен для расхода на одну деталь?",
+      "options": [
+        "А расходует на 10 мл меньше Б.",
+        "Б расходует на 10 мл меньше А.",
+        "Обе расходуют по 150 мл.",
+        "Б расходует на 100 мл меньше А."
+      ],
+      "explanation": "В А расход равен 18 000 / 120 = 150 мл на деталь. В Б 2,1 м³ = 2 100 000 мл, значит, на деталь приходится 140 мл. Разница равна 10 мл в пользу Б."
+    },
+    "kk": {
+      "question": "А шеберханасы 120 бөлшекке 18 л су, ал Б шеберханасы 15 000 бөлшекке 2,1 м³ су жұмсайды. Бір бөлшекке жұмсалатын су туралы қай тұжырым дұрыс?",
+      "options": [
+        "А шеберханасы Б-дан 10 мл аз жұмсайды.",
+        "Б шеберханасы А-дан 10 мл аз жұмсайды.",
+        "Екеуі де 150 мл жұмсайды.",
+        "Б шеберханасы А-дан 100 мл аз жұмсайды."
+      ],
+      "explanation": "А шеберханасында бір бөлшекке 18 000 / 120 = 150 мл су кетеді. Б шеберханасында 2,1 м³ = 2 100 000 мл, бір бөлшекке 140 мл кетеді. Демек, Б шеберханасы 10 мл су үнемдейді."
+    },
+    "en": {
+      "question": "Workshop A uses 18 L of water for 120 parts. Workshop B uses 2.1 m³ for 15,000 parts. Which comparison of water use per part is correct?",
+      "options": [
+        "A uses 10 mL less than B.",
+        "B uses 10 mL less than A.",
+        "Both use 150 mL.",
+        "B uses 100 mL less than A."
+      ],
+      "explanation": "A uses 18,000 / 120 = 150 mL per part. B uses 2,100,000 / 15,000 = 140 mL per part after converting cubic metres to millilitres. B therefore uses 10 mL less."
+    }
+  },
+  {
+    "topic": 1,
+    "correct": [
+      3
+    ],
+    "ru": {
+      "question": "Два одинаковых билета стоили по 10 000 ₸. Цену первого сначала снизили на 20%, затем повысили на 25% от новой цены. Цену второго сразу повысили на 2%. Какой билет теперь дороже и на сколько?",
+      "options": [
+        "Первый на 300 ₸.",
+        "Второй на 700 ₸.",
+        "Цены равны.",
+        "Второй на 200 ₸."
+      ],
+      "explanation": "После скидки первый билет стоит 8 000 ₸. Повышение на 25% от 8 000 добавляет 2 000 ₸, итог — 10 000 ₸. Второй стоит 10 200 ₸. Складывать проценты первого билета нельзя, поскольку у них разные основания."
+    },
+    "kk": {
+      "question": "Екі бірдей билеттің әрқайсысы 10 000 ₸ тұратын. Біріншісінің бағасын 20%-ға түсіріп, кейін жаңа бағасын 25%-ға көтерді. Екіншісінің бағасын бірден 2%-ға көтерді. Қай билет қаншаға қымбат?",
+      "options": [
+        "Біріншісі 300 ₸-ге.",
+        "Екіншісі 700 ₸-ге.",
+        "Бағалары тең.",
+        "Екіншісі 200 ₸-ге."
+      ],
+      "explanation": "Жеңілдіктен кейін бірінші билет 8 000 ₸ тұрады. Осы соманың 25%-ы 2 000 ₸, сондықтан жаңа баға 10 000 ₸ болады. Екінші билет 10 200 ₸ тұрады. Бірінші билет үшін екі пайыз әртүрлі сомадан есептелген."
+    },
+    "en": {
+      "question": "Two tickets initially cost ₸10,000 each. The price of the first fell by 20% and then rose by 25% of its reduced price. The second price rose by 2% once. Which ticket is now dearer and by how much?",
+      "options": [
+        "The first by ₸300.",
+        "The second by ₸700.",
+        "They cost the same.",
+        "The second by ₸200."
+      ],
+      "explanation": "The first price falls to ₸8,000. Its 25% increase adds ₸2,000, bringing it back to ₸10,000. The second price is ₸10,200. Simply adding the two percentages would ignore their different bases."
+    }
+  },
+  {
+    "topic": 2,
+    "correct": [
+      0
+    ],
+    "ru": {
+      "question": "Первая машина заполняет пустой резервуар за 6 ч, вторая — за 3 ч. Обе работали вместе 1 ч, затем вторую выключили. За сколько часов от начала будет заполнен резервуар при постоянных скоростях?",
+      "options": [
+        "4",
+        "3",
+        "2",
+        "5"
+      ],
+      "explanation": "За первый час заполнена 1/6 + 1/3 = 1/2 резервуара. Первой машине на оставшуюся половину нужно (1/2) / (1/6) = 3 ч. Добавляем уже прошедший час и получаем 4 ч."
+    },
+    "kk": {
+      "question": "Бірінші сорғы бос ыдысты 6 сағатта, екіншісі 3 сағатта толтырады. Екеуі бірге 1 сағат жұмыс істеген соң екінші сорғы өшірілді. Жылдамдықтары тұрақты болса, ыдыс жұмыс басталғаннан кейін неше сағатта толады?",
+      "options": [
+        "4",
+        "3",
+        "2",
+        "5"
+      ],
+      "explanation": "Алғашқы сағатта ыдыстың 1/6 + 1/3 = 1/2 бөлігі толады. Қалған жартысын бірінші сорғы (1/2) / (1/6) = 3 сағатта толтырады. Өткен бір сағатты қоссақ, жалпы уақыт 4 сағат."
+    },
+    "en": {
+      "question": "One pump fills an empty tank in 6 hours and another in 3 hours. Both run for 1 hour, then the second stops. At constant rates, how many hours after the start will the tank be full?",
+      "options": [
+        "4",
+        "3",
+        "2",
+        "5"
+      ],
+      "explanation": "In the first hour the pumps fill 1/6 + 1/3 = 1/2 of the tank. The first pump needs (1/2) / (1/6) = 3 more hours. Including the first hour gives 4 hours in total."
+    }
+  },
+  {
+    "topic": 2,
+    "correct": [
+      2
+    ],
+    "ru": {
+      "question": "Прямоугольная клумба имеет размеры 8 м × 5 м. Вокруг неё снаружи проложена дорожка шириной 0,5 м со всех сторон, внешний контур прямоугольный. Сколько плиток площадью 0,25 м² нужно для дорожки без учёта отходов?",
+      "options": [
+        "28",
+        "52",
+        "56",
+        "216"
+      ],
+      "explanation": "Внешние размеры равны 9 м и 6 м: к каждой стороне добавляется по 0,5 м с обоих концов. Площадь дорожки равна 9 × 6 − 8 × 5 = 14 м². Делим на площадь плитки: 14 / 0,25 = 56."
+    },
+    "kk": {
+      "question": "Өлшемі 8 м × 5 м тік төртбұрышты гүлзардың сыртын ені 0,5 м жолақ қоршайды. Сыртқы шекарасы да тік төртбұрыш. Қалдықты есептемегенде, жолаққа ауданы 0,25 м² болатын неше тақта қажет?",
+      "options": [
+        "28",
+        "52",
+        "56",
+        "216"
+      ],
+      "explanation": "Сыртқы өлшемдері 9 м және 6 м: ұзындығы мен еніне екі жақтан да 0,5 м қосылады. Жолақтың ауданы 9 × 6 − 8 × 5 = 14 м². Оны бір тақтаның ауданына бөлеміз: 14 / 0,25 = 56."
+    },
+    "en": {
+      "question": "A rectangular flower bed measures 8 m by 5 m. A path 0.5 m wide runs around the outside on all four sides, forming a rectangular outer boundary. Ignoring waste, how many tiles of area 0.25 m² are needed for the path?",
+      "options": [
+        "28",
+        "52",
+        "56",
+        "216"
+      ],
+      "explanation": "Adding 0.5 m on both ends of each dimension gives outer dimensions of 9 m by 6 m. The path area is 9 × 6 − 8 × 5 = 14 m². Divide by one tile’s area: 14 / 0.25 = 56."
+    }
+  },
+  {
+    "topic": 3,
+    "correct": [
+      3
+    ],
+    "ru": {
+      "question": "Отчёт по обращениям в январе: поступило 80, решено 60. В феврале: поступило 120, решено 84. Какую долю всех поступивших за эти два месяца составляют решённые? Каждое обращение учитывается только в месяце поступления.",
+      "options": [
+        "70%",
+        "72,5%",
+        "75%",
+        "72%"
+      ],
+      "explanation": "Суммируем количества: решено 60 + 84 = 144 из 80 + 120 = 200. Общая доля равна 144/200 = 72%. Простое среднее месячных процентов даёт 72,5%, но игнорирует разные объёмы обращений."
+    },
+    "kk": {
+      "question": "Қаңтарда 80 өтініш түсіп, 60-ы шешілді. Ақпанда 120 өтініш түсіп, 84-і шешілді. Екі айда түскен өтініштердің қанша пайызы шешілді? Әр өтініш тек түскен айында есептеледі.",
+      "options": [
+        "70%",
+        "72,5%",
+        "75%",
+        "72%"
+      ],
+      "explanation": "Шешілген өтініш саны 60 + 84 = 144, барлығы 80 + 120 = 200 өтініш түсті. Жалпы үлес 144/200 = 72%. Айлық пайыздардың жай орташа мәні 72,5% береді, бірақ екі айдағы өтініш саны бірдей емес."
+    },
+    "en": {
+      "question": "A report shows 80 requests received and 60 resolved in January. In February, 120 were received and 84 resolved. Each request is counted only in its arrival month. What percentage of all requests received over the two months was resolved?",
+      "options": [
+        "70%",
+        "72.5%",
+        "75%",
+        "72%"
+      ],
+      "explanation": "Add counts before dividing. There were 60 + 84 = 144 resolved requests out of 80 + 120 = 200 received. That gives 72%. Averaging the monthly percentages would give 72.5% but would disregard the different monthly totals."
+    }
+  },
+  {
+    "topic": 3,
+    "correct": [
+      1
+    ],
+    "ru": {
+      "question": "График показывает накопленное число заявок с начала дня: к 09:00 — 25, к 10:00 — 43, к 12:00 — 75, к 15:00 — 117. В каком интервале среднее число новых заявок в час было наибольшим?",
+      "options": [
+        "10:00–12:00",
+        "09:00–10:00",
+        "12:00–15:00",
+        "Во всех одинаково"
+      ],
+      "explanation": "Берём разности соседних показаний и делим на длительность. Получаем 18/1 = 18, 32/2 = 16 и 42/3 = 14 заявок в час. Самый большой прирост за весь интервал (42) не означает самой высокой часовой скорости."
+    },
+    "kk": {
+      "question": "Графикте күн басынан бері түскен өтінімдердің жиынтық саны берілген: 09:00-де — 25, 10:00-де — 43, 12:00-де — 75, 15:00-де — 117. Қай аралықта бір сағатқа шаққандағы жаңа өтінімдердің орташа саны ең көп болды?",
+      "options": [
+        "10:00–12:00",
+        "09:00–10:00",
+        "12:00–15:00",
+        "Барлық аралықта бірдей"
+      ],
+      "explanation": "Көршілес мәндердің айырмасын уақыт аралығына бөлеміз: 18/1 = 18, 32/2 = 16 және 42/3 = 14 өтінім/сағат. Соңғы аралықта жалпы өсім 42 болғанымен, бір сағаттағы өсім аз."
+    },
+    "en": {
+      "question": "A chart shows cumulative requests since the start of the day: 25 by 09:00, 43 by 10:00, 75 by 12:00 and 117 by 15:00. Which interval had the highest average number of new requests per hour?",
+      "options": [
+        "10:00–12:00",
+        "09:00–10:00",
+        "12:00–15:00",
+        "They were all equal"
+      ],
+      "explanation": "Subtract consecutive readings and divide by elapsed hours. The rates are 18/1 = 18, 32/2 = 16 and 42/3 = 14 per hour. The largest total increase (42) occurred over three hours, so it does not give the highest rate."
+    }
+  },
+  {
+    "topic": 4,
+    "correct": [
+      2
+    ],
+    "ru": {
+      "question": "Заполни пропуск: «Число опрошенных выросло вдвое. ___ выборка всё ещё состоит только из посетителей одного сайта». Какое слово передаёт отношение между фразами?",
+      "options": [
+        "Следовательно,",
+        "Например,",
+        "Однако",
+        "Иначе"
+      ],
+      "explanation": "Первая фраза сообщает об увеличении размера выборки. Вторая указывает на ограничение, которое сохранилось вопреки этому улучшению. Нужен переход с противопоставлением: «Однако»."
+    },
+    "kk": {
+      "question": "Бос орынды толтыр: «Сауалнамаға қатысқандар саны екі есе артты. ___ іріктеме әлі де бір сайттың келушілерінен ғана тұрады». Қай сөз сөйлемдер арасындағы байланысты білдіреді?",
+      "options": [
+        "Демек,",
+        "Мысалы,",
+        "Алайда",
+        "Әйтпесе"
+      ],
+      "explanation": "Бірінші сөйлемде іріктеме көлемінің ұлғайғаны айтылады. Екінші сөйлем осыған қарамастан сақталған шектеуді көрсетеді. Қарсылық мәнін «Алайда» сөзі береді."
+    },
+    "en": {
+      "question": "Complete the passage: “The number of respondents doubled. ___ the sample still contains only visitors to a single website.” Which connector captures the relationship?",
+      "options": [
+        "Therefore,",
+        "For example,",
+        "However,",
+        "Otherwise,"
+      ],
+      "explanation": "The first sentence reports an improvement in sample size. The second points to a limitation that persists despite this improvement. The contrast is expressed by “However”."
+    }
+  },
+  {
+    "topic": 4,
+    "correct": [
+      0
+    ],
+    "ru": {
+      "question": "«Внешний аудит начнётся только после подписания протокола. Протокол уже подписан. ___». Какое продолжение сохраняет логику текста?",
+      "options": [
+        "Это необходимое условие выполнено; время начала ещё не указано.",
+        "Аудит обязательно уже начался.",
+        "Аудит завершился до подписания.",
+        "Подпись протокола больше не является условием аудита."
+      ],
+      "explanation": "Подписание — условие, без которого начало невозможно. Из того, что протокол подписан, не следует, что аудит начался немедленно: могли остаться другие условия или ожидание назначенной даты."
+    },
+    "kk": {
+      "question": "«Сыртқы аудит хаттамаға қол қойылғаннан кейін ғана басталады. Хаттамаға қол қойылды. ___». Қай жалғасы мәтіннің логикасына сай?",
+      "options": [
+        "Осы қажетті шарт орындалды, бірақ басталу уақыты әлі көрсетілмеген.",
+        "Аудит міндетті түрде басталып кетті.",
+        "Аудит хаттамаға қол қойылғанға дейін аяқталды.",
+        "Хаттамаға қол қою енді аудиттің шарты емес."
+      ],
+      "explanation": "Хаттамаға қол қойылмаса, аудит басталмайды. Алайда қол қойылғаны аудиттің бірден басталғанын білдірмейді: басқа шарттар немесе белгіленген күн болуы мүмкін."
+    },
+    "en": {
+      "question": "“The external audit will begin only after the record has been signed. The record has now been signed. ___” Which continuation preserves the logic?",
+      "options": [
+        "This necessary condition is met, but a start time has not been stated.",
+        "The audit must already have begun.",
+        "The audit ended before the record was signed.",
+        "Signing the record is no longer a condition for the audit."
+      ],
+      "explanation": "Signing is required before the audit may begin. Meeting that condition does not establish that work started immediately. Other conditions or a scheduled start date could still matter."
+    }
+  },
+  {
+    "topic": 5,
+    "correct": [
+      1
+    ],
+    "ru": {
+      "question": "В отчёте сказано: «Все заявки из вечерней очереди проверил эксперт. Некоторые заявки из вечерней очереди вернули на доработку». Какой вывод обязателен?",
+      "options": [
+        "Все проверенные экспертом заявки вернули.",
+        "Хотя бы одну проверенную экспертом заявку вернули.",
+        "Только вечерние заявки вернули.",
+        "Хотя бы одна вечерняя заявка не прошла проверку эксперта."
+      ],
+      "explanation": "Возьми любую из вечерних заявок, возвращённых на доработку. Такая заявка существует по второй фразе, а по первой её проверил эксперт. Об остальных проверенных и о дневных заявках достаточных сведений нет."
+    },
+    "kk": {
+      "question": "Есепте: «Кешкі кезектегі барлық өтінімді сарапшы тексерді. Кешкі кезектегі кейбір өтінімдер түзетуге қайтарылды» делінген. Қай қорытынды міндетті түрде дұрыс?",
+      "options": [
+        "Сарапшы тексерген барлық өтінім қайтарылды.",
+        "Сарапшы тексерген кемінде бір өтінім қайтарылды.",
+        "Тек кешкі өтінімдер қайтарылды.",
+        "Кемінде бір кешкі өтінімді сарапшы тексермеді."
+      ],
+      "explanation": "Түзетуге қайтарылған кешкі өтінімдердің бірін алайық. Екінші сөйлем бойынша мұндай өтінім бар, ал бірінші сөйлем бойынша оны сарапшы тексерген. Басқа тексерілген өтінімдер мен күндізгі өтінімдер туралы дерек жеткіліксіз."
+    },
+    "en": {
+      "question": "A report states: “An expert checked every application in the evening queue. Some applications from the evening queue were returned for revision.” Which conclusion must follow?",
+      "options": [
+        "All applications checked by the expert were returned.",
+        "At least one application checked by the expert was returned.",
+        "Only evening applications were returned.",
+        "At least one evening application was not checked by the expert."
+      ],
+      "explanation": "Consider any evening application returned for revision. The second statement says such an application exists. The first says that the expert checked it. Neither statement establishes what happened to all other checked applications or to daytime applications."
+    }
+  },
+  {
+    "topic": 5,
+    "correct": [
+      3
+    ],
+    "ru": {
+      "question": "Текст: «После открытия второго окна выдачи медианное время ожидания в пятницу уменьшилось с 12 до 8 минут. Во вторую из этих пятниц посетителей было меньше, чем в предыдущую». Какой вывод подтверждён?",
+      "options": [
+        "Каждый посетитель стал ждать ровно на 4 минуты меньше.",
+        "Снижение вызвано только открытием окна.",
+        "Среднее арифметическое время ожидания снизилось на треть.",
+        "Медиана снизилась на 4 минуты; отдельный вклад нового окна не установлен."
+      ],
+      "explanation": "Разность медиан равна 12 − 8 = 4 минутам. Вместе с числом окон изменилось число посетителей, поэтому их эффекты не разделены. Медиана не сообщает ни время каждого посетителя, ни среднее арифметическое."
+    },
+    "kk": {
+      "question": "Мәтін: «Екінші қызмет көрсету терезесі ашылған соң жұма күнгі күту уақытының медианасы 12 минуттан 8 минутқа түсті. Осы жұмада келушілер алдыңғы жұмаға қарағанда аз болды». Қай тұжырым мәтінмен расталады?",
+      "options": [
+        "Әр келуші дәл 4 минут аз күтті.",
+        "Күту уақыты тек жаңа терезенің ашылуынан қысқарды.",
+        "Күту уақытының арифметикалық ортасы үштен бірге азайды.",
+        "Медиана 4 минутқа азайды; жаңа терезенің жеке әсері анықталмаған."
+      ],
+      "explanation": "Медианалардың айырмасы 12 − 8 = 4 минут. Терезелер санымен бірге келушілер саны да өзгерді, сондықтан екі фактордың әсерін ажырату мүмкін емес. Медиана әр адамның күту уақытын да, арифметикалық ортаны да көрсетпейді."
+    },
+    "en": {
+      "question": "A report says: “After a second service counter opened, the median Friday waiting time fell from 12 to 8 minutes. Fewer visitors came on the later Friday.” Which conclusion is supported?",
+      "options": [
+        "Every visitor waited exactly 4 fewer minutes.",
+        "The new counter alone caused the decrease.",
+        "The arithmetic mean waiting time fell by one third.",
+        "The median fell by 4 minutes; the effect of the new counter alone is unknown."
+      ],
+      "explanation": "The medians differ by 12 − 8 = 4 minutes. Visitor numbers changed along with the number of counters, so the two effects cannot be separated. A median gives neither every individual wait nor the arithmetic mean."
+    }
+  },
+  {
+    "topic": 6,
+    "correct": [
+      2
+    ],
+    "ru": {
+      "question": "Источник А: «В опросе 60 из 100 студентов первого курса ездят на автобусе». Источник Б: «В опросе 120 из 300 студентов всех курсов ездят на автобусе». Какое сравнение обосновано без дополнительных данных?",
+      "options": [
+        "Во втором опросе и число, и доля выше.",
+        "За время между опросами студенты стали реже ездить на автобусе.",
+        "Доля в первом опросе выше на 20 процентных пунктов; состав групп различается.",
+        "Ровно 60% всех студентов города ездят на автобусе."
+      ],
+      "explanation": "Доли равны 60/100 = 60% и 120/300 = 40%, разность составляет 20 процентных пунктов. Число ответивших «да» во втором опросе больше, но его участники представляют другую группу. Временную динамику по этим данным установить нельзя."
+    },
+    "kk": {
+      "question": "А дереккөзі: «Сауалнамадағы 100 бірінші курс студентінің 60-ы автобуспен жүреді». Б дереккөзі: «Барлық курстан қатысқан 300 студенттің 120-сы автобуспен жүреді». Қосымша дерексіз қай салыстыру негізді?",
+      "options": [
+        "Екінші сауалнамада саны да, үлесі де жоғары.",
+        "Екі сауалнаманың арасында студенттер автобуспен сирек жүре бастаған.",
+        "Бірінші сауалнамадағы үлес 20 пайыздық тармаққа жоғары; топтардың құрамы әртүрлі.",
+        "Қаладағы барлық студенттің дәл 60%-ы автобуспен жүреді."
+      ],
+      "explanation": "Үлестер 60/100 = 60% және 120/300 = 40%. Айырмасы 20 пайыздық тармақ. Екінші сауалнамада автобуспен жүретіндердің саны көбірек, бірақ топтың құрамы басқа. Осы деректер уақыт бойынша өзгеріс туралы қорытынды жасауға жеткіліксіз."
+    },
+    "en": {
+      "question": "Source A: “In a survey of 100 first-year students, 60 travel by bus.” Source B: “In a survey of 300 students from all years, 120 travel by bus.” Which comparison needs no extra data?",
+      "options": [
+        "Both the count and the proportion are higher in the second survey.",
+        "Students used buses less often as time passed between the surveys.",
+        "The proportion in the first survey is 20 percentage points higher; the groups have different compositions.",
+        "Exactly 60% of all students in the city travel by bus."
+      ],
+      "explanation": "The proportions are 60/100 = 60% and 120/300 = 40%, a difference of 20 percentage points. The second survey has more bus users in absolute terms but represents a different group. The figures do not establish a change over time."
+    }
+  },
+  {
+    "topic": 6,
+    "correct": [
+      0
+    ],
+    "ru": {
+      "question": "Отчёт А приводит 900 поездок на велосипеде за 30 дней по ручному подсчёту на трёх улицах. Отчёт Б приводит 1 200 поездок за 30 дней по данным автоматических счётчиков на пяти улицах. Что лучше всего позволит проверить изменение потока на тех же улицах между периодами?",
+      "options": [
+        "Сравнить данные по одним и тем же улицам в сопоставимые дни, приведя методы подсчёта к единому правилу.",
+        "Сравнить только два общих числа, так как периоды равны по длине.",
+        "Поделить каждое число на количество улиц и считать разность изменением на каждой улице.",
+        "Исключить из отчёта Б 300 поездок, чтобы уравнять итоги."
+      ],
+      "explanation": "Даже при равной длине периодов охват улиц и метод регистрации различаются. Сопоставление одинаковых участков, дней и правил учёта устраняет эти конкретные различия. Среднее по улице не показывает, как изменился поток на совпадающих участках."
+    },
+    "kk": {
+      "question": "А есебінде үш көшеде 30 күн ішінде қолмен саналған 900 велосипед сапары көрсетілген. Б есебінде бес көшеде 30 күн ішінде автоматты санауыштар тіркеген 1 200 сапар көрсетілген. Екі кезеңде бір көшелердегі қозғалыс қалай өзгергенін тексерудің ең қолайлы тәсілі қайсы?",
+      "options": [
+        "Есептеу әдістерін бір ережеге келтіріп, бір көшелердің салыстыруға келетін күндердегі деректерін салыстыру.",
+        "Кезеңдер бірдей ұзақ болғандықтан, екі жалпы санды ғана салыстыру.",
+        "Әр санды көше санына бөліп, айырмасын әр көшедегі өзгеріс деп алу.",
+        "Жиынтықтар тең болуы үшін Б есебінен 300 сапарды алып тастау."
+      ],
+      "explanation": "Кезеңдер ұзақтығы бірдей болғанымен, қамтылған көшелер мен тіркеу әдістері әртүрлі. Бірдей учаскелерді, салыстырмалы күндерді және бірыңғай есеп ережесін қолдану осы айырмашылықтарды жояды. Бір көшеге шаққандағы орташа мән ортақ учаскелерде не өзгергенін көрсетпейді."
+    },
+    "en": {
+      "question": "Report A records 900 bicycle trips in 30 days using manual counts on three streets. Report B records 1,200 trips in 30 days using automatic counters on five streets. How can an analyst best check how traffic on the same streets changed between periods?",
+      "options": [
+        "Compare the same streets on comparable days, using a consistent counting rule across both methods.",
+        "Compare only the totals because the periods have equal length.",
+        "Divide each total by its street count and treat the difference as the change on every street.",
+        "Remove 300 trips from report B to make the totals match."
+      ],
+      "explanation": "Equal period lengths do not make coverage or counting methods equivalent. Matching locations, comparable days and counting rules addresses these specific differences. A per-street average does not reveal what happened at the matched locations."
+    }
+  }
+]

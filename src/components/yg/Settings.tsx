@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { signOut } from "@/lib/signOut";
+import { useThemeStore } from "@/store/useThemeStore";
 import { useSyncStatus } from "@/store/useSyncStatus";
 import { useYgStore, type YgPrefs } from "@/store/useYgStore";
 import { ACCENTS, COURSES } from "@/lib/yg/data";
@@ -55,6 +56,8 @@ function Seg<T extends string>({ opts, cur, pick }: { opts: [T, string][]; cur: 
 
 function useRows(sec: Sec): Row[] {
   const s = useYgStore();
+  const theme = useThemeStore(state => state.theme);
+  const setTheme = useThemeStore(state => state.setTheme);
   const { go, toast } = useYg();
   const lms = useLms();
   const params = useSearchParams();
@@ -114,6 +117,7 @@ function useRows(sec: Sec): Row[] {
     ]);
   }
   if (sec === "sys") return [
+    { label: "Тема приложения", body: <Seg opts={[["dark", "Тёмная"], ["light", "Светлая"]]} cur={theme} pick={setTheme} /> },
     { label: "Язык", body: <Seg opts={[["RU", "RU"], ["EN", "EN"], ["KK", "KK"]]} cur={s.lang} pick={s.setLang} /> },
     { label: "Акцентный цвет", body: <>{ACCENTS.map(([c, l]) => <button key={c} className="yg-swatch" onClick={() => s.setAccent(c)} aria-pressed={s.accent.toUpperCase() === c} aria-label={l} title={l} style={{ ["--sw" as string]: c }} />)}</> },
     { label: "Анимации", body: <Seg opts={[["full", "Все"], ["less", "Меньше"]]} cur={p.motion} pick={(v) => s.setPref("motion", v)} /> },

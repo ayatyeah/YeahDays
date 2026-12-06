@@ -39,3 +39,36 @@
 .meter::-moz-progress-bar {background:var(--g-accent);border-radius:inherit}
 
 .practiceGroup {width:100%;max-width:840px;min-width:0;box-sizing:border-box;margin-inline:auto;padding:16px 12px 128px}
+
+.folderTrail {display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;color:var(--g-muted);font-size:14px}
+.folderTrail a {display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:3px}
+.ktFolders {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(185px,100%),1fr));gap:12px;margin-bottom:20px}
+.ktFolders a {position:relative;isolation:isolate;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:25px 15px 16px;min-height:85px;color:var(--g-text);font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+.ktFolders a::before {content:"";position:absolute;inset:0;z-index:-1;border-radius:7px 13px 13px 13px;background:linear-gradient(145deg,color-mix(in srgb,var(--g-accent) 18%,var(--g-paper)),var(--g-inset));clip-path:polygon(0 0,32% 0,calc(32% + 8px) 8px,100% 8px,100% 100%,0 100%)}
+.ktFolders small {color:var(--g-muted);font-family:var(--yg-mono)}
+@media(max-width:600px){.ktFolders {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ktFolders a {display:grid;align-content:center;padding:22px 11px 12px;font-size:14px}}
+
+/* Каталог «Экзамены и конспекты» (/events) в каркасе yg: отдельные классы,
+   чтобы не трогать папки детальных страниц курсов на .course/.grid выше. */
+.libCatalog{width:100%;min-width:0;box-sizing:border-box;font-family:var(--yg-sans),system-ui,sans-serif;color:#EDEDEF}
+.libCatalog *{box-sizing:border-box}
+.libHeader{margin:0 0 20px}
+.libKicker{display:block;font-family:var(--yg-mono),monospace;font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.1em;color:#8B8B93;margin-bottom:8px}
+.libHeader h1{margin:0;font-size:28px;line-height:1.15;font-weight:700;letter-spacing:-.02em;color:#EDEDEF}
+.libCatalog a.libCreate{display:inline-flex;align-items:center;gap:8px;height:48px;min-height:48px;padding:0 18px;margin-bottom:18px;border-radius:12px;background:#EDEDEF;color:#0B0B0D;font-size:15px;font-weight:600;text-decoration:none;transition:transform 180ms cubic-bezier(.2,.8,.2,1),opacity 180ms}
+.libCatalog a.libCreate:hover{color:#0B0B0D;transform:translateY(-1px);opacity:.92}
+.libCatalog a.libCreate:focus-visible{outline:2px solid var(--acc,#7088FF);outline-offset:2px}
+.libGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.libCourse{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:18px;min-height:220px;padding:20px;background:#111114;border-radius:18px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);color:#EDEDEF;text-decoration:none;transition:transform 180ms cubic-bezier(.2,.8,.2,1),box-shadow 180ms}
+.libCourse:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.libCourse:focus-visible{outline:2px solid var(--acc,#7088FF);outline-offset:2px}
+.libLogo{width:54px;height:54px;flex-shrink:0}
+.libText{min-width:0;flex:1}
+.libText h2{margin:0;font-size:20px;line-height:1.25;font-weight:700;letter-spacing:-.02em;color:#EDEDEF;overflow-wrap:anywhere}
+.libText p{margin:8px 0 16px;font-size:14px;line-height:1.55;color:#A1A1AA;overflow-wrap:anywhere}
+.libCount{display:inline-block;max-width:100%;font-family:var(--yg-mono),monospace;font-size:12px;line-height:1.4;color:#8B8B93}
+.libArrow{position:absolute;top:16px;right:16px;display:grid;place-items:center;width:32px;height:32px;color:#8B8B93}
+.libArrow svg{width:20px;height:20px}
+@media(max-width:1200px){.libGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.libHeader h1{font-size:24px}.libGrid{grid-template-columns:minmax(0,1fr);gap:12px}.libCourse{min-height:0;padding:18px}}
+@media(prefers-reduced-motion:reduce){.libCourse,.libCreate{transition:none}.libCourse:hover,.libCreate:hover{transform:none}}

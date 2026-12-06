@@ -1,0 +1,20 @@
+.panel {margin:24px 0;padding:clamp(16px,3vw,30px);background:var(--g-paper);color:var(--g-text);border:1px solid var(--g-border);border-radius:18px;line-height:1.6;overflow-wrap:anywhere}
+.panel h2,.panel h3 {margin:14px 0;font-weight:650;white-space:pre-line}
+.panel p {margin:9px 0;white-space:pre-line}
+.panel audio {width:min(100%,420px)}
+.panel fieldset {display:grid;gap:8px;border:0;padding:0;margin:18px 0;min-width:0}
+.panel legend {color:var(--g-muted);margin-bottom:10px}
+.panel label {display:flex;align-items:baseline;gap:12px;padding:12px 15px;border:1px solid var(--g-border);border-radius:12px;cursor:pointer;white-space:pre-line}
+.panel label:has(input:checked) {border-color:var(--g-accent-text);background:var(--g-accent-soft)}
+.panel input {accent-color:var(--g-accent-text)}
+.panel button,.panel .launch {display:inline-flex;align-items:center;min-height:44px;background:var(--g-accent-soft);color:var(--g-accent-text);border:1px solid var(--g-border);border-radius:11px;padding:8px 16px;font-weight:600}
+.panel button:disabled {opacity:.55}
+.panel [role=status] {border-left:3px solid var(--g-accent-text);padding:4px 15px;margin-bottom:16px}
+.panel ul {padding-inline-start:20px;list-style:disc}
+.panel li a {display:inline;color:var(--g-accent-text);text-decoration:underline}
+.actions {display:flex;flex-wrap:wrap;gap:8px}
+.mock {display:grid;gap:8px;margin:16px 0}
+.mock label {display:flex;justify-content:space-between;align-items:center}
+.mock label span {flex:none}
+.mock input {width:4em;background:var(--g-bg);color:var(--g-text);border:1px solid var(--g-border);border-radius:6px;padding:4px}
+.mock button {justify-self:start}

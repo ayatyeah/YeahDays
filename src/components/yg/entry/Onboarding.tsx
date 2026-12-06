@@ -67,7 +67,6 @@ function Subjects() {
       </div>
       <div className="yg-eacts">
         <button className="yg-ep" onClick={() => go("ob2")}><BtnTex /><Scramble text="Да, всё верно" delay={500} hover /><Icon name="arrow-right" /></button>
-        <button className="yg-eplain" onClick={() => go("ob2")}>Здесь не всё</button>
       </div>
     </EntryView>
   );

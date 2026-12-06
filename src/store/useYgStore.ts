@@ -49,7 +49,7 @@ export const useYgStore = create<YgState>()(
       accent: "#7088FF",
       defMode: "day",
       lang: "RU",
-      collapsed: true,
+      collapsed: false,
       prefs: DEFAULT_PREFS,
       setElective: (elective) => set({ elective }),
       setAccent: (accent) => set({ accent }),

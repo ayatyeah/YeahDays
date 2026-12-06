@@ -7,6 +7,7 @@ import { isLms, isTeams, kindEn, nowLine, pairCount, roomText, type Block } from
 import { DAYS, DAYS_FULL, MON, clock, fmt, pairs, pad } from "@/lib/yg/time";
 import { HolArt, spotMove } from "./fx";
 import { Icon } from "./Icon";
+import { NextClassCard, SoonDeadlinesCard } from "./Side";
 import { useWeek, useYg, type Week } from "./state";
 
 const H0 = 480, PX = 90 / 60;
@@ -82,8 +83,8 @@ function DesktopSchedule() {
   const wkHol = wkHol0 && [1, 2, 3, 4, 5].every((d) => w.holOf(d) === wkHol0) ? wkHol0 : null;
   const nextMon = w.dateOf(7);
 
-  if (loading) return <Skeleton />;
-  return <>
+  if (loading) return <div className="yg-page"><Skeleton /></div>;
+  return <div className="yg-page">
     <div className="yg-sh yg-bf" style={{ ["--d" as string]: "0s" }}>
       <div><h1>Расписание</h1><p>{range}</p></div>
       <div className="yg-tabsrow">
@@ -106,7 +107,9 @@ function DesktopSchedule() {
 
     {m !== "day" && !wkHol && <WeekGrid w={w} gaps={gaps} view={view} openClass={openClass} />}
 
-    {m === "day" && <>
+    {m === "day" && (
+      <div className="yg-layout">
+        <div className="yg-layout-main">
       <div className="yg-days yg-bf" style={{ ["--d" as string]: ".12s" }}>
         {DAYS.map((label, d) => {
           const h = w.holOf(d);
@@ -130,14 +133,20 @@ function DesktopSchedule() {
             <div key={it.key} className="yg-dl-row" style={{ ["--d" as string]: (0.16 + it.i * 0.05).toFixed(2) + "s" }}>
               <div className="yg-dl-t">{clock(it.b.s)}<small>{clock(it.b.e)}</small></div>
               <button className={"yg-dl-c " + v.cls} onClick={() => openClass(selDay, it.b.s)} style={{ ["--c" as string]: v.C.color }}>
-                <b>{v.C.name}</b><Room teams={v.teams} lms={v.lms} room={v.room} /><small>{kindEn(it.b.kind)}</small>
+                <span className="yg-pair-head"><span className="yg-pair-code">{v.C.code}</span><b>{v.C.name}</b></span><Room teams={v.teams} lms={v.lms} room={v.room} /><small>{kindEn(it.b.kind)}</small>
               </button>
             </div>
           ); })())}
         {!w.blocks(selDay).length && !w.holOf(selDay) && <div className="yg-dl-empty">В этот день пар нет.</div>}
       </div>
-    </>}
-  </>;
+        </div>
+        <aside className="yg-side">
+          <NextClassCard />
+          <SoonDeadlinesCard />
+        </aside>
+      </div>
+    )}
+  </div>;
 }
 
 function NowRow({ line, onOpen }: { line: ReturnType<typeof nowLine>; onOpen: () => void }) {
@@ -191,7 +200,7 @@ function WeekGrid({ w, gaps, view, openClass }: { w: Week; gaps: boolean; view: 
                 return (
                   <button key={b.s} className={"yg-blk2 " + v.cls} onClick={() => openClass(d, b.s)} onMouseMove={spotMove}
                     style={{ top: Math.round((b.s - H0) * PX) + 2, height: Math.round((b.e - b.s) * PX) - 4, ["--c" as string]: v.C.color, ["--d" as string]: (0.18 + d * 0.04 + i * 0.03).toFixed(2) + "s" }}>
-                    <b>{v.C.short}</b>
+                    <span className="yg-pair-head"><span className="yg-pair-code">{v.C.code}</span><b>{v.C.short}</b></span>
                     <Room teams={v.teams} lms={v.lms} room={v.room} />
                     <small>{kindEn(b.kind)}</small>
                     {v.isNow && <span className="yg-bar"><i style={{ width: v.pct + "%" }} /></span>}
@@ -324,7 +333,9 @@ function MobileSchedule() {
   const items = dayItems(w, d, gaps);
   const hol = w.holOf(d);
   return <>
-    <header className="ym-hd"><div><h1>{title}</h1><p>{sub}</p></div></header>
+    <header className="ym-hd">
+      <div><h1>{title}</h1><p>{sub}</p></div>
+    </header>
     <div className="ym-chips" ref={chipsRef} style={{ ["--di" as string]: d }}>
       <span className="ym-chip-ind" aria-hidden="true" />
       {DAYS.map((label, i) => {
@@ -353,7 +364,7 @@ function MobileSchedule() {
               <div key={it.key} className="ym-cl" style={{ ["--i" as string]: it.i }}>
                 <div className="ym-cl-t"><b>{clock(it.b.s)}</b><small>{clock(it.b.e)}</small></div>
                 <button className={"ym-card " + v.cls} onClick={() => openClass(d, it.b.s)} data-lp={`${d}:${it.b.s}`} style={{ ["--c" as string]: v.C.color }}>
-                  <b>{v.C.name}</b><Room teams={v.teams} lms={v.lms} room={v.room} /><small>{kindEn(it.b.kind)}</small>
+                  <span className="yg-pair-head"><span className="yg-pair-code">{v.C.code}</span><b>{v.C.name}</b></span><Room teams={v.teams} lms={v.lms} room={v.room} /><small>{kindEn(it.b.kind)}</small>
                 </button>
               </div>
             ); })())}

@@ -1,0 +1,442 @@
+[
+  {
+    "topic": 1,
+    "correct": [
+      2
+    ],
+    "ru": {
+      "question": "Listen to the announcement. Where should a student go to return a borrowed tablet?",
+      "options": [
+        "The library entrance",
+        "The media desk upstairs",
+        "The reception desk in the west hall",
+        "The computer room"
+      ],
+      "explanation": "Уже выданный планшет нужно вернуть на стойку регистрации в западном холле. Стойка на верхнем этаже предназначена для получения забронированных планшетов."
+    },
+    "kk": {
+      "question": "Listen to the announcement. Where should a student go to return a borrowed tablet?",
+      "options": [
+        "The library entrance",
+        "The media desk upstairs",
+        "The reception desk in the west hall",
+        "The computer room"
+      ],
+      "explanation": "Алынған планшетті батыс залдағы қабылдау үстеліне қайтару керек. Жоғарғы қабаттағы үстелден алдын ала брондалған планшетті алып кетеді."
+    },
+    "en": {
+      "question": "Listen to the announcement. Where should a student go to return a borrowed tablet?",
+      "options": [
+        "The library entrance",
+        "The media desk upstairs",
+        "The reception desk in the west hall",
+        "The computer room"
+      ],
+      "explanation": "Returns go to reception in the west hall. The upstairs media desk handles collection of reserved devices only."
+    },
+    "audio": "/kt-m094/listening-1.mp3",
+    "transcript": "The library entrance will be closed on Monday. If you have reserved a tablet, collect it at the media desk upstairs. If you already have one and want to bring it back, please take it to reception in the west hall. The computer room will stay open as usual."
+  },
+  {
+    "topic": 1,
+    "correct": [
+      0
+    ],
+    "ru": {
+      "question": "Listen to the message. Which deadline applies to a team that has already registered for the workshop?",
+      "options": [
+        "Friday at noon",
+        "Thursday at noon",
+        "Friday at six in the evening",
+        "Thursday at six in the evening"
+      ],
+      "explanation": "Четверг к полудню — срок регистрации новых команд. Уже зарегистрированные могут прислать название проекта до полудня пятницы."
+    },
+    "kk": {
+      "question": "Listen to the message. Which deadline applies to a team that has already registered for the workshop?",
+      "options": [
+        "Friday at noon",
+        "Thursday at noon",
+        "Friday at six in the evening",
+        "Thursday at six in the evening"
+      ],
+      "explanation": "Бейсенбі күнгі түскі мерзім жаңа командаларды тіркеуге қатысты. Тіркелген команда жоба атауын жұма күні түске дейін жібере алады."
+    },
+    "en": {
+      "question": "Listen to the message. Which deadline applies to a team that has already registered for the workshop?",
+      "options": [
+        "Friday at noon",
+        "Thursday at noon",
+        "Friday at six in the evening",
+        "Thursday at six in the evening"
+      ],
+      "explanation": "Thursday at noon is the registration deadline for new teams. Registered teams have until noon on Friday to send their project title."
+    },
+    "audio": "/kt-m094/listening-2.mp3",
+    "transcript": "This is a reminder about the design workshop. New teams need to register by noon on Thursday. Several teams have asked whether they must send their project title at the same time. If your team is already on our list, you have until noon on Friday to send the title. The workshop itself starts at six that evening."
+  },
+  {
+    "topic": 1,
+    "correct": [
+      3
+    ],
+    "ru": {
+      "question": "Listen to the report. Why does the speaker want to repeat the survey?",
+      "options": [
+        "No students completed the first survey.",
+        "Students disagreed about the new timetable.",
+        "A printer lost some of the answers.",
+        "The first survey missed students who study later in the day."
+      ],
+      "explanation": "Опрос провели утром, поэтому вечерние студенты не попали в выборку. В сообщении нет сведений о потере ответов или споре из-за расписания."
+    },
+    "kk": {
+      "question": "Listen to the report. Why does the speaker want to repeat the survey?",
+      "options": [
+        "No students completed the first survey.",
+        "Students disagreed about the new timetable.",
+        "A printer lost some of the answers.",
+        "The first survey missed students who study later in the day."
+      ],
+      "explanation": "Сауалнама таңертең жүргізілгендіктен, кешкі топ студенттері қамтылмаған. Жауаптардың жоғалғаны не кестеге қатысты келіспеушілік айтылмайды."
+    },
+    "en": {
+      "question": "Listen to the report. Why does the speaker want to repeat the survey?",
+      "options": [
+        "No students completed the first survey.",
+        "Students disagreed about the new timetable.",
+        "A printer lost some of the answers.",
+        "The first survey missed students who study later in the day."
+      ],
+      "explanation": "Only morning visitors were surveyed. A second survey in the evening would include a group that was previously left out."
+    },
+    "audio": "/kt-m094/listening-3.mp3",
+    "transcript": "We received eighty replies to our survey about study spaces. That sounds encouraging, but we handed out the forms before lunch. Students who attend evening classes never saw them. Before we choose new opening hours, I suggest we ask the same questions again after five."
+  },
+  {
+    "topic": 1,
+    "correct": [
+      1
+    ],
+    "ru": {
+      "question": "Listen to the instructions. What should participants do immediately after saving their work?",
+      "options": [
+        "Close the browser.",
+        "Write down the reference number.",
+        "Send their files by email.",
+        "Wait for the tutor to arrive."
+      ],
+      "explanation": "После сохранения на экране появляется номер. Его нужно записать до закрытия браузера. Письмо отправляют только при отсутствии номера."
+    },
+    "kk": {
+      "question": "Listen to the instructions. What should participants do immediately after saving their work?",
+      "options": [
+        "Close the browser.",
+        "Write down the reference number.",
+        "Send their files by email.",
+        "Wait for the tutor to arrive."
+      ],
+      "explanation": "Сақтағаннан кейін экранда нөмір шығады. Браузерді жаппай тұрып оны жазып алу керек. Нөмір шықпаса ғана хат жібереді."
+    },
+    "en": {
+      "question": "Listen to the instructions. What should participants do immediately after saving their work?",
+      "options": [
+        "Close the browser.",
+        "Write down the reference number.",
+        "Send their files by email.",
+        "Wait for the tutor to arrive."
+      ],
+      "explanation": "The number appears after saving, and participants must copy it before closing the browser. Email is only a fallback if no number appears."
+    },
+    "audio": "/kt-m094/listening-4.mp3",
+    "transcript": "When you finish the task, press Save once. A reference number will appear on your screen. Write it down before you close the browser because you will need it tomorrow. If no number appears, leave the page open and email the support team."
+  },
+  {
+    "topic": 2,
+    "correct": [
+      1
+    ],
+    "ru": {
+      "question": "Choose the sentence that reports this request correctly: “Please send me the revised figures,” Ms Chen, the manager, said to Lina.",
+      "options": [
+        "The manager asked Lina send her the revised figures.",
+        "The manager asked Lina to send her the revised figures.",
+        "The manager asked that Lina to send her the revised figures.",
+        "The manager asked Lina sending her the revised figures."
+      ],
+      "explanation": "Для передачи просьбы используют ask + дополнение + to + глагол. Здесь Lina — адресат, to send — действие."
+    },
+    "kk": {
+      "question": "Choose the sentence that reports this request correctly: “Please send me the revised figures,” Ms Chen, the manager, said to Lina.",
+      "options": [
+        "The manager asked Lina send her the revised figures.",
+        "The manager asked Lina to send her the revised figures.",
+        "The manager asked that Lina to send her the revised figures.",
+        "The manager asked Lina sending her the revised figures."
+      ],
+      "explanation": "Өтінішті жеткізуде ask + толықтауыш + to + етістік қолданылады. Lina — өтінішті орындаушы, to send — сұралған әрекет."
+    },
+    "en": {
+      "question": "Choose the sentence that reports this request correctly: “Please send me the revised figures,” Ms Chen, the manager, said to Lina.",
+      "options": [
+        "The manager asked Lina send her the revised figures.",
+        "The manager asked Lina to send her the revised figures.",
+        "The manager asked that Lina to send her the revised figures.",
+        "The manager asked Lina sending her the revised figures."
+      ],
+      "explanation": "Report a request with ask + person + to-infinitive. Lina is the person being asked, and to send is the requested action."
+    }
+  },
+  {
+    "topic": 2,
+    "correct": [
+      2
+    ],
+    "ru": {
+      "question": "Complete the sentence: If the team had checked the address yesterday, the parcel ___ at the wrong office last night.",
+      "options": [
+        "will not arrive",
+        "does not arrive",
+        "would not have arrived",
+        "had not arrived"
+      ],
+      "explanation": "Условие и его результат относятся к несостоявшейся ситуации в прошлом. После if стоит had checked, в главной части — would not have + arrived."
+    },
+    "kk": {
+      "question": "Complete the sentence: If the team had checked the address yesterday, the parcel ___ at the wrong office last night.",
+      "options": [
+        "will not arrive",
+        "does not arrive",
+        "would not have arrived",
+        "had not arrived"
+      ],
+      "explanation": "Шарт та, оның болжамды нәтижесі де өткен шаққа қатысты. If бөлігінде had checked, негізгі бөлігінде would not have + arrived қолданылады."
+    },
+    "en": {
+      "question": "Complete the sentence: If the team had checked the address yesterday, the parcel ___ at the wrong office last night.",
+      "options": [
+        "will not arrive",
+        "does not arrive",
+        "would not have arrived",
+        "had not arrived"
+      ],
+      "explanation": "This is an unreal past condition. Had checked in the if-clause pairs with would not have arrived for the imagined past result."
+    }
+  },
+  {
+    "topic": 2,
+    "correct": [
+      3
+    ],
+    "ru": {
+      "question": "Choose the expression that fits both the meaning and the grammar: After two conflicting results, the researchers decided to ___ a third experiment.",
+      "options": [
+        "turn down",
+        "come across",
+        "take after",
+        "carry out"
+      ],
+      "explanation": "Carry out an experiment означает «провести эксперимент». Turn down — отклонить, come across — случайно встретить, take after — быть похожим на родственника."
+    },
+    "kk": {
+      "question": "Choose the expression that fits both the meaning and the grammar: After two conflicting results, the researchers decided to ___ a third experiment.",
+      "options": [
+        "turn down",
+        "come across",
+        "take after",
+        "carry out"
+      ],
+      "explanation": "Carry out an experiment — «эксперимент жүргізу». Turn down — бас тарту, come across — кездейсоқ кездестіру, take after — туысына ұқсау."
+    },
+    "en": {
+      "question": "Choose the expression that fits both the meaning and the grammar: After two conflicting results, the researchers decided to ___ a third experiment.",
+      "options": [
+        "turn down",
+        "come across",
+        "take after",
+        "carry out"
+      ],
+      "explanation": "To carry out an experiment is to perform it. The other expressions mean reject, encounter by chance, and resemble a relative."
+    }
+  },
+  {
+    "topic": 2,
+    "correct": [
+      0
+    ],
+    "ru": {
+      "question": "Choose the connector that gives the reason: The trial was repeated ___ the first set of readings was incomplete.",
+      "options": [
+        "because",
+        "despite",
+        "although",
+        "unless"
+      ],
+      "explanation": "Неполные данные объясняют, почему испытание повторили. Because вводит причину перед придаточным предложением. После despite потребовалось бы существительное или форма на -ing."
+    },
+    "kk": {
+      "question": "Choose the connector that gives the reason: The trial was repeated ___ the first set of readings was incomplete.",
+      "options": [
+        "because",
+        "despite",
+        "although",
+        "unless"
+      ],
+      "explanation": "Өлшемдердің толық болмауы сынақты қайталаудың себебі. Бастауышы мен баяндауышы бар себеп бағыныңқы сөйлемін because жалғайды."
+    },
+    "en": {
+      "question": "Choose the connector that gives the reason: The trial was repeated ___ the first set of readings was incomplete.",
+      "options": [
+        "because",
+        "despite",
+        "although",
+        "unless"
+      ],
+      "explanation": "The incomplete readings supply a reason for repeating the trial. Because introduces that reason as a full clause; despite would need a noun phrase or an -ing form."
+    }
+  },
+  {
+    "topic": 3,
+    "correct": [
+      2
+    ],
+    "ru": {
+      "question": "Read the passage. Which conclusion follows from the evidence?\n\nTwo classes tried a vocabulary app for a week. Both scored higher on Friday than on Monday. They also had three vocabulary lessons during the week. No class followed the same timetable without the app.",
+      "options": [
+        "The app caused every improvement.",
+        "Ordinary lessons had no effect.",
+        "The scores improved, but the app’s separate effect is unclear.",
+        "The app works better for beginners."
+      ],
+      "explanation": "Рост баллов наблюдался, но обе группы пользовались приложением и посещали уроки. Без сопоставимой группы, которая училась только на уроках, эффект приложения не выделить."
+    },
+    "kk": {
+      "question": "Read the passage. Which conclusion follows from the evidence?\n\nTwo classes tried a vocabulary app for a week. Both scored higher on Friday than on Monday. They also had three vocabulary lessons during the week. No class followed the same timetable without the app.",
+      "options": [
+        "The app caused every improvement.",
+        "Ordinary lessons had no effect.",
+        "The scores improved, but the app’s separate effect is unclear.",
+        "The app works better for beginners."
+      ],
+      "explanation": "Ұпай өскені байқалды, бірақ екі сынып та қосымшаны пайдаланып, сабаққа қатысты. Қосымшасыз оқыған салыстыру тобы болмағандықтан, оның жеке әсері белгісіз."
+    },
+    "en": {
+      "question": "Read the passage. Which conclusion follows from the evidence?\n\nTwo classes tried a vocabulary app for a week. Both scored higher on Friday than on Monday. They also had three vocabulary lessons during the week. No class followed the same timetable without the app.",
+      "options": [
+        "The app caused every improvement.",
+        "Ordinary lessons had no effect.",
+        "The scores improved, but the app’s separate effect is unclear.",
+        "The app works better for beginners."
+      ],
+      "explanation": "Higher scores are an observation. Since both classes used the app and attended lessons, the passage cannot separate the app’s effect from other influences."
+    }
+  },
+  {
+    "topic": 3,
+    "correct": [
+      1
+    ],
+    "ru": {
+      "question": "Read the passage. What does “this change” refer to?\n\nThe archive used to send researchers a list of all its documents. Staff now ask visitors to describe their project first and then suggest a smaller set of documents. This change has shortened the time researchers spend choosing what to read.",
+      "options": [
+        "Asking researchers to finish their projects earlier",
+        "Replacing the full list with suggestions tailored to each project",
+        "Reducing the number of documents kept in the archive",
+        "Giving researchers a longer list of sources"
+      ],
+      "explanation": "Выражение «this change» отсылает к новому порядку подбора документов: сотрудники сначала узнают тему проекта. О количестве документов в самом архиве автор ничего не говорит."
+    },
+    "kk": {
+      "question": "Read the passage. What does “this change” refer to?\n\nThe archive used to send researchers a list of all its documents. Staff now ask visitors to describe their project first and then suggest a smaller set of documents. This change has shortened the time researchers spend choosing what to read.",
+      "options": [
+        "Asking researchers to finish their projects earlier",
+        "Replacing the full list with suggestions tailored to each project",
+        "Reducing the number of documents kept in the archive",
+        "Giving researchers a longer list of sources"
+      ],
+      "explanation": "This change алдыңғы сөйлемдегі тәсілдің өзгеруін білдіреді: толық тізімнің орнына жобаға сай құжаттар ұсынылады. Мұрағаттағы құжат саны азайды деп айтылмайды."
+    },
+    "en": {
+      "question": "Read the passage. What does “this change” refer to?\n\nThe archive used to send researchers a list of all its documents. Staff now ask visitors to describe their project first and then suggest a smaller set of documents. This change has shortened the time researchers spend choosing what to read.",
+      "options": [
+        "Asking researchers to finish their projects earlier",
+        "Replacing the full list with suggestions tailored to each project",
+        "Reducing the number of documents kept in the archive",
+        "Giving researchers a longer list of sources"
+      ],
+      "explanation": "The previous sentence introduces a new selection process based on the project description. It says nothing about removing documents from the archive."
+    }
+  },
+  {
+    "topic": 3,
+    "correct": [
+      0
+    ],
+    "ru": {
+      "question": "Read the notice. Who can book a seat without contacting the organiser?\n\nStudents who have completed the online safety module may book laboratory seats on the portal. Other students must email the organiser before booking. Anyone planning to bring a guest must also email first, even if they have completed the module.",
+      "options": [
+        "A student who completed the module and is coming alone",
+        "A student bringing a guest who also completed the module",
+        "A student who started but has not completed the module",
+        "A guest who has never used the portal"
+      ],
+      "explanation": "Для брони без письма нужны оба условия: модуль пройден и гостя не будет. Даже после прохождения модуля студент с гостем должен написать организатору."
+    },
+    "kk": {
+      "question": "Read the notice. Who can book a seat without contacting the organiser?\n\nStudents who have completed the online safety module may book laboratory seats on the portal. Other students must email the organiser before booking. Anyone planning to bring a guest must also email first, even if they have completed the module.",
+      "options": [
+        "A student who completed the module and is coming alone",
+        "A student bringing a guest who also completed the module",
+        "A student who started but has not completed the module",
+        "A guest who has never used the portal"
+      ],
+      "explanation": "Хатсыз бронь қою үшін екі шарт орындалуы тиіс: студент модульді аяқтаған және қонақ әкелмейді. Қонақ келсе, модульден өткен студент те алдын ала хат жазады."
+    },
+    "en": {
+      "question": "Read the notice. Who can book a seat without contacting the organiser?\n\nStudents who have completed the online safety module may book laboratory seats on the portal. Other students must email the organiser before booking. Anyone planning to bring a guest must also email first, even if they have completed the module.",
+      "options": [
+        "A student who completed the module and is coming alone",
+        "A student bringing a guest who also completed the module",
+        "A student who started but has not completed the module",
+        "A guest who has never used the portal"
+      ],
+      "explanation": "Direct booking requires completing the module and coming without a guest. The last sentence adds an exception for all students bringing guests."
+    }
+  },
+  {
+    "topic": 3,
+    "correct": [
+      3
+    ],
+    "ru": {
+      "question": "Read the passage. Which sentence best expresses the author’s main point?\n\nA field guide once listed birds by colour alone. That was convenient in bright light, but a bird in shadow often looked quite different. The revised guide keeps the colour charts and adds drawings of wings and tails. Readers can now check several features before naming a bird.",
+      "options": [
+        "Colour charts should be removed from modern field guides.",
+        "Every bird can be identified from its tail alone.",
+        "The first guide was more accurate in poor light.",
+        "Combining features can make identification more reliable."
+      ],
+      "explanation": "Автор объясняет, зачем к цвету добавили форму крыльев и хвоста: несколько признаков дают возможность перепроверить определение. От цветовых таблиц составители не отказались."
+    },
+    "kk": {
+      "question": "Read the passage. Which sentence best expresses the author’s main point?\n\nA field guide once listed birds by colour alone. That was convenient in bright light, but a bird in shadow often looked quite different. The revised guide keeps the colour charts and adds drawings of wings and tails. Readers can now check several features before naming a bird.",
+      "options": [
+        "Colour charts should be removed from modern field guides.",
+        "Every bird can be identified from its tail alone.",
+        "The first guide was more accurate in poor light.",
+        "Combining features can make identification more reliable."
+      ],
+      "explanation": "Автор түспен бірге қанат пен құйрық пішінін қараудың пайдасын көрсетеді: бірнеше белгі арқылы анықтауды тексеруге болады. Түс кестелері сақталған."
+    },
+    "en": {
+      "question": "Read the passage. Which sentence best expresses the author’s main point?\n\nA field guide once listed birds by colour alone. That was convenient in bright light, but a bird in shadow often looked quite different. The revised guide keeps the colour charts and adds drawings of wings and tails. Readers can now check several features before naming a bird.",
+      "options": [
+        "Colour charts should be removed from modern field guides.",
+        "Every bird can be identified from its tail alone.",
+        "The first guide was more accurate in poor light.",
+        "Combining features can make identification more reliable."
+      ],
+      "explanation": "The revision keeps colour and adds other clues, allowing readers to cross-check an identification. The point is the benefit of combining features."
+    }
+  }
+]

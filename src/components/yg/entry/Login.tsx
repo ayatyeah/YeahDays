@@ -48,7 +48,7 @@ function Start({ providerError }: { providerError: string | null }) {
           <BtnTex /><MsMark />
           {ms.busy ? <span>Opening Microsoft…</span> : <Scramble text="Sign in with Microsoft AITU" delay={intro ? 1300 : 150} hover />}
         </button>
-        <button className="yg-eg" onClick={() => e.go("email")} onMouseMove={spotMove}>
+        <button className="yg-eg" disabled={!e.station} onClick={() => e.go("email")} onMouseMove={spotMove}>
           <Scramble text="Sign in with email" delay={intro ? 1410 : 260} hover />
         </button>
         <button type="button" className="yg-eb sec" onClick={() => void signIn("google", { callbackUrl: e.callbackUrl })}>Continue with Google</button>

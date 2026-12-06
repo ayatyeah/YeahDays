@@ -49,7 +49,7 @@ export default function Logo({ glow, className }: LogoProps) {
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
-      src="/logo-yg.svg"
+      src="/logo-yg-original-blue-tight.png"
       alt="YeahGrind"
       draggable={false}
       onClick={onTap}
@@ -63,7 +63,7 @@ export function LogoLoader() {
   return (
     <div className="flex flex-1 items-center justify-center">
       <motion.img
-        src="/logo-yg.svg"
+        src="/logo-yg-original-blue-tight.png"
         alt="YeahGrind"
         draggable={false}
         className={cn("h-14 w-auto select-none object-contain", GLOW)}

@@ -19,7 +19,7 @@ export default function ThemeApplier() {
     // Цвет статус-бара PWA — иначе на светлой теме сверху останется
     // тёмная полоса, зашитая в metadata.viewport (статична на сервере).
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (document.querySelector(".yg, .yg-entry")) { meta?.setAttribute("content", "#0B0B0D"); return; }
+    if (document.querySelector(".yg, .yg-entry")) { meta?.setAttribute("content", theme === "light" && !document.querySelector(".yg-entry") ? "#f5f7fc" : "#0B0B0D"); return; }
     const inApp = !!document.querySelector(".yg-app");
     if (document.querySelector(".final-shell, .final-site, .final-auth")) { meta?.setAttribute("content", theme === "dark" ? "#141923" : "#f5f7fa"); return; }
     if (meta)

@@ -25,6 +25,21 @@ try {
     await page.getByRole("button", { name: "Дальше" }).click();
     await page.getByText("Пропустить", { exact: true }).click();
     await page.waitForURL("**/schedule");
+    if (mobile) {
+      await page.setViewportSize({ width: 320, height: 700 });
+      const shortcut = page.getByRole("link", { name: "Открыть рабочее пространство" });
+      await shortcut.waitFor();
+      await shortcut.locator("img").evaluate(img => img.decode());
+      assert(await page.locator(".ym-ni-l").evaluateAll(labels => labels.length === 4 &&
+        labels.every(label => getComputedStyle(label).opacity === "1")));
+      assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      await shortcut.click();
+      await page.waitForURL("**/workspace");
+      await page.locator(".ym-sc").evaluate(scroller => scroller.scrollTo(0, scroller.scrollHeight));
+      await page.getByRole("button", { name: "Календарь", exact: true }).click();
+      await page.waitForURL("**/schedule");
+      await page.setViewportSize(viewport);
+    }
     await page.getByRole("button", { name: "Дедлайны", exact: true }).click();
     await page.waitForURL("**/deadlines");
     await page.getByRole("button", { name: "Курсы", exact: true }).click();
@@ -32,6 +47,14 @@ try {
     await page.getByRole("heading", { name: "Your course library." }).waitFor();
     if (mobile) await page.getByRole("button", { name: "Профиль", exact: true }).click();
     await page.getByRole("button", { name: "Рабочее пространство", exact: true }).click();
+    const directory = page.locator(".yg-directory");
+    await directory.waitFor();
+    assert.equal(await directory.locator("a").count(), 18);
+    for (const group of await directory.locator("details").all()) {
+      await group.locator("summary").click();
+      assert(await group.locator("a").first().isVisible());
+      await group.locator("summary").click();
+    }
     await page.getByRole("link", { name: "Прогресс", exact: true }).click();
     await page.waitForURL("**/progress");
     await page.locator("#workspace-content h1").first().waitFor();

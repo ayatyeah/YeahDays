@@ -9,9 +9,8 @@
  * часов.
  *
  * Пароль лежит в переменных окружения, а НЕ в коде: пароль в репозитории
- * — это пароль, который знает каждый, кто видел исходники. Пока переменные
- * не заданы, работают запасные admin/admin, и консоль об этом громко
- * говорит: так можно зайти сразу, но нельзя забыть.
+ * — это пароль, который знает каждый, кто видел исходники. Парольный вход
+ * отключён, пока ADMIN_USER, ADMIN_PASSWORD и AUTH_SECRET не настроены.
  *
  * Кука подписана AUTH_SECRET (HMAC) — подделать её, не зная секрета,
  * нельзя, а хранить сессии в базе ради одной двери незачем.
@@ -23,18 +22,15 @@ import { cookies } from "next/headers";
 export const ADMIN_COOKIE = "yg-admin";
 const TTL_MS = 12 * 3600_000;
 
-const DEFAULT_USER = "admin";
-const DEFAULT_PASSWORD = "admin";
-
 function secret(): string {
-  // AUTH_SECRET обязателен для Auth.js, так что он всегда есть; запасная
-  // строка нужна только чтобы модуль не падал в странной среде.
-  return process.env.AUTH_SECRET ?? "yeahgrind-dev-secret";
+  const value = process.env.AUTH_SECRET;
+  if (!value?.trim()) throw new Error("Admin session signing is not configured");
+  return value;
 }
 
-/** Заданы ли свои логин и пароль, или всё ещё работают admin/admin. */
-export function adminCredentialsAreDefault(): boolean {
-  return !process.env.ADMIN_USER || !process.env.ADMIN_PASSWORD;
+/** Парольный вход требует явной конфигурации и секрета подписи. */
+export function adminLoginConfigured(): boolean {
+  return Boolean(process.env.ADMIN_USER?.trim() && process.env.ADMIN_PASSWORD?.trim() && process.env.AUTH_SECRET?.trim());
 }
 
 /** Сравнение без утечки времени: длина скрыта хешированием. */
@@ -45,8 +41,9 @@ function sameSecret(a: string, b: string): boolean {
 }
 
 export function credentialsValid(username: string, password: string): boolean {
-  const user = process.env.ADMIN_USER || DEFAULT_USER;
-  const pass = process.env.ADMIN_PASSWORD || DEFAULT_PASSWORD;
+  if (!adminLoginConfigured()) return false;
+  const user = process.env.ADMIN_USER!;
+  const pass = process.env.ADMIN_PASSWORD!;
   return sameSecret(username.trim(), user) && sameSecret(password, pass);
 }
 
@@ -56,17 +53,19 @@ function sign(expiresAt: number): string {
 
 /** Значение куки: срок жизни плюс подпись. */
 export function issueToken(now = Date.now()): { value: string; maxAgeSec: number } {
+  if (!adminLoginConfigured()) throw new Error("Admin login is not configured");
   const expiresAt = now + TTL_MS;
   return { value: `${expiresAt}.${sign(expiresAt)}`, maxAgeSec: Math.floor(TTL_MS / 1000) };
 }
 
 export function tokenValid(token: string | undefined, now = Date.now()): boolean {
-  if (!token) return false;
-  const [rawExp, signature] = token.split(".");
+  if (!token || !adminLoginConfigured()) return false;
+  const [rawExp, signature, extra] = token.split(".");
+  if (extra !== undefined) return false;
   const expiresAt = Number(rawExp);
-  if (!Number.isFinite(expiresAt) || expiresAt < now) return false;
+  if (!Number.isSafeInteger(expiresAt) || expiresAt <= now || expiresAt > now + TTL_MS) return false;
   const expected = sign(expiresAt);
-  if (!signature || signature.length !== expected.length) return false;
+  if (!signature || !/^[A-Za-z0-9_-]{43}$/.test(signature) || signature.length !== expected.length) return false;
   return timingSafeEqual(Buffer.from(signature), Buffer.from(expected));
 }
 

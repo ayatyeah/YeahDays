@@ -1,0 +1,483 @@
+/* Учебный стол (FinalWorkspace / StudyDesk) в токенах yg.
+   Все селекторы с префиксом .desk-root: стили применяются только внутри
+   рабочего пространства и не трогают лендинг и остальные страницы final.css/prime.css. */
+
+.desk-root {
+  --desk-card: #111114;
+  --desk-inset: #0e0e11;
+  --desk-line: rgba(255, 255, 255, .08);
+  --desk-line-hot: rgba(255, 255, 255, .14);
+  --desk-ink: #ededed;
+  --desk-mut: #a1a1aa;
+  --desk-dim: #8b8b93;
+  font-family: var(--yg-sans), system-ui, sans-serif;
+  color: var(--desk-ink);
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+.desk-root *,
+.desk-root *::before,
+.desk-root *::after { box-sizing: border-box; }
+
+.desk-root h1 {
+  margin: 0;
+  font-size: 28px;
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -.02em;
+  color: var(--desk-ink);
+}
+.desk-root h2 { color: var(--desk-ink); letter-spacing: -.02em; overflow-wrap: anywhere; }
+.desk-root p { color: var(--desk-mut); }
+.desk-root :is(a, button, summary, input, textarea, select):focus-visible {
+  outline: 2px solid var(--acc, #7088ff);
+  outline-offset: 2px;
+}
+
+/* Кикеры: Geist Mono, 12px, uppercase */
+.yg .desk-root .f-section-kicker,
+.desk-root .p-desk-kicker,
+.desk-root .p-session-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--yg-mono), monospace;
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: var(--desk-dim);
+  margin: 0 0 8px;
+}
+
+/* Кнопки: главная светлая, высота 48px */
+.yg .desk-root .f-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 12px;
+  background: #ededed;
+  color: #0b0b0d;
+  font-family: var(--yg-sans), system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 180ms cubic-bezier(.2,.8,.2,1), opacity 180ms;
+}
+.yg .desk-root .f-button:hover { transform: translateY(-1px); opacity: .92; }
+.yg .desk-root .f-button:disabled { opacity: .45; transform: none; cursor: default; }
+.yg .desk-root .f-button.f-button-outline {
+  background: transparent;
+  color: var(--desk-ink);
+  box-shadow: inset 0 0 0 1px var(--desk-line-hot);
+}
+.yg .desk-root .f-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--desk-ink);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.yg .desk-root .f-text-link:hover { color: #fff; }
+
+/* Карточки */
+.yg .desk-root :is(
+  .f-current-goal, .f-task-detail, .f-panel, .f-next-guide,
+  .f-all-tasks, .f-stat-row, .p-next-session, .p-session-progress,
+  .g-plan-builder
+) {
+  background: var(--desk-card);
+  border: 0;
+  border-radius: 18px;
+  box-shadow: inset 0 0 0 1px var(--desk-line);
+  color: var(--desk-ink);
+}
+.yg .desk-root :is(.f-current-goal, .f-task-detail, .f-panel, .f-next-guide, .p-next-session, .p-session-progress, .g-plan-builder) {
+  padding: 22px;
+}
+.yg .desk-root .f-current-goal { margin-bottom: 16px; }
+.yg .desk-root .f-current-goal > div > span { color: var(--desk-dim); font-size: 13px; }
+.yg .desk-root .f-current-goal h2 { font-size: 22px; line-height: 1.3; margin: 6px 0 0; }
+.yg .desk-root .f-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: var(--desk-inset);
+  box-shadow: inset 0 0 0 1px var(--desk-line);
+  color: var(--desk-mut);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.yg .desk-root .f-study-counter {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 16px;
+  border-radius: 12px;
+  background: var(--desk-card);
+  box-shadow: inset 0 0 0 1px var(--desk-line);
+  color: var(--desk-ink);
+  text-decoration: none;
+  font-size: 15px;
+  white-space: nowrap;
+}
+.yg .desk-root .f-study-counter > span {
+  border: 0;
+  border-left: 1px solid var(--desk-line);
+  padding-left: 10px;
+  margin-left: 0;
+  color: var(--desk-dim);
+  font-size: 13px;
+}
+.yg .desk-root .f-page-heading { align-items: center; margin-bottom: 20px; }
+
+/* Состояния и служебные блоки */
+.yg .desk-root .f-alert {
+  background: var(--desk-card);
+  border: 0;
+  border-radius: 16px;
+  box-shadow: inset 0 0 0 1px rgba(255, 90, 95, .35);
+  padding: 16px 18px;
+  margin-bottom: 16px;
+}
+.yg .desk-root .f-alert p { color: #ff9a9d; font-size: 14px; line-height: 1.55; margin: 0; }
+.yg .desk-root .f-alert :is(button, a) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 6px;
+  color: var(--desk-ink);
+  font-size: 14px;
+  font-weight: 600;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+.yg .desk-root .f-success {
+  background: var(--desk-card);
+  border-radius: 14px;
+  box-shadow: inset 0 0 0 1px var(--desk-line);
+  color: var(--desk-ink);
+  font-size: 14px;
+  padding: 14px 16px;
+  margin: 0 0 16px;
+}
+.yg .desk-root .f-loading {
+  min-height: 180px;
+  color: var(--desk-mut);
+  font-family: var(--yg-sans), system-ui, sans-serif;
+  font-size: 15px;
+}
+.yg .desk-root .f-loading > span { border-color: var(--desk-line); border-top-color: var(--acc, #7088ff); }
+.yg .desk-root .f-empty { text-align: left; padding: 24px 4px; }
+.yg .desk-root .f-empty h1 { font-size: 28px; }
+.yg .desk-root .f-empty p { margin: 10px 0 18px; font-size: 15px; }
+.yg .desk-root .f-empty h2 { font-size: 22px; margin: 14px 0 8px; }
+.yg .desk-root .f-fine,
+.yg .desk-root .f-muted { color: var(--desk-dim); font-size: 13px; }
+.yg .desk-root progress { accent-color: var(--acc, #7088ff); }
+.yg .desk-root .f-mini-progress progress::-webkit-progress-bar { background: var(--desk-inset); }
+.yg .desk-root .f-mini-progress span { color: var(--desk-dim); font-size: 13px; }
+
+/* Задание (Task) */
+.yg .desk-root .f-task-detail { margin-bottom: 16px; }
+.yg .desk-root .f-task-detail h2 { font-size: 24px; line-height: 1.25; margin: 4px 0 12px; }
+.yg .desk-root .f-task-instruction { color: var(--desk-mut); font-size: 15px; line-height: 1.65; white-space: pre-wrap; }
+.yg .desk-root .f-task-category {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--yg-mono), monospace;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--desk-dim);
+}
+.yg .desk-root .f-xp {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: var(--desk-inset);
+  box-shadow: inset 0 0 0 1px var(--desk-line);
+  color: var(--desk-ink);
+  font-family: var(--yg-mono), monospace;
+  font-size: 12px;
+  font-weight: 600;
+}
+.yg .desk-root .f-task-rationale { border-color: var(--desk-line); }
+.yg .desk-root .f-task-rationale summary,
+.yg .desk-root .f-reflection-editor > summary,
+.yg .desk-root .f-feedback-drawer > summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--desk-ink);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.yg .desk-root .f-task-rationale p { color: var(--desk-mut); font-size: 14px; line-height: 1.6; }
+.yg .desk-root .f-timer { color: var(--desk-mut); }
+.yg .desk-root .f-timer strong { color: var(--desk-ink); font-family: var(--yg-mono), monospace; }
+.yg .desk-root .f-timer > span { font-size: 12px; color: var(--desk-dim); }
+.yg .desk-root .f-completed-label { color: #4ade80; font-size: 14px; font-weight: 600; }
+
+/* План: список заданий и этапы */
+.yg .desk-root .f-simple-study-grid { grid-template-columns: minmax(0, 1fr) 300px; gap: 16px; }
+.yg .desk-root .f-simple-study-grid > div { min-width: 0; }
+.yg .desk-root .f-all-tasks { overflow: hidden; }
+.yg .desk-root .f-all-tasks > summary { min-height: 52px; color: var(--desk-ink); font-size: 15px; font-weight: 600; }
+.yg .desk-root .f-all-tasks > summary > span:last-child { color: var(--desk-dim); }
+.yg .desk-root .f-phase-title > span { background: var(--desk-inset); box-shadow: inset 0 0 0 1px var(--desk-line); color: var(--desk-dim); }
+.yg .desk-root .f-phase-title > span.done { background: rgba(74, 222, 128, .14); color: #4ade80; }
+.yg .desk-root .f-phase-title h3 { color: var(--desk-ink); }
+.yg .desk-root .f-route-tasks { background: var(--desk-inset); border: 0; border-radius: 14px; box-shadow: inset 0 0 0 1px var(--desk-line); overflow: hidden; }
+.yg .desk-root .f-route-tasks button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  border: 0;
+  border-bottom: 1px solid var(--desk-line);
+  background: transparent;
+  color: var(--desk-mut);
+  font-family: var(--yg-sans), system-ui, sans-serif;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+.yg .desk-root .f-route-tasks button:last-child { border-bottom: 0; }
+.yg .desk-root .f-route-tasks button > span { color: var(--desk-ink); }
+.yg .desk-root .f-route-tasks button.selected { background: rgba(255, 255, 255, .05); color: var(--desk-ink); }
+.yg .desk-root .f-route-tasks button > strong { color: var(--desk-dim); font-family: var(--yg-mono), monospace; font-size: 12px; }
+.yg .desk-root .f-next-guide h2 { font-size: 20px; line-height: 1.3; margin: 8px 0 0; }
+.yg .desk-root .f-next-guide p { font-size: 14px; line-height: 1.6; }
+.yg .desk-root .f-course-shortcut {
+  background: var(--desk-card);
+  border: 0;
+  border-radius: 16px;
+  box-shadow: inset 0 0 0 1px var(--desk-line);
+  padding: 16px;
+  margin-top: 12px;
+  color: var(--desk-ink);
+  text-decoration: none;
+  min-height: 64px;
+}
+.yg .desk-root .f-course-shortcut > svg { color: var(--desk-dim); }
+.yg .desk-root .f-course-shortcut strong { font-size: 15px; }
+.yg .desk-root .f-course-shortcut span { color: var(--desk-dim); font-size: 13px; }
+
+/* Прогресс */
+.yg .desk-root .f-stat-row { padding: 6px 0; margin-bottom: 16px; }
+.yg .desk-root .f-stat-row > div { border-color: var(--desk-line); padding: 18px 22px; }
+.yg .desk-root .f-stat-row span { color: var(--desk-dim); font-size: 13px; }
+.yg .desk-root .f-stat-row strong { color: var(--desk-ink); font-size: 34px; }
+.yg .desk-root .f-stat-row small { color: var(--desk-dim); font-size: 15px; }
+.yg .desk-root .f-stat-row p { color: var(--desk-mut); font-size: 13px; }
+.yg .desk-root .f-work-grid { grid-template-columns: minmax(0, 1fr) 300px; gap: 16px; }
+.yg .desk-root .f-block-heading h2 { font-size: 19px; margin: 0; }
+.yg .desk-root .f-reflections article { border-color: var(--desk-line); }
+.yg .desk-root .f-reflections article > span { color: var(--desk-dim); font-size: 12px; }
+.yg .desk-root .f-reflections h3 { color: var(--desk-ink); }
+.yg .desk-root .f-reflections article p { color: var(--desk-mut); font-size: 14px; }
+.yg .desk-root .f-milestones > div > span { background: var(--desk-inset); box-shadow: inset 0 0 0 1px var(--desk-line); color: var(--desk-dim); }
+.yg .desk-root .f-milestones > div.earned > span { background: rgba(74, 222, 128, .14); color: #4ade80; }
+.yg .desk-root .f-milestones strong { color: var(--desk-mut); font-size: 14px; }
+.yg .desk-root .f-milestones > div.earned strong { color: var(--desk-ink); }
+.yg .desk-root .f-milestones small { color: var(--desk-dim); font-size: 12px; }
+.yg .desk-root .f-phase-progress progress::-webkit-progress-bar { background: var(--desk-inset); }
+.yg .desk-root .f-phase-progress progress::-webkit-progress-value { background: var(--acc, #7088ff); border-radius: 5px; }
+.yg .desk-root .f-phase-progress progress::-moz-progress-bar { background: var(--acc, #7088ff); }
+
+/* Поля ввода (Setup / Task / Progress) */
+.yg .desk-root label { color: var(--desk-ink); font-size: 14px; font-weight: 600; }
+.yg .desk-root label > span { color: var(--desk-dim); font-weight: 400; }
+.yg .desk-root :is(input:not([type="radio"]):not([type="checkbox"]), textarea, select) {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  margin-top: 8px;
+  padding: 12px 14px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--desk-inset);
+  box-shadow: inset 0 0 0 1px var(--desk-line);
+  color: var(--desk-ink);
+  font-family: var(--yg-sans), system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.45;
+  outline: none;
+}
+.yg .desk-root :is(input, textarea, select):focus {
+  box-shadow: inset 0 0 0 1px var(--acc, #7088ff), 0 0 0 4px color-mix(in srgb, var(--acc, #7088ff) 18%, transparent);
+}
+.yg .desk-root input::placeholder,
+.yg .desk-root textarea::placeholder { color: var(--desk-dim); }
+.yg .desk-root :is(input[type="radio"], input[type="checkbox"]) { accent-color: var(--acc, #7088ff); width: 20px; height: 20px; }
+.yg .desk-root .g-plan-builder { max-width: 760px; }
+.yg .desk-root .g-builder-heading { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 20px; }
+.yg .desk-root .g-builder-heading h2 { font-size: 22px; margin: 2px 0 6px; }
+.yg .desk-root .g-builder-heading p { margin: 0; font-size: 14px; }
+.yg .desk-root .g-plan-builder label { display: block; margin-top: 18px; }
+.yg .desk-root .g-plan-builder fieldset { border: 0; padding: 0; margin: 22px 0 0; }
+.yg .desk-root .g-plan-builder legend { font-size: 14px; font-weight: 600; color: var(--desk-ink); padding: 0; margin-bottom: 10px; }
+.yg .desk-root .g-duration > div,
+.yg .desk-root .g-plan-style > div { display: flex; flex-wrap: wrap; gap: 10px; }
+.yg .desk-root .g-duration label,
+.yg .desk-root .g-plan-style label {
+  margin-top: 0;
+  min-height: 48px;
+  padding: 0 16px;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 12px;
+  background: var(--desk-inset);
+  box-shadow: inset 0 0 0 1px var(--desk-line);
+  color: var(--desk-ink);
+  font-weight: 600;
+  cursor: pointer;
+}
+.yg .desk-root .g-plan-style label { align-items: flex-start; padding: 14px 16px; }
+.yg .desk-root .g-plan-style label span { display: block; }
+.yg .desk-root .g-plan-style label small { display: block; margin-top: 3px; color: var(--desk-dim); font-weight: 400; font-size: 13px; }
+.yg .desk-root .g-plan-builder .f-button { margin-top: 22px; width: 100%; }
+.yg .desk-root .g-builder-footnote { color: var(--desk-dim); font-size: 13px; margin-top: 12px; }
+.yg .desk-root .g-ai-consent { display: flex; gap: 10px; margin-top: 18px; font-weight: 400; line-height: 1.55; }
+.yg .desk-root .g-plan-builder label.g-ai-consent { display: flex; }
+.yg .desk-root .g-ai-consent small { display: block; color: var(--desk-dim); margin-top: 2px; }
+.yg .desk-root .p-back-to-desk {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 10px 0 4px;
+  margin: 0 0 10px -4px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--acc, #7088ff);
+  font-family: var(--yg-sans), system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Учебный стол: заголовок, следующее занятие, полка курсов */
+.desk-root .p-study-desk { width: 100%; min-width: 0; }
+.yg .desk-root .p-desk-heading { margin: 0 0 18px; }
+.yg .desk-root .p-desk-heading h1 { font-size: 28px; font-weight: 700; letter-spacing: -.02em; line-height: 1.15; }
+.yg .desk-root .p-desk-heading > p { margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: var(--desk-mut); max-width: 56ch; }
+.yg .desk-root .p-next-session {
+  grid-template-columns: minmax(0, 1fr) 260px;
+  gap: 20px;
+  align-items: stretch;
+  padding: 22px;
+}
+.yg .desk-root .p-next-session:has(> :only-child) { grid-template-columns: minmax(0, 1fr); }
+.yg .desk-root .p-session-copy { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; }
+.yg .desk-root .p-session-copy h2 { font-size: 24px; line-height: 1.25; font-weight: 700; letter-spacing: -.02em; margin: 6px 0 10px; overflow-wrap: anywhere; }
+.yg .desk-root .p-session-copy > p { font-size: 15px; line-height: 1.6; margin: 0 0 18px; max-width: 58ch; }
+.yg .desk-root .p-session-copy .f-button { margin-top: auto; }
+.yg .desk-root .p-session-progress {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 18px;
+  background: var(--desk-inset);
+  border-radius: 14px;
+  box-shadow: inset 0 0 0 1px var(--desk-line);
+}
+.yg .desk-root .p-session-progress strong {
+  font-size: 34px;
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -.02em;
+  color: var(--desk-ink);
+}
+.yg .desk-root .p-session-progress p { margin: 4px 0 0; font-size: 14px; color: var(--desk-mut); }
+.yg .desk-root .p-session-progress progress { width: 100%; height: 6px; margin-top: 16px; border-radius: 99px; overflow: hidden; }
+.yg .desk-root .p-session-progress small { margin-top: 8px; color: var(--desk-dim); font-size: 12px; }
+.yg .desk-root .p-course-shelf { margin-top: 22px; }
+.yg .desk-root .p-desk-section-title { margin-bottom: 12px; }
+.yg .desk-root .p-desk-section-title h2 { font-size: 20px; font-weight: 700; letter-spacing: -.02em; margin: 0; }
+.yg .desk-root .p-desk-section-title > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  color: var(--desk-mut);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.yg .desk-root .p-desk-section-title > a:hover { color: #fff; }
+.yg .desk-root .p-folders { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 22px; }
+.yg .desk-root .p-folder {
+  flex-direction: column;
+  min-height: 150px;
+  padding: 18px;
+  background: var(--desk-card);
+  border: 0;
+  border-radius: 18px;
+  box-shadow: inset 0 0 0 1px var(--desk-line);
+  color: var(--desk-ink);
+  text-decoration: none;
+  transition: transform 180ms cubic-bezier(.2,.8,.2,1), box-shadow 180ms;
+}
+.yg .desk-root .p-folder:hover { transform: translateY(-2px); box-shadow: inset 0 0 0 1px var(--desk-line-hot); }
+.yg .desk-root .p-folder-tab { display: none; }
+.yg .desk-root .p-folder strong { font-size: 17px; letter-spacing: -.01em; color: var(--desk-ink); }
+.yg .desk-root .p-folder small { color: var(--desk-dim); font-size: 13px; }
+.yg .desk-root .p-folder > img { width: 46px; height: 46px; }
+.yg .desk-root .p-folder > svg { display: block; color: var(--desk-dim); }
+
+/* Телефон: одна колонка, без горизонтальной прокрутки (отступы даёт каркас yg) */
+@media (max-width: 1000px) {
+  .yg .desk-root .f-simple-study-grid,
+  .yg .desk-root .f-work-grid { grid-template-columns: minmax(0, 1fr); }
+  .yg .desk-root .p-folders { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .desk-root h1,
+  .yg .desk-root .p-desk-heading h1 { font-size: 24px; }
+  .yg .desk-root :is(.f-current-goal, .f-task-detail, .f-panel, .f-next-guide, .p-next-session, .g-plan-builder) { padding: 18px; border-radius: 16px; }
+  .yg .desk-root .p-next-session { grid-template-columns: minmax(0, 1fr); }
+  .yg .desk-root .p-session-progress { order: -1; }
+  .yg .desk-root .p-folders { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .yg .desk-root .f-stat-row { grid-template-columns: minmax(0, 1fr); }
+  .yg .desk-root .f-stat-row > div { border-right: 0; border-bottom: 1px solid var(--desk-line); padding: 16px 18px; }
+  .yg .desk-root .f-stat-row > div:last-child { border-bottom: 0; }
+  .yg .desk-root .f-page-heading { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .yg .desk-root .f-study-counter { align-self: flex-start; }
+  .yg .desk-root .f-button { width: 100%; }
+  .yg .desk-root .p-session-copy .f-button,
+  .yg .desk-root .f-task-actions .f-button { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .desk-root *,
+  .desk-root *::before,
+  .desk-root *::after {
+    animation-duration: .001ms !important;
+    transition-duration: .001ms !important;
+  }
+}

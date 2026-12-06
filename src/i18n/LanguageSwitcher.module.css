@@ -1,0 +1,4 @@
+.switcher button[aria-pressed="true"] {
+  background-color: var(--color-fg);
+  color: var(--color-bg);
+}

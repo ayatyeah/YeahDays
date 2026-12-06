@@ -1,3 +1,7 @@
-import FinalWorkspace from '@/components/final/FinalWorkspace';
-export const metadata = { title: 'My study | YeahGrind' };
-export default function Page() { return <FinalWorkspace view="dashboard"/>; }
+import FinalWorkspace from "@/components/final/FinalWorkspace";
+
+export const metadata = { title: "Учебный стол · YeahGrind" };
+
+export default function Page() {
+  return <FinalWorkspace view="dashboard" />;
+}

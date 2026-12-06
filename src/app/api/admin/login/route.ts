@@ -11,7 +11,7 @@
  */
 
 import { NextResponse } from "next/server";
-import { ADMIN_COOKIE, credentialsValid, issueToken } from "@/lib/adminSession";
+import { ADMIN_COOKIE, adminLoginConfigured, credentialsValid, issueToken } from "@/lib/adminSession";
 import { clientIp, failureLimit } from "@/lib/rateLimit";
 import { boundedJson, RequestBodyError } from "@/lib/requestSecurity";
 
@@ -19,6 +19,9 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 export async function POST(req: Request) {
+  if (!adminLoginConfigured()) {
+    return NextResponse.json({ error: "Парольный вход администратора не настроен" }, { status: 503 });
+  }
   let body: Record<string, unknown>;
   try {
     body = await boundedJson(req, 6000);

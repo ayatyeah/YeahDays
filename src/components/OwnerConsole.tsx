@@ -80,7 +80,7 @@ function fmtDateTime(iso: string) {
  * ширину задаёт app/admin/page.tsx.
  */
 export default function OwnerConsole({
-  /** true — вход открыт запасными admin/admin, об этом нужно сказать прямо */
+  /** true — парольный вход администратора отключён из-за конфигурации */
   showCredentialsWarning = false,
 }: {
   showCredentialsWarning?: boolean;
@@ -208,14 +208,11 @@ export default function OwnerConsole({
         </div>
       </header>
 
-      {/* Пароль по умолчанию — это отсутствие пароля: адрес консоли рано или
-          поздно попадёт в чей-то браузерный журнал. Говорим об этом каждый
-          раз, пока переменные не заданы. */}
+      {/* Владелец может открыть консоль через основной аккаунт. */}
       {showCredentialsWarning && (
         <p className="mb-4 rounded-2xl border border-[var(--color-strength)] px-4 py-3 text-[14px] leading-snug text-[var(--color-fg-dim)]">
-          Вход работает по запасным <b>admin / admin</b> — их знает любой, кто
-          видел исходники. Задай на сервере переменные <b>ADMIN_USER</b> и{" "}
-          <b>ADMIN_PASSWORD</b>, и это предупреждение пропадёт.
+          Парольный вход администратора отключён. Для его включения задай на
+          сервере <b>ADMIN_USER</b>, <b>ADMIN_PASSWORD</b> и <b>AUTH_SECRET</b>.
         </p>
       )}
 

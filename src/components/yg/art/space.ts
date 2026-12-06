@@ -23,12 +23,14 @@ export interface Space {
 
 const D = 4.2, NEAR = 0.2, WZ = 1.3;
 
-export function createSpace(el: HTMLCanvasElement, o: { from: Vec; to: Vec; introMs: number; accent: () => string; mono: string; sans: string; reduce: boolean }): Space | null {
+export function createSpace(el: HTMLCanvasElement, o: { from: Vec; to: Vec; introMs: number; accent: () => string; mono: string; sans: string; reduce: boolean; foreground?: (ctx: CanvasRenderingContext2D, width: number, height: number, seconds: number) => void }): Space | null {
   const c2 = canvas2(el, o.mono);
   if (!c2) return null;
   const { ctx } = c2;
   const { CROSS, ROSETTE, WINGS, DAGGER, SPARK } = ornaments();
   const SH: Shape[] = [CROSS, ROSETTE, WINGS, DAGGER, SPARK, ROSETTE, SPARK, WINGS, DAGGER, SPARK];
+  const mark = new Image();
+  mark.src = "/logo-yg-original-blue-tight.png";
   const reduce = o.reduce;
   let mob = false, f = 1, cx = 0, cy = 0, XR = 5, YR = 3.3;
   let objs: { s: Shape; x: number; y: number; z: number; r: number; a: number; spin: number }[] = [];
@@ -93,7 +95,10 @@ export function createSpace(el: HTMLCanvasElement, o: { from: Vec; to: Vec; intr
     const wx = cx - ex * wk, wyS = cy + (word.wy - ey) * wk;
     const wa = zr > NEAR ? clamp01((zr - NEAR) / 0.55) * clamp01((4.5 - zr) / 1.5) * dim : 0;
     const half = word.fs0 * ws * 0.62;
-    c2.paint(reduce ? 3 : t, acc, "#EDEDEF", acc, mouse ? mouse.x : -9999, mouse ? mouse.y : -9999, wa > 0.01 ? [wyS - half, wyS + half + 8 * ws] : null, reduce);
+    const markWidth = Math.min(160, W * 0.27, H * 0.16);
+    const markHeight = markWidth * 712 / 955;
+    const markTop = -word.fs0 * 0.55 - 12 - markHeight;
+    c2.paint(reduce ? 3 : t, acc, "#EDEDEF", acc, mouse ? mouse.x : -9999, mouse ? mouse.y : -9999, wa > 0.01 ? [wyS + markTop * ws - 2, wyS + half + 8 * ws] : null, reduce);
     ctx.clearRect(0, 0, W, H);
 
     // 1. Звёзды-символы; на скорости тянутся штрихами по направлению полёта.
@@ -115,6 +120,10 @@ export function createSpace(el: HTMLCanvasElement, o: { from: Vec; to: Vec; intr
     const w = word;
     const letters = (m: CanvasRenderingContext2D, ox: number, oy: number, a: number) => {
       m.save(); m.translate(wx, wyS); m.scale(ws, ws);
+      if (mark.complete && mark.naturalWidth) {
+        m.globalAlpha = a;
+        m.drawImage(mark, ox - markWidth / 2, oy + markTop, markWidth, markHeight);
+      }
       m.font = "800 " + w.fs0 + "px " + o.sans; m.textBaseline = "middle";
       w.letters.forEach((L, i) => { const e = easeOut((T - 0.5 - i * 0.08) / 0.7); if (e <= 0) return; m.globalAlpha = e * a; m.fillText(L[0], L[1] + ox, oy + (1 - e) * 22); });
       m.restore();
@@ -136,6 +145,7 @@ export function createSpace(el: HTMLCanvasElement, o: { from: Vec; to: Vec; intr
 
     // 3. Само слово — светлой фактурой.
     if (wa > 0.01) c2.layer((m) => letters(m, 0, 0, 1), wa, "light");
+    o.foreground?.(ctx, W, H, reduce ? 0 : t);
   };
 
   let raf = 0, lastF = 0;
@@ -143,7 +153,7 @@ export function createSpace(el: HTMLCanvasElement, o: { from: Vec; to: Vec; intr
   if (reduce) {
     // Без анимаций: кадр перерисовывается только когда что-то меняется.
     const redraw = () => { if (alive) draw(performance.now()); };
-    redraw(); document.fonts?.ready.then(redraw);
+    redraw(); document.fonts?.ready.then(redraw); mark.decode().then(redraw).catch(() => {});
     return {
       fly: (to) => { Object.assign(cam, to); redraw(); },
       dim: (v) => { dimT = v; dim = v; redraw(); },

@@ -115,7 +115,7 @@ const reveal = () => document.documentElement.removeAttribute("data-i18n-pending
 
 export default function DomTranslator() {
   const pathname = usePathname();
-  const reactTranslated = ["/login", "/login/lms", "/register", "/forgot-password", "/today", "/settings"].includes(pathname) || pathname.startsWith("/learn");
+  const reactTranslated = ["/login", "/login/lms", "/register", "/forgot-password", "/settings"].includes(pathname) || pathname.startsWith("/learn/");
   const locale = useLocaleStore((s) => s.locale);
 
   useEffect(() => {

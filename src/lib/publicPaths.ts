@@ -10,6 +10,7 @@ export const PUBLIC_PATHS = new Set([
   "/",
   "/versions",
   "/welcome",
+  "/offline",
   "/research",
   "/ordinary",
   "/rmt-privacy",

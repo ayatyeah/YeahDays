@@ -1,0 +1,1314 @@
+[
+  {
+    "topic": 1,
+    "correct": [
+      2,
+      4
+    ],
+    "ru": {
+      "question": "Отношение рейсов R(номер, день, выход) содержит 12 различных кортежей. Что следует из этих данных? Выберите все верные варианты.",
+      "options": [
+        "Каждый выход уникален",
+        "Степень равна 12",
+        "Степень равна 3",
+        "Схема задаёт порядок рейсов",
+        "Мощность равна 12"
+      ],
+      "explanation": "Степень — число атрибутов, мощность — число кортежей. Уникальность всей тройки не требует уникальности отдельного выхода."
+    },
+    "kk": {
+      "question": "R(нөмір, күн, қақпа) рейстер қатынасында 12 түрлі кортеж бар. Бұдан қандай қорытынды шығады? Барлық дұрыс жауапты таңдаңыз.",
+      "options": [
+        "Әр қақпа бірегей",
+        "Дәрежесі 12",
+        "Дәрежесі 3",
+        "Схема рейстердің ретін белгілейді",
+        "Қуаты 12"
+      ],
+      "explanation": "Дәреже атрибут санын, қуат кортеж санын көрсетеді. Үштіктің бірегей болуы қақпаның қайталануына кедергі емес."
+    },
+    "en": {
+      "question": "The flight relation R(number, day, gate) contains 12 distinct tuples. What follows? Select all correct answers.",
+      "options": [
+        "Every gate is unique",
+        "Its degree is 12",
+        "Its degree is 3",
+        "The schema orders the flights",
+        "Its cardinality is 12"
+      ],
+      "explanation": "Degree counts attributes; cardinality counts tuples. Distinct triples can still share a gate."
+    }
+  },
+  {
+    "topic": 1,
+    "correct": [
+      0,
+      2,
+      3
+    ],
+    "ru": {
+      "question": "Для R(A,B) домены равны A={p,q}, B={1,2,3}. Рассматриваем классическое отношение без NULL. Какие мощности R возможны? Выберите все верные варианты.",
+      "options": [
+        "6",
+        "9",
+        "5",
+        "0",
+        "12",
+        "7"
+      ],
+      "explanation": "Декартово произведение содержит 2 × 3 = 6 пар. Отношение — любое его подмножество, в том числе пустое."
+    },
+    "kk": {
+      "question": "R(A,B) үшін домендер A={p,q}, B={1,2,3}. NULL жоқ классикалық қатынастың қуаты қандай болуы мүмкін? Барлық дұрыс жауапты таңдаңыз.",
+      "options": [
+        "6",
+        "9",
+        "5",
+        "0",
+        "12",
+        "7"
+      ],
+      "explanation": "Декарттық көбейтіндіде 2 × 3 = 6 жұп бар. Қатынас оның кез келген ішкі жиыны, соның ішінде бос жиын бола алады."
+    },
+    "en": {
+      "question": "For R(A,B), the domains are A={p,q} and B={1,2,3}. Which cardinalities can a classical relation without NULL have? Select all correct answers.",
+      "options": [
+        "6",
+        "9",
+        "5",
+        "0",
+        "12",
+        "7"
+      ],
+      "explanation": "The Cartesian product contains 2 × 3 = 6 pairs. Any subset, including the empty set, is a relation."
+    }
+  },
+  {
+    "topic": 2,
+    "correct": [
+      0,
+      2
+    ],
+    "ru": {
+      "question": "Код места seat должен быть задан в каждой строке и не должен повторяться. Какие ограничения вместе обеспечивают оба требования? Выберите все верные варианты.",
+      "options": [
+        "UNIQUE (seat)",
+        "DEFAULT 1",
+        "NOT NULL в определении столбца seat",
+        "CHECK (seat > 0)",
+        "INDEX (seat)"
+      ],
+      "explanation": "NOT NULL исключает пропуски, UNIQUE исключает повторяющиеся коды. Обычный индекс лишь ускоряет поиск."
+    },
+    "kk": {
+      "question": "seat орын коды әр жолда көрсетіліп, еш жерде қайталанбауы керек. Қай шектеулер бірге осы екі талапты қамтамасыз етеді? Барлық дұрыс жауапты таңдаңыз.",
+      "options": [
+        "UNIQUE (seat)",
+        "DEFAULT 1",
+        "seat бағанының анықтамасындағы NOT NULL",
+        "CHECK (seat > 0)",
+        "INDEX (seat)"
+      ],
+      "explanation": "NOT NULL бос мәнге тыйым салады, UNIQUE кодтың қайталануына жол бермейді. Кәдімгі индекс тек іздеуді жылдамдатады."
+    },
+    "en": {
+      "question": "A seat code must be present in every row and must not repeat. Which constraints together enforce these requirements? Select all correct answers.",
+      "options": [
+        "UNIQUE (seat)",
+        "DEFAULT 1",
+        "NOT NULL in the seat column definition",
+        "CHECK (seat > 0)",
+        "INDEX (seat)"
+      ],
+      "explanation": "NOT NULL enforces presence and UNIQUE rejects duplicate codes. A regular index does not enforce uniqueness."
+    }
+  },
+  {
+    "topic": 2,
+    "correct": [
+      0,
+      1,
+      2
+    ],
+    "ru": {
+      "question": "Оценка score объявлена INTEGER CHECK (score BETWEEN 1 AND 5). Ограничения NOT NULL нет. Какие одиночные значения пропустит это ограничение в стандартном SQL? Выберите все верные варианты.",
+      "options": [
+        "5",
+        "NULL",
+        "1",
+        "6",
+        "0"
+      ],
+      "explanation": "BETWEEN включает границы. Для NULL проверка даёт UNKNOWN, а CHECK отклоняет только FALSE."
+    },
+    "kk": {
+      "question": "score бағаны INTEGER CHECK (score BETWEEN 1 AND 5) деп берілген. NOT NULL жоқ. Стандартты SQL-де қандай жеке мәндер шектеуден өтеді? Барлық дұрыс жауапты таңдаңыз.",
+      "options": [
+        "5",
+        "NULL",
+        "1",
+        "6",
+        "0"
+      ],
+      "explanation": "BETWEEN екі шекараны да қамтиды. NULL үшін нәтиже UNKNOWN болады, CHECK тек FALSE нәтижесін қабылдамайды."
+    },
+    "en": {
+      "question": "A column is defined as INTEGER CHECK (score BETWEEN 1 AND 5), with no NOT NULL constraint. Which individual values pass this standard SQL check? Select all correct answers.",
+      "options": [
+        "5",
+        "NULL",
+        "1",
+        "6",
+        "0"
+      ],
+      "explanation": "BETWEEN includes both endpoints. NULL yields UNKNOWN; CHECK rejects only FALSE."
+    }
+  },
+  {
+    "topic": 3,
+    "correct": [
+      2,
+      4
+    ],
+    "ru": {
+      "question": "Браузер отправляет HTTPS-запрос в API, API проверяет права и передаёт SQL-запрос серверу БД. Какие компоненты относятся к среднему уровню этой схемы? Выберите все верные варианты.",
+      "options": [
+        "Отрисовка HTML в браузере",
+        "Буфер страниц СУБД",
+        "Проверка прав внутри API",
+        "Файл журнала СУБД",
+        "Обработчик запросов API"
+      ],
+      "explanation": "Средний уровень принимает клиентский запрос и выполняет прикладные правила. Отрисовка относится к клиенту, буфер и журнал — к СУБД."
+    },
+    "kk": {
+      "question": "Браузер API-ге HTTPS сұрауын жібереді. API рұқсатты тексеріп, дерекқор серверіне SQL сұрауын жібереді. Осы сұлбаның ортаңғы деңгейіне нелер жатады? Барлық дұрыс жауапты таңдаңыз.",
+      "options": [
+        "Браузерде HTML көрсету",
+        "ДҚБЖ беттерінің буфері",
+        "API ішіндегі рұқсатты тексеру",
+        "ДҚБЖ журналының файлы",
+        "API сұрауларын өңдегіш"
+      ],
+      "explanation": "Ортаңғы деңгей клиент сұрауын қабылдап, қолданбалық ережелерді орындайды. Бейнелеу клиентке, буфер мен журнал ДҚБЖ-ға тиесілі."
+    },
+    "en": {
+      "question": "A browser sends HTTPS requests to an API. The API checks permissions and submits SQL. What belongs to the middle tier here? Select all correct answers.",
+      "options": [
+        "HTML rendering in the browser",
+        "DBMS page buffer",
+        "Permission check inside the API",
+        "DBMS log file",
+        "API request handler"
+      ],
+      "explanation": "The middle tier accepts client requests and applies business rules. Rendering belongs to the client; buffering and logging belong to the DBMS."
+    }
+  },
+  {
+    "topic": 3,
+    "correct": [
+      0,
+      1
+    ],
+    "ru": {
+      "question": "Есть 60 клиентов, 3 экземпляра API и одна БД. У каждого экземпляра API свой пул максимум из 8 соединений с БД. Клиенты обращаются только к API. Что верно? Выберите все верные варианты.",
+      "options": [
+        "Последовательные запросы разных клиентов могут использовать одно соединение",
+        "Суммарный предел пулов равен 24",
+        "Пулы дают предел 8 на все три экземпляра вместе",
+        "Каждый клиент обязан открыть своё SQL-соединение",
+        "Три экземпляра API означают три копии БД"
+      ],
+      "explanation": "У каждого экземпляра отдельный лимит, поэтому 3 × 8 = 24. Освобождённое соединение пула можно выдать следующему запросу."
+    },
+    "kk": {
+      "question": "60 клиент, API-дің 3 данасы және бір ДҚ бар. Әр API данасының ДҚ-мен байланыс пулында ең көбі 8 қосылым бар. Клиенттер тек API-ге жүгінеді. Не дұрыс? Барлық дұрыс жауапты таңдаңыз.",
+      "options": [
+        "Түрлі клиенттің кезекті сұраулары бір қосылымды пайдалана алады",
+        "Пулдардың жиынтық шегі 24",
+        "Үш дананың ортақ шегі 8",
+        "Әр клиент өз SQL қосылымын ашуға міндетті",
+        "API-дің үш данасы ДҚ-ның үш көшірмесін білдіреді"
+      ],
+      "explanation": "Әр дананың шегі бөлек, сондықтан 3 × 8 = 24. Босаған қосылымды келесі сұрауға беруге болады."
+    },
+    "en": {
+      "question": "There are 60 clients, three API instances and one database. Each instance has a separate pool capped at eight DB connections. Clients call only the API. What follows? Select all correct answers.",
+      "options": [
+        "Successive requests from different clients can reuse one connection",
+        "The combined pool cap is 24",
+        "All three instances together are capped at eight",
+        "Each client must open its own SQL connection",
+        "Three API instances imply three database copies"
+      ],
+      "explanation": "The three independent limits sum to 24. Returning a connection to a pool makes it available to a later request."
+    }
+  },
+  {
+    "topic": 4,
+    "correct": [
+      0,
+      4
+    ],
+    "ru": {
+      "question": "R(A,B)={(1,x),(2,x),(3,y)}. Какие результаты верны в реляционной алгебре множеств? Выберите все верные варианты.",
+      "options": [
+        "πB(R)={x,y}",
+        "πA(R)={1,2}",
+        "πB(R)={x}",
+        "σA>2(R)={(2,x),(3,y)}",
+        "σB=x(R)={(1,x),(2,x)}"
+      ],
+      "explanation": "Проекция на B убирает повтор x. Выборка B=x сохраняет обе подходящие строки целиком."
+    },
+    "kk": {
+      "question": "R(A,B)={(1,x),(2,x),(3,y)}. Жиындық реляциялық алгебрада қай нәтижелер дұрыс? Барлық дұрыс жауапты таңдаңыз.",
+      "options": [
+        "πB(R)={x,y}",
+        "πA(R)={1,2}",
+        "πB(R)={x}",
+        "σA>2(R)={(2,x),(3,y)}",
+        "σB=x(R)={(1,x),(2,x)}"
+      ],
+      "explanation": "B бойынша проекция қайталанған x мәнін жояды. B=x іріктеуі шартқа сай екі жолды толық сақтайды."
+    },
+    "en": {
+      "question": "R(A,B)={(1,x),(2,x),(3,y)}. Which results hold under set relational algebra? Select all correct answers.",
+      "options": [
+        "πB(R)={x,y}",
+        "πA(R)={1,2}",
+        "πB(R)={x}",
+        "σA>2(R)={(2,x),(3,y)}",
+        "σB=x(R)={(1,x),(2,x)}"
+      ],
+      "explanation": "Projecting onto B eliminates the duplicate x. Selecting B=x retains both complete matching tuples."
+    }
+  },
+  {
+    "topic": 4,
+    "correct": [
+      0,
+      2,
+      4
+    ],
+    "ru": {
+      "question": "R(A)={1,2,3}, S(A)={2,4}. Какие выражения дают {1,3}? Символ − означает разность множеств. Выберите все верные варианты.",
+      "options": [
+        "R − S",
+        "(R ∪ S) − R",
+        "R − (R ∩ S)",
+        "S − R",
+        "(R ∪ S) − S"
+      ],
+      "explanation": "Общий элемент — 2. Если исключить элементы S из R или из объединения, останутся 1 и 3; из S при вычитании R остаётся 4."
+    },
+    "kk": {
+      "question": "R(A)={1,2,3}, S(A)={2,4}. Қай өрнектер {1,3} береді? − таңбасы жиындар айырмасын білдіреді. Барлық дұрыс жауапты таңдаңыз.",
+      "options": [
+        "R − S",
+        "(R ∪ S) − R",
+        "R − (R ∩ S)",
+        "S − R",
+        "(R ∪ S) − S"
+      ],
+      "explanation": "Ортақ элемент — 2. R-ден немесе бірігуден S элементтерін алып тастасақ, 1 мен 3 қалады. S-тен R-ді алсақ, 4 қалады."
+    },
+    "en": {
+      "question": "R(A)={1,2,3}, S(A)={2,4}. Which expressions yield {1,3}? The symbol − denotes set difference. Select all correct answers.",
+      "options": [
+        "R − S",
+        "(R ∪ S) − R",
+        "R − (R ∩ S)",
+        "S − R",
+        "(R ∪ S) − S"
+      ],
+      "explanation": "The intersection contains only 2. Removing S from R or from the union leaves 1 and 3. Removing R from S leaves 4."
+    }
+  },
+  {
+    "topic": 5,
+    "correct": [
+      0,
+      2
+    ],
+    "ru": {
+      "question": "Врач может вести нескольких пациентов, пациент может наблюдаться у нескольких врачей. Для каждой пары нужна дата первого приёма. Что верно для ER-модели? Выберите все верные варианты.",
+      "options": [
+        "Дата первого приёма — атрибут связи",
+        "Дата первого приёма однозначно определяется одним врачом",
+        "Связь многие-ко-многим",
+        "Каждый пациент обязан иметь ровно двух врачей",
+        "Связь один-к-одному"
+      ],
+      "explanation": "Кратность с обеих сторон допускает несколько партнёров. Дата зависит от конкретного сочетания врача и пациента."
+    },
+    "kk": {
+      "question": "Дәрігер бірнеше пациентті қабылдай алады, пациент бірнеше дәрігерге қарала алады. Әр жұптың алғашқы қабылдау күні қажет. ER-модель үшін не дұрыс? Барлық дұрыс жауапты таңдаңыз.",
+      "options": [
+        "Алғашқы қабылдау күні — байланыстың атрибуты",
+        "Алғашқы күнді тек дәрігер анықтайды",
+        "Көптен-көпке байланыс",
+        "Әр пациентте дәл екі дәрігер болуы тиіс",
+        "Бірге-бір байланыс"
+      ],
+      "explanation": "Екі тарапта да бірнеше серіктес болуы мүмкін. Күн нақты дәрігер мен пациенттің жұбына тәуелді."
+    },
+    "en": {
+      "question": "A doctor may treat multiple patients and a patient may see multiple doctors. Each doctor–patient pair has a first-visit date. What belongs in the ER model? Select all correct answers.",
+      "options": [
+        "First-visit date as a relationship attribute",
+        "The doctor alone determines the first-visit date",
+        "A many-to-many relationship",
+        "Every patient must have exactly two doctors",
+        "A one-to-one relationship"
+      ],
+      "explanation": "Both sides allow multiple partners. The date describes a specific pairing, so it belongs to the relationship."
+    }
+  },
+  {
+    "topic": 5,
+    "correct": [
+      0,
+      2
+    ],
+    "ru": {
+      "question": "Номер строки заказа line_no уникален только внутри order_id. Заказ содержит несколько строк. Что следует для идентификации строки без суррогатного ключа? Выберите все верные варианты.",
+      "options": [
+        "(order_id, line_no) — составной ключ",
+        "Цена товара обязательна как часть ключа",
+        "Заказы могут иметь строки с одинаковым line_no",
+        "order_id определяет ровно одну строку",
+        "line_no всегда уникален глобально"
+      ],
+      "explanation": "Номер заказа задаёт область нумерации, а line_no выбирает одну строку внутри заказа. По отдельности этих атрибутов недостаточно."
+    },
+    "kk": {
+      "question": "Тапсырыс жолының line_no нөмірі тек бір order_id ішінде бірегей. Тапсырыста бірнеше жол бар. Жасанды кілтсіз жолды қалай сәйкестендіруге болады? Барлық дұрыс жауапты таңдаңыз.",
+      "options": [
+        "(order_id, line_no) — құрама кілт",
+        "Тауар бағасы кілтке міндетті түрде кіреді",
+        "Әртүрлі тапсырыстарда бірдей line_no болуы мүмкін",
+        "order_id дәл бір жолды анықтайды",
+        "line_no барлық жерде бірегей"
+      ],
+      "explanation": "Тапсырыс нөмірі нөмірлеу аясын, line_no сол тапсырыстағы нақты жолды көрсетеді. Әр атрибут жеке жеткіліксіз."
+    },
+    "en": {
+      "question": "An order line number is unique only within its order. One order has several lines. What follows about identifying lines without a surrogate key? Select all correct answers.",
+      "options": [
+        "(order_id, line_no) is a composite key",
+        "Unit price must be part of the key",
+        "Different orders can have lines with the same line_no",
+        "order_id identifies exactly one line",
+        "line_no is globally unique"
+      ],
+      "explanation": "The order defines the numbering scope and line_no distinguishes a line within it. Neither attribute alone suffices."
+    }
+  },
+  {
+    "topic": 6,
+    "correct": [
+      0,
+      1,
+      3
+    ],
+    "ru": {
+      "question": "В R(A,B,C,D) заданы только A→B и B→C и их логические следствия. Какие атрибуты входят в замыкание A⁺? Выберите все верные варианты.",
+      "options": [
+        "A",
+        "C",
+        "Ни один",
+        "B",
+        "D"
+      ],
+      "explanation": "Начинаем с A, по первой зависимости добавляем B, по второй — C. Правила, которое добавляет D, нет."
+    },
+    "kk": {
+      "question": "R(A,B,C,D) үшін тек A→B, B→C және олардың логикалық салдары берілген. A⁺ тұйықталуына қай атрибуттар кіреді? Барлық дұрыс жауапты таңдаңыз.",
+      "options": [
+        "A",
+        "C",
+        "Ешқайсысы",
+        "B",
+        "D"
+      ],
+      "explanation": "Әуелі A бар. Бірінші тәуелділік арқылы B, екіншісі арқылы C қосылады. D қосатын ереже жоқ."
+    },
+    "en": {
+      "question": "In R(A,B,C,D), the only given dependencies are A→B, B→C and their logical consequences. Which attributes belong to A⁺? Select all correct answers.",
+      "options": [
+        "A",
+        "C",
+        "None",
+        "B",
+        "D"
+      ],
+      "explanation": "Start with A, add B using the first dependency, then C using the second. No dependency introduces D."
+    }
+  },
+  {
+    "topic": 6,
+    "correct": [
+      0,
+      1
+    ],
+    "ru": {
+      "question": "В R(A,B,C,D) единственные заданные зависимости A→B, B→A, C→D. Какие наборы являются кандидатными ключами? Выберите все верные варианты.",
+      "options": [
+        "{A,C}",
+        "{B,C}",
+        "{C,D}",
+        "{A,B,C}",
+        "{A,B}",
+        "{A,D}"
+      ],
+      "explanation": "C нельзя вывести из других атрибутов. Вместе с A или B он определяет всю строку. ABC тоже определяет строку, но не минимален."
+    },
+    "kk": {
+      "question": "R(A,B,C,D) үшін берілген тәуелділіктер тек A→B, B→A, C→D. Қай жиындар кандидат кілт болады? Барлық дұрыс жауапты таңдаңыз.",
+      "options": [
+        "{A,C}",
+        "{B,C}",
+        "{C,D}",
+        "{A,B,C}",
+        "{A,B}",
+        "{A,D}"
+      ],
+      "explanation": "C басқа атрибуттардан шықпайды. C-ге A немесе B қосылса, барлық атрибут анықталады. ABC артық атрибутқа ие."
+    },
+    "en": {
+      "question": "For R(A,B,C,D), the only given dependencies are A→B, B→A and C→D. Which sets are candidate keys? Select all correct answers.",
+      "options": [
+        "{A,C}",
+        "{B,C}",
+        "{C,D}",
+        "{A,B,C}",
+        "{A,B}",
+        "{A,D}"
+      ],
+      "explanation": "C cannot be derived. Pair C with either A or B to derive all attributes. ABC is a superkey but is not minimal."
+    }
+  },
+  {
+    "topic": 7,
+    "correct": [
+      1,
+      4
+    ],
+    "ru": {
+      "question": "Каждый билет обязан относиться ровно к одному рейсу. На рейс допускается любое число билетов. Какие ограничения нужны на Ticket.flight_id при наличии Flight(id PRIMARY KEY)? Выберите все верные варианты.",
+      "options": [
+        "PRIMARY KEY (flight_id)",
+        "FOREIGN KEY (flight_id) REFERENCES Flight(id)",
+        "UNIQUE (flight_id)",
+        "CHECK (flight_id < 100)",
+        "NOT NULL"
+      ],
+      "explanation": "NOT NULL делает ссылку обязательной. Внешний ключ требует существующий рейс. UNIQUE ограничил бы рейс одним билетом."
+    },
+    "kk": {
+      "question": "Әр билет дәл бір рейске тиесілі болуы керек. Рейске билет саны шектелмейді. Flight(id PRIMARY KEY) бар болса, Ticket.flight_id үшін не қажет? Барлық дұрыс жауапты таңдаңыз.",
+      "options": [
+        "PRIMARY KEY (flight_id)",
+        "FOREIGN KEY (flight_id) REFERENCES Flight(id)",
+        "UNIQUE (flight_id)",
+        "CHECK (flight_id < 100)",
+        "NOT NULL"
+      ],
+      "explanation": "NOT NULL сілтемені міндеттейді. Сыртқы кілт рейстің бар болуын талап етеді. UNIQUE бір рейске бір ғана билет қалдырар еді."
+    },
+    "en": {
+      "question": "Each ticket must refer to exactly one flight. A flight can have any number of tickets. Given Flight(id PRIMARY KEY), what is required on Ticket.flight_id? Select all correct answers.",
+      "options": [
+        "PRIMARY KEY (flight_id)",
+        "FOREIGN KEY (flight_id) REFERENCES Flight(id)",
+        "UNIQUE (flight_id)",
+        "CHECK (flight_id < 100)",
+        "NOT NULL"
+      ],
+      "explanation": "NOT NULL requires a value. The foreign key requires an existing flight. UNIQUE would restrict each flight to one ticket."
+    }
+  },
+  {
+    "topic": 7,
+    "correct": [
+      2,
+      5
+    ],
+    "ru": {
+      "question": "Enrol(student_id, course_id) имеет составной первичный ключ и два внешних ключа. Студенты {1,2}, курсы {7,8}, в Enrol есть только (1,7). Какие отдельные вставки пройдут? Каждую оценивайте от исходного состояния. Выберите все верные варианты.",
+      "options": [
+        "(1,7)",
+        "(2,9)",
+        "(2,7)",
+        "(3,7)",
+        "(NULL,8)",
+        "(1,8)"
+      ],
+      "explanation": "У пар (1,8) и (2,7) оба родителя существуют и пара новая. (1,7) дублирует ключ, 3 и 9 отсутствуют, NULL запрещён первичным ключом."
+    },
+    "kk": {
+      "question": "Enrol(student_id, course_id) кестесінде құрама бастапқы кілт пен екі сыртқы кілт бар. Студенттер {1,2}, курстар {7,8}, Enrol ішінде тек (1,7) бар. Бастапқы күйден әрқайсысын жеке енгізсек, қайсысы өтеді? Барлық дұрыс жауапты таңдаңыз.",
+      "options": [
+        "(1,7)",
+        "(2,9)",
+        "(2,7)",
+        "(3,7)",
+        "(NULL,8)",
+        "(1,8)"
+      ],
+      "explanation": "(1,8) және (2,7) жұптары жаңа, екі сілтемесі де бар. (1,7) қайталанады, 3 және 9 жоқ, бастапқы кілт NULL қабылдамайды."
+    },
+    "en": {
+      "question": "Enrol(student_id, course_id) has a composite primary key and two foreign keys. Students are {1,2}, courses {7,8}, and Enrol contains only (1,7). Which independent inserts succeed from the original state? Select all correct answers.",
+      "options": [
+        "(1,7)",
+        "(2,9)",
+        "(2,7)",
+        "(3,7)",
+        "(NULL,8)",
+        "(1,8)"
+      ],
+      "explanation": "Both parents exist for (1,8) and (2,7), and neither pair is present yet. The other choices duplicate the key, lack a parent, or put NULL in the primary key."
+    }
+  },
+  {
+    "topic": 8,
+    "correct": [
+      0,
+      2,
+      4
+    ],
+    "ru": {
+      "question": "В столбце x значения 4, NULL, 4, 10. Какие результаты агрегирования верны? Выберите все верные варианты.",
+      "options": [
+        "COUNT(*) = 4",
+        "MIN(x) IS NULL",
+        "COUNT(DISTINCT x) = 2",
+        "AVG(x) = 4.5",
+        "SUM(x) = 18",
+        "COUNT(x) = 4"
+      ],
+      "explanation": "Четыре строки дают COUNT(*)=4. Для остальных агрегатов остаются 4, 4, 10; различных два, сумма 18, среднее 6."
+    },
+    "kk": {
+      "question": "x бағанындағы мәндер 4, NULL, 4, 10. Қандай агрегат нәтижелері дұрыс? Барлық дұрыс жауапты таңдаңыз.",
+      "options": [
+        "COUNT(*) = 4",
+        "MIN(x) IS NULL",
+        "COUNT(DISTINCT x) = 2",
+        "AVG(x) = 4.5",
+        "SUM(x) = 18",
+        "COUNT(x) = 4"
+      ],
+      "explanation": "Төрт жол үшін COUNT(*)=4. Қалған агрегаттарға 4, 4, 10 кіреді: екі түрлі мән, қосындысы 18, орташа мәні 6."
+    },
+    "en": {
+      "question": "Column x contains 4, NULL, 4 and 10. Which aggregate results are correct? Select all correct answers.",
+      "options": [
+        "COUNT(*) = 4",
+        "MIN(x) IS NULL",
+        "COUNT(DISTINCT x) = 2",
+        "AVG(x) = 4.5",
+        "SUM(x) = 18",
+        "COUNT(x) = 4"
+      ],
+      "explanation": "COUNT(*) counts four rows. Other aggregates use 4, 4 and 10: two distinct values, sum 18 and mean 6."
+    }
+  },
+  {
+    "topic": 8,
+    "correct": [
+      2,
+      3,
+      5
+    ],
+    "ru": {
+      "question": "После WHERE не осталось строк. Выполняется один агрегирующий SELECT без GROUP BY. Что вернётся в стандартном SQL? Выберите все верные варианты.",
+      "options": [
+        "SELECT не вернёт строк",
+        "MAX(x) = 0",
+        "AVG(x) IS NULL",
+        "SUM(x) IS NULL",
+        "COUNT(x) IS NULL",
+        "COUNT(*) = 0"
+      ],
+      "explanation": "Без GROUP BY весь вход образует одну группу, даже пустую. COUNT возвращает 0, а SUM, AVG и MAX для пустого набора дают NULL."
+    },
+    "kk": {
+      "question": "WHERE шартынан кейін жол қалмады. GROUP BY жоқ бір агрегаттық SELECT орындалады. Стандартты SQL-де не қайтады? Барлық дұрыс жауапты таңдаңыз.",
+      "options": [
+        "SELECT еш жол қайтармайды",
+        "MAX(x) = 0",
+        "AVG(x) IS NULL",
+        "SUM(x) IS NULL",
+        "COUNT(x) IS NULL",
+        "COUNT(*) = 0"
+      ],
+      "explanation": "GROUP BY болмаса, бос кірістің өзі бір топ ретінде өңделеді. COUNT нөл береді, SUM, AVG және MAX бос жиында NULL қайтарады."
+    },
+    "en": {
+      "question": "WHERE leaves no rows. A single aggregate SELECT is evaluated without GROUP BY. Which outcomes follow in standard SQL? Select all correct answers.",
+      "options": [
+        "SELECT returns no row",
+        "MAX(x) = 0",
+        "AVG(x) IS NULL",
+        "SUM(x) IS NULL",
+        "COUNT(x) IS NULL",
+        "COUNT(*) = 0"
+      ],
+      "explanation": "Without GROUP BY there is one aggregate result row even on empty input. COUNT is zero; SUM, AVG and MAX are NULL."
+    }
+  },
+  {
+    "topic": 9,
+    "correct": [
+      1,
+      2,
+      3
+    ],
+    "ru": {
+      "question": "T(id,x) содержит (1,NULL),(2,0),(3,5),(4,9),(5,-1). Какие id пройдут WHERE x BETWEEN 0 AND 5 OR x IS NULL? Выберите все верные варианты.",
+      "options": [
+        "4",
+        "2",
+        "1",
+        "3",
+        "5"
+      ],
+      "explanation": "NULL проходит по IS NULL; 0 и 5 — включённые границы. Значения 9 и −1 вне интервала."
+    },
+    "kk": {
+      "question": "T(id,x) жолдары (1,NULL),(2,0),(3,5),(4,9),(5,-1). WHERE x BETWEEN 0 AND 5 OR x IS NULL шартынан қай id өтеді? Барлық дұрыс жауапты таңдаңыз.",
+      "options": [
+        "4",
+        "2",
+        "1",
+        "3",
+        "5"
+      ],
+      "explanation": "NULL мәні IS NULL арқылы өтеді, 0 мен 5 аралыққа кіреді. 9 және −1 аралықтан тыс."
+    },
+    "en": {
+      "question": "T(id,x) contains (1,NULL),(2,0),(3,5),(4,9),(5,-1). Which IDs satisfy WHERE x BETWEEN 0 AND 5 OR x IS NULL? Select all correct answers.",
+      "options": [
+        "4",
+        "2",
+        "1",
+        "3",
+        "5"
+      ],
+      "explanation": "NULL satisfies IS NULL. Zero and five are included endpoints. Nine and minus one lie outside the interval."
+    }
+  },
+  {
+    "topic": 9,
+    "correct": [
+      1,
+      3,
+      5
+    ],
+    "ru": {
+      "question": "Для целочисленного x допускается NULL. Какие условия WHERE выбирают точно те же строки, что и x <> 7, при любых данных? Выберите все верные варианты.",
+      "options": [
+        "x <> 7 OR x IS NULL",
+        "NOT (x = 7)",
+        "x NOT IN (7, NULL)",
+        "x NOT IN (7)",
+        "x IS NOT NULL",
+        "x < 7 OR x > 7"
+      ],
+      "explanation": "Три эквивалентных условия выбирают только известные значения, отличные от 7. При x=8 выражение NOT IN (7,NULL) даёт UNKNOWN. IS NOT NULL пропускает и 7."
+    },
+    "kk": {
+      "question": "Бүтін x мәні NULL бола алады. Кез келген дерек үшін қай WHERE шарттары x <> 7 шартымен бірдей жолдарды таңдайды? Барлық дұрыс жауапты таңдаңыз.",
+      "options": [
+        "x <> 7 OR x IS NULL",
+        "NOT (x = 7)",
+        "x NOT IN (7, NULL)",
+        "x NOT IN (7)",
+        "x IS NOT NULL",
+        "x < 7 OR x > 7"
+      ],
+      "explanation": "Үш балама шарт тек 7-ден өзге белгілі мәндерді таңдайды. x=8 болса, NOT IN (7,NULL) нәтижесі UNKNOWN. IS NOT NULL шарты 7-ні де өткізеді."
+    },
+    "en": {
+      "question": "Integer x may be NULL. Which WHERE predicates select exactly the same rows as x <> 7 for every possible input? Select all correct answers.",
+      "options": [
+        "x <> 7 OR x IS NULL",
+        "NOT (x = 7)",
+        "x NOT IN (7, NULL)",
+        "x NOT IN (7)",
+        "x IS NOT NULL",
+        "x < 7 OR x > 7"
+      ],
+      "explanation": "The three equivalent predicates select known values other than 7. At x=8, NOT IN (7,NULL) is UNKNOWN. IS NOT NULL also selects 7."
+    }
+  },
+  {
+    "topic": 10,
+    "correct": [
+      0,
+      2
+    ],
+    "ru": {
+      "question": "Продажи (магазин, сумма): (A,4),(A,8),(B,11),(C,6),(C,7). Какие магазины вернёт GROUP BY shop HAVING SUM(amount)>10 AND COUNT(*)>=2? Выберите все верные варианты.",
+      "options": [
+        "C",
+        "Ни одного",
+        "A",
+        "B",
+        "D"
+      ],
+      "explanation": "Для A сумма 12 и две строки, для C — 13 и две строки. У B сумма 11, но только одна строка."
+    },
+    "kk": {
+      "question": "Сатылымдар (дүкен, сома): (A,4),(A,8),(B,11),(C,6),(C,7). GROUP BY shop HAVING SUM(amount)>10 AND COUNT(*)>=2 қай дүкендерді қайтарады? Барлық дұрыс жауапты таңдаңыз.",
+      "options": [
+        "C",
+        "Ешқайсысы",
+        "A",
+        "B",
+        "D"
+      ],
+      "explanation": "A қосындысы 12, жол саны 2; C қосындысы 13, жол саны 2. B қосындысы 11 болса да, бір ғана жолы бар."
+    },
+    "en": {
+      "question": "Sales (shop, amount): (A,4),(A,8),(B,11),(C,6),(C,7). Which shops survive GROUP BY shop HAVING SUM(amount)>10 AND COUNT(*)>=2? Select all correct answers.",
+      "options": [
+        "C",
+        "None",
+        "A",
+        "B",
+        "D"
+      ],
+      "explanation": "A has total 12 over two rows and C has 13 over two. B totals 11 but has only one row."
+    }
+  },
+  {
+    "topic": 10,
+    "correct": [
+      3,
+      5
+    ],
+    "ru": {
+      "question": "Даны (id,балл): (4,80),(2,80),(1,70),(3,90). id уникален. Какие ORDER BY дадут последовательность id 3,2,4,1 для этих данных? Выберите все верные варианты.",
+      "options": [
+        "ORDER BY id ASC, score DESC",
+        "ORDER BY score ASC, id ASC",
+        "ORDER BY score DESC, id DESC",
+        "ORDER BY score DESC, id",
+        "ORDER BY id DESC",
+        "ORDER BY score DESC, id ASC"
+      ],
+      "explanation": "Сначала идёт 90, затем обе строки с 80, затем 70. Для равного балла меньший id нужен первым; ASC действует по умолчанию."
+    },
+    "kk": {
+      "question": "(id,ұпай): (4,80),(2,80),(1,70),(3,90). id бірегей. Осы деректер үшін қай ORDER BY id ретін 3,2,4,1 етеді? Барлық дұрыс жауапты таңдаңыз.",
+      "options": [
+        "ORDER BY id ASC, score DESC",
+        "ORDER BY score ASC, id ASC",
+        "ORDER BY score DESC, id DESC",
+        "ORDER BY score DESC, id",
+        "ORDER BY id DESC",
+        "ORDER BY score DESC, id ASC"
+      ],
+      "explanation": "Алдымен 90, одан кейін екі 80, соңында 70. Ұпай тең болса, кіші id бірінші тұрады. Әдепкі бағыт — ASC."
+    },
+    "en": {
+      "question": "Given (id,score): (4,80),(2,80),(1,70),(3,90), with unique IDs, which ORDER BY clauses guarantee the ID sequence 3,2,4,1 for this data? Select all correct answers.",
+      "options": [
+        "ORDER BY id ASC, score DESC",
+        "ORDER BY score ASC, id ASC",
+        "ORDER BY score DESC, id DESC",
+        "ORDER BY score DESC, id",
+        "ORDER BY id DESC",
+        "ORDER BY score DESC, id ASC"
+      ],
+      "explanation": "Descending scores give 90, 80, 80, 70. Ties need ascending ID; omitting ASC has that effect."
+    }
+  },
+  {
+    "topic": 11,
+    "correct": [
+      1,
+      2,
+      3
+    ],
+    "ru": {
+      "question": "У клиентов A,B,C соответственно 2,0,1 заказа. Один заказ принадлежит одному клиенту. Что верно для соединения клиентов с заказами по id клиента без других условий? Выберите все верные варианты.",
+      "options": [
+        "LEFT JOIN от клиентов даёт 3 строки",
+        "LEFT JOIN от клиентов даёт 4 строки",
+        "Для B в LEFT JOIN поля заказа равны NULL",
+        "INNER JOIN даёт 3 строки",
+        "INNER JOIN даёт 2 строки"
+      ],
+      "explanation": "A создаёт две пары, C — одну. B не даёт пары, но LEFT JOIN добавляет одну строку для B с NULL справа."
+    },
+    "kk": {
+      "question": "A,B,C клиенттерінде тиісінше 2,0,1 тапсырыс бар. Әр тапсырыс бір клиентке тиесілі. Басқа шартсыз клиент id бойынша біріктірсек, не дұрыс? Барлық дұрыс жауапты таңдаңыз.",
+      "options": [
+        "Клиенттерден басталған LEFT JOIN 3 жол береді",
+        "Клиенттерден басталған LEFT JOIN 4 жол береді",
+        "LEFT JOIN ішінде B-нің тапсырыс өрістері NULL болады",
+        "INNER JOIN 3 жол береді",
+        "INNER JOIN 2 жол береді"
+      ],
+      "explanation": "A екі жұп, C бір жұп береді. B-ге жұп жоқ, бірақ LEFT JOIN оң өрістері NULL болатын бір жол қосады."
+    },
+    "en": {
+      "question": "Customers A,B,C have 2,0,1 orders respectively. Each order belongs to one customer. With a join on customer ID alone, which statements hold? Select all correct answers.",
+      "options": [
+        "LEFT JOIN from customers returns 3 rows",
+        "LEFT JOIN from customers returns 4 rows",
+        "B has NULL order columns in the LEFT JOIN",
+        "INNER JOIN returns 3 rows",
+        "INNER JOIN returns 2 rows"
+      ],
+      "explanation": "A contributes two matches and C one. B has no match, so LEFT JOIN adds one extra row with NULLs on the right."
+    }
+  },
+  {
+    "topic": 11,
+    "correct": [
+      1,
+      2
+    ],
+    "ru": {
+      "question": "Нужны все клиенты, включая тех, у кого нет оплаченных заказов. Справа допустимы только оплаченные заказы (paid=1) либо NULL при отсутствии совпадения. Какие формы верны для любых данных? Выберите все верные варианты.",
+      "options": [
+        "C LEFT JOIN O ON O.cid=C.id WHERE O.paid=1 OR O.cid IS NULL",
+        "C LEFT JOIN O ON O.cid=C.id AND O.paid=1",
+        "C LEFT JOIN (SELECT * FROM O WHERE paid=1) P ON P.cid=C.id",
+        "C INNER JOIN O ON O.cid=C.id AND O.paid=1",
+        "C LEFT JOIN O ON O.cid=C.id WHERE O.paid=1"
+      ],
+      "explanation": "Фильтруй заказы до поиска пары или прямо в ON. Если у клиента есть только неоплаченный заказ, общий LEFT JOIN найдёт его и не создаст строку с NULL; последующий WHERE удалит найденную строку."
+    },
+    "kk": {
+      "question": "Барлық клиент керек, төленген тапсырысы жоқтар да кіреді. Оң жақта тек төленген тапсырыс (paid=1) немесе сәйкестік болмаса NULL болуы тиіс. Қай нұсқалар кез келген дерекке дұрыс? Барлық дұрыс жауапты таңдаңыз.",
+      "options": [
+        "C LEFT JOIN O ON O.cid=C.id WHERE O.paid=1 OR O.cid IS NULL",
+        "C LEFT JOIN O ON O.cid=C.id AND O.paid=1",
+        "C LEFT JOIN (SELECT * FROM O WHERE paid=1) P ON P.cid=C.id",
+        "C INNER JOIN O ON O.cid=C.id AND O.paid=1",
+        "C LEFT JOIN O ON O.cid=C.id WHERE O.paid=1"
+      ],
+      "explanation": "Тапсырысты сәйкестендіруден бұрын немесе ON шартында сүз. Клиентте тек төленбеген тапсырыс болса, жай LEFT JOIN оны табады да, NULL жолын қоспайды. Кейінгі WHERE табылған жолды жояды."
+    },
+    "en": {
+      "question": "Return every customer, including those with no paid orders. On the right, show only paid orders (paid=1), or NULL when none match. Which forms work for all data? Select all correct answers.",
+      "options": [
+        "C LEFT JOIN O ON O.cid=C.id WHERE O.paid=1 OR O.cid IS NULL",
+        "C LEFT JOIN O ON O.cid=C.id AND O.paid=1",
+        "C LEFT JOIN (SELECT * FROM O WHERE paid=1) P ON P.cid=C.id",
+        "C INNER JOIN O ON O.cid=C.id AND O.paid=1",
+        "C LEFT JOIN O ON O.cid=C.id WHERE O.paid=1"
+      ],
+      "explanation": "Filter orders before matching or inside ON. With only an unpaid order, an unfiltered join finds that row, so no NULL-extended row is made. A subsequent WHERE then discards the match."
+    }
+  },
+  {
+    "topic": 12,
+    "correct": [
+      4
+    ],
+    "ru": {
+      "question": "В PostgreSQL таблица Book имеет строки и пока не имеет столбца pages. Нужно сохранить все строки и добавить допускающий NULL столбец pages целого типа без значения по умолчанию. Какая команда подходит? Выберите все верные варианты.",
+      "options": [
+        "ALTER TABLE Book DROP COLUMN pages",
+        "CREATE TABLE Book (pages INTEGER)",
+        "ALTER TABLE Book ADD COLUMN pages INTEGER NOT NULL",
+        "ALTER TABLE Book ADD COLUMN pages INTEGER DEFAULT 1",
+        "ALTER TABLE Book ADD COLUMN pages INTEGER"
+      ],
+      "explanation": "ADD COLUMN меняет существующую схему. Без DEFAULT и NOT NULL у старых строк в новом поле будет NULL. Добавление NOT NULL без заполнения существующих строк нарушило бы ограничение."
+    },
+    "kk": {
+      "question": "PostgreSQL жүйесіндегі Book кестесінде жолдар бар, pages бағаны әзірге жоқ. Барлық жолды сақтап, әдепкі мәні жоқ, NULL қабылдайтын бүтін pages бағанын қосу керек. Қай команда сәйкес? Барлық дұрыс жауапты таңдаңыз.",
+      "options": [
+        "ALTER TABLE Book DROP COLUMN pages",
+        "CREATE TABLE Book (pages INTEGER)",
+        "ALTER TABLE Book ADD COLUMN pages INTEGER NOT NULL",
+        "ALTER TABLE Book ADD COLUMN pages INTEGER DEFAULT 1",
+        "ALTER TABLE Book ADD COLUMN pages INTEGER"
+      ],
+      "explanation": "ADD COLUMN бар кестенің схемасын өзгертеді. DEFAULT пен NOT NULL болмаса, ескі жолдардың жаңа бағаны NULL болады. Оларды толтырмай NOT NULL талабын енгізу мүмкін емес."
+    },
+    "en": {
+      "question": "In PostgreSQL, Book has rows but no pages column. Keep every row and add a nullable integer pages column with no default. Which command meets the requirement? Select all correct answers.",
+      "options": [
+        "ALTER TABLE Book DROP COLUMN pages",
+        "CREATE TABLE Book (pages INTEGER)",
+        "ALTER TABLE Book ADD COLUMN pages INTEGER NOT NULL",
+        "ALTER TABLE Book ADD COLUMN pages INTEGER DEFAULT 1",
+        "ALTER TABLE Book ADD COLUMN pages INTEGER"
+      ],
+      "explanation": "ADD COLUMN changes the existing schema. Without DEFAULT or NOT NULL, old rows acquire NULL in the new column. The NOT NULL alternative would fail on the existing rows."
+    }
+  },
+  {
+    "topic": 12,
+    "correct": [
+      1,
+      2,
+      3
+    ],
+    "ru": {
+      "question": "В PostgreSQL непустая таблица Badge должна получить уникальный обязательный код для каждой строки. Какие этапы разумны, если коды сначала вычисляются из других данных и запись на время миграции приостановлена? Выберите все верные варианты.",
+      "options": [
+        "Сразу всем строкам назначить один код и оставить его",
+        "После проверки задать NOT NULL и UNIQUE",
+        "Заполнить коды и проверить пропуски и дубли",
+        "Добавить допускающий NULL столбец",
+        "Заменить проверку уникальности обычным индексом"
+      ],
+      "explanation": "Сначала создают место для кодов, затем заполняют и проверяют их, затем фиксируют правила для будущих записей. Индекс без UNIQUE допускает повторы."
+    },
+    "kk": {
+      "question": "PostgreSQL жүйесіндегі бос емес Badge кестесінің әр жолына міндетті әрі бірегей код беру қажет. Кодтар басқа деректерден есептеледі, көшіру кезінде жазу тоқтатылған. Қандай кезеңдер орынды? Барлық дұрыс жауапты таңдаңыз.",
+      "options": [
+        "Барлық жолға бір код беріп, өзгертпеу",
+        "Тексерген соң NOT NULL және UNIQUE енгізу",
+        "Кодтарды толтырып, бос мәндер мен қайталануларды тексеру",
+        "NULL қабылдайтын баған қосу",
+        "Бірегейлік талабын қарапайым индекспен ауыстыру"
+      ],
+      "explanation": "Әуелі баған құрылады, кодтар толтырылып тексеріледі, соңында келесі жазбаларға шектеулер қойылады. UNIQUE жоқ индекс қайталануға рұқсат етеді."
+    },
+    "en": {
+      "question": "In PostgreSQL each row of a nonempty Badge table needs a mandatory unique code computed from existing data. Writes are paused for the migration. Which steps form a sound migration? Select all correct answers.",
+      "options": [
+        "Keep the same code in every row",
+        "Enforce NOT NULL and UNIQUE after validation",
+        "Fill codes and check for missing or duplicate values",
+        "Add a nullable column",
+        "Replace uniqueness with an ordinary index"
+      ],
+      "explanation": "Add storage for the codes, populate and validate them, then enforce both constraints on future writes. A nonunique index still permits duplicates."
+    }
+  },
+  {
+    "topic": 13,
+    "correct": [
+      1,
+      4
+    ],
+    "ru": {
+      "question": "Dept(id) содержит 1,2,3,4,5. В Emp(dept_id) значения 2,2,4,NULL. Какие id вернёт SELECT d.id FROM Dept d WHERE EXISTS (SELECT 1 FROM Emp e WHERE e.dept_id=d.id)? Выберите все верные варианты.",
+      "options": [
+        "3",
+        "2",
+        "1",
+        "5",
+        "4"
+      ],
+      "explanation": "Для отделов 2 и 4 есть совпадение. EXISTS проверяет наличие строки, поэтому второе совпадение для 2 не дублирует отдел. NULL не равен ни одному id."
+    },
+    "kk": {
+      "question": "Dept(id) мәндері 1,2,3,4,5. Emp(dept_id) мәндері 2,2,4,NULL. SELECT d.id FROM Dept d WHERE EXISTS (SELECT 1 FROM Emp e WHERE e.dept_id=d.id) қай id мәндерін қайтарады? Барлық дұрыс жауапты таңдаңыз.",
+      "options": [
+        "3",
+        "2",
+        "1",
+        "5",
+        "4"
+      ],
+      "explanation": "2 және 4 бөлімдеріне сәйкестік бар. EXISTS жолдың барын ғана тексереді, екінші сәйкестік 2-бөлімді қайталамайды. NULL ешбір id-мен теңдік бермейді."
+    },
+    "en": {
+      "question": "Dept(id) contains 1,2,3,4,5. Emp(dept_id) contains 2,2,4,NULL. Which IDs does SELECT d.id FROM Dept d WHERE EXISTS (SELECT 1 FROM Emp e WHERE e.dept_id=d.id) return? Select all correct answers.",
+      "options": [
+        "3",
+        "2",
+        "1",
+        "5",
+        "4"
+      ],
+      "explanation": "Departments 2 and 4 have matches. EXISTS tests for at least one, so a second match does not repeat department 2. NULL matches no ID here."
+    }
+  },
+  {
+    "topic": 13,
+    "correct": [
+      0
+    ],
+    "ru": {
+      "question": "Работники (id,отдел,оклад): (1,A,8),(2,A,10),(3,A,12),(4,B,20),(5,B,20). Какие id пройдут e.pay > (SELECT AVG(i.pay) FROM Emp i WHERE i.dept=e.dept)? Выберите все верные варианты.",
+      "options": [
+        "3",
+        "1",
+        "4",
+        "2",
+        "5"
+      ],
+      "explanation": "Связь по отделу даёт средние 10 для A и 20 для B. Строго выше своего среднего только 12 у работника 3."
+    },
+    "kk": {
+      "question": "Қызметкерлер (id,бөлім,жалақы): (1,A,8),(2,A,10),(3,A,12),(4,B,20),(5,B,20). e.pay > (SELECT AVG(i.pay) FROM Emp i WHERE i.dept=e.dept) шартынан қай id өтеді? Барлық дұрыс жауапты таңдаңыз.",
+      "options": [
+        "3",
+        "1",
+        "4",
+        "2",
+        "5"
+      ],
+      "explanation": "Бөлім бойынша орташа мән A үшін 10, B үшін 20. Тек 3-қызметкердің 12 жалақысы өз бөлімінің орташасынан жоғары."
+    },
+    "en": {
+      "question": "Employees (id,dept,pay): (1,A,8),(2,A,10),(3,A,12),(4,B,20),(5,B,20). Which IDs satisfy e.pay > (SELECT AVG(i.pay) FROM Emp i WHERE i.dept=e.dept)? Select all correct answers.",
+      "options": [
+        "3",
+        "1",
+        "4",
+        "2",
+        "5"
+      ],
+      "explanation": "The correlation gives departmental means of 10 and 20. Only employee 3, with pay 12, strictly exceeds the corresponding mean."
+    }
+  },
+  {
+    "topic": 14,
+    "correct": [
+      1,
+      4
+    ],
+    "ru": {
+      "question": "Команда ещё не выбрала СУБД. Какие решения обычно фиксируют в концептуальной ER-модели библиотеки? Выберите все верные варианты.",
+      "options": [
+        "Процент заполнения страниц индекса",
+        "Сколько экземпляров может относиться к одной выдаче",
+        "Имя файла журнала",
+        "Диск для размещения индекса",
+        "Какие сущности представляют посетителя и экземпляр книги"
+      ],
+      "explanation": "Концептуальная модель фиксирует объекты предметной области, отношения и кратности. Параметры страниц и файлов зависят от реализации."
+    },
+    "kk": {
+      "question": "Топ әлі ДҚБЖ таңдаған жоқ. Кітапхананың тұжырымдамалық ER-моделінде әдетте қандай шешімдер тіркеледі? Барлық дұрыс жауапты таңдаңыз.",
+      "options": [
+        "Индекс беттерінің толу пайызы",
+        "Бір беру әрекетіне неше дана тиесілі болуы мүмкін",
+        "Журнал файлының атауы",
+        "Индекс орналасатын диск",
+        "Оқырман мен кітап данасын қандай нысан түрлері сипаттайды"
+      ],
+      "explanation": "Тұжырымдамалық модель пәндік сала нысандарын, байланыстарын және олардың еселігін сипаттайды. Бет пен файл параметрлері іске асыруға жатады."
+    },
+    "en": {
+      "question": "A team has not chosen a DBMS. Which decisions belong in the conceptual ER model for its library? Select all correct answers.",
+      "options": [
+        "The index page fill factor",
+        "How many copies may be associated with one loan",
+        "The log file name",
+        "The disk holding an index",
+        "Which entity types represent a patron and a copy"
+      ],
+      "explanation": "Conceptual design identifies domain entities, relationships and cardinalities. File and page parameters are implementation choices."
+    }
+  },
+  {
+    "topic": 14,
+    "correct": [
+      0,
+      2
+    ],
+    "ru": {
+      "question": "Логическая схема уже утверждена. Какие изменения относятся к физическому проектированию и могут сохранить ту же логическую схему? Выберите все верные варианты.",
+      "options": [
+        "Перенести файл данных на более быстрый диск",
+        "Изменить требование «один автор» на «несколько авторов»",
+        "Добавить неуникальный индекс для частого поиска",
+        "Добавить атрибут «год издания» в отношение Book",
+        "Выбрать новый кандидатный ключ из-за смены бизнес-правила"
+      ],
+      "explanation": "Индекс меняет путь доступа, диск — размещение. Состав отношения, допустимые ключи и кратность связи меняют описание данных или их смысл."
+    },
+    "kk": {
+      "question": "Логикалық схема бекітілді. Қандай өзгерістер физикалық жобалауға жатады әрі логикалық схеманы сақтай алады? Барлық дұрыс жауапты таңдаңыз.",
+      "options": [
+        "Деректер файлын жылдамырақ дискіге көшіру",
+        "«Бір автор» талабын «бірнеше авторға» өзгерту",
+        "Жиі іздеу үшін бірегей емес индекс қосу",
+        "Book қатынасына «басылым жылы» атрибутын қосу",
+        "Бизнес ережесі өзгерген соң жаңа кандидат кілт таңдау"
+      ],
+      "explanation": "Индекс қатынау жолын, диск орналасуды өзгертеді. Атрибут құрамы, кілттер және байланыс еселігі деректердің сипаттамасына немесе мағынасына әсер етеді."
+    },
+    "en": {
+      "question": "The logical schema is fixed. Which changes are physical design choices that can leave that schema intact? Select all correct answers.",
+      "options": [
+        "Move a data file to a faster drive",
+        "Change the rule from one author to multiple authors",
+        "Add a nonunique index for a frequent lookup",
+        "Add publication year to the Book relation",
+        "Choose a new candidate key after a business rule change"
+      ],
+      "explanation": "An index changes access paths and a drive changes placement. Attributes, candidate keys and cardinality rules describe the logical data or its meaning."
+    }
+  },
+  {
+    "topic": 15,
+    "correct": [
+      1,
+      2,
+      4
+    ],
+    "ru": {
+      "question": "В Line(order_id,item_id,item_name,qty) единственный кандидатный ключ — пара (order_id,item_id). item_id→item_name; qty зависит от всей пары. Значения атомарны. Какие утверждения верны? Выберите все верные варианты.",
+      "options": [
+        "Атомарность гарантирует 3НФ",
+        "Название товара уместно вынести в Item(item_id,item_name)",
+        "item_name частично зависит от ключа",
+        "qty обязательно следует перенести в Item",
+        "Отношение нарушает 2НФ"
+      ],
+      "explanation": "Название определяется одним item_id, частью составного ключа. Выделение справочника сохраняет единственное название на товар. Количество остаётся в строке заказа."
+    },
+    "kk": {
+      "question": "Line(order_id,item_id,item_name,qty) қатынасының жалғыз кандидат кілті (order_id,item_id). item_id→item_name; qty толық жұпқа тәуелді. Мәндер атомарлы. Қай тұжырымдар дұрыс? Барлық дұрыс жауапты таңдаңыз.",
+      "options": [
+        "Атомарлық 3ҚФ-ға кепілдік береді",
+        "Тауар атауын Item(item_id,item_name) қатынасына шығаруға болады",
+        "item_name кілтке ішінара тәуелді",
+        "qty міндетті түрде Item ішіне көшіріледі",
+        "Қатынас 2ҚФ талабын бұзады"
+      ],
+      "explanation": "Атау құрама кілттің бөлігі item_id арқылы анықталады. Бөлек анықтамалық әр тауарға бір атау сақтайды. Мөлшер тапсырыс жолында қалады."
+    },
+    "en": {
+      "question": "In Line(order_id,item_id,item_name,qty), the only candidate key is (order_id,item_id). item_id→item_name and qty depends on the whole pair. Values are atomic. Which statements hold? Select all correct answers.",
+      "options": [
+        "Atomicity guarantees 3NF",
+        "Moving the item name into Item(item_id,item_name) addresses the dependency",
+        "item_name depends on part of the key",
+        "qty must be moved to Item",
+        "The relation violates 2NF"
+      ],
+      "explanation": "The item ID, a proper part of the composite key, determines the name. An item table stores that name once, while quantity remains specific to the order line."
+    }
+  },
+  {
+    "topic": 15,
+    "correct": [
+      2,
+      3,
+      4
+    ],
+    "ru": {
+      "question": "В R(A,B,C) единственный кандидатный ключ A, а зависимости заданы A→B и B→C. Декомпозиция R1(A,B), R2(B,C). Какие свойства у неё есть? Выберите все верные варианты.",
+      "options": [
+        "B обязательно является ключом R1",
+        "Нельзя восстановить C, зная A",
+        "Обе заданные зависимости сохраняются",
+        "Соединение без потерь",
+        "B является ключом R2"
+      ],
+      "explanation": "Пересечение схем — B, и B определяет весь R2. Поэтому соединение без потерь. Каждая исходная зависимость проверяется внутри одной новой таблицы. Обратная B→A не задана."
+    },
+    "kk": {
+      "question": "R(A,B,C) қатынасында жалғыз кандидат кілт A, ал тәуелділіктер A→B және B→C. R1(A,B), R2(B,C) жіктеуінің қандай қасиеттері бар? Барлық дұрыс жауапты таңдаңыз.",
+      "options": [
+        "B міндетті түрде R1 кілті болады",
+        "A белгілі болса, C-ні анықтау мүмкін емес",
+        "Берілген екі тәуелділік те сақталады",
+        "Шығынсыз біріктіру",
+        "B — R2 кілті"
+      ],
+      "explanation": "Схемалардың қиылысуы B, ол R2-нің барлық атрибутын анықтайды. Демек, біріктіру шығынсыз. Әр бастапқы тәуелділік бір жаңа кестеде тексеріледі. Кері B→A берілмеген."
+    },
+    "en": {
+      "question": "R(A,B,C) has sole candidate key A and given dependencies A→B and B→C. For the decomposition R1(A,B), R2(B,C), which properties hold? Select all correct answers.",
+      "options": [
+        "B must be a key of R1",
+        "Knowing A cannot determine C",
+        "Both given dependencies are preserved",
+        "Lossless join",
+        "B is a key of R2"
+      ],
+      "explanation": "B is the common attribute and determines all of R2, giving a lossless join. Each original dependency can be checked in one component. B→A does not follow."
+    }
+  },
+  {
+    "topic": 16,
+    "correct": [
+      0,
+      2,
+      3
+    ],
+    "ru": {
+      "question": "Для новой обычной базы SQL Server администратор выбирает файлы. Какие утверждения о минимальной конфигурации верны? Выберите все верные варианты.",
+      "options": [
+        "Нужен первичный файл данных",
+        "Каждой таблице нужен отдельный физический файл",
+        "Нужен файл журнала транзакций",
+        "Вторичный файл данных необязателен",
+        "Файл журнала заменяет первичный файл данных"
+      ],
+      "explanation": "Малой базе достаточно первичного файла данных и файла журнала. Страницы нескольких таблиц могут храниться в одном файле данных."
+    },
+    "kk": {
+      "question": "Әкімші жаңа кәдімгі SQL Server дерекқорының файлдарын таңдайды. Ең аз конфигурация туралы қай тұжырымдар дұрыс? Барлық дұрыс жауапты таңдаңыз.",
+      "options": [
+        "Бастапқы деректер файлы қажет",
+        "Әр кестеге жеке физикалық файл қажет",
+        "Транзакциялар журналының файлы қажет",
+        "Қосымша деректер файлы міндетті емес",
+        "Журнал файлы бастапқы деректер файлын алмастырады"
+      ],
+      "explanation": "Шағын қорға бастапқы деректер файлы мен журнал файлы жеткілікті. Бірнеше кестенің беттері бір деректер файлында сақтала алады."
+    },
+    "en": {
+      "question": "An administrator is choosing files for a new ordinary SQL Server database. Which statements about the minimum configuration are true? Select all correct answers.",
+      "options": [
+        "A primary data file is required",
+        "Every table needs a separate physical file",
+        "A transaction log file is required",
+        "A secondary data file is optional",
+        "A log file replaces the primary data file"
+      ],
+      "explanation": "A small database can use one primary data file and one log file. A data file can hold pages from multiple tables."
+    }
+  },
+  {
+    "topic": 16,
+    "correct": [
+      1,
+      4
+    ],
+    "ru": {
+      "question": "После сбоя SQL Server запускает восстановление. Изменения одной завершённой транзакции ещё не попали в файлы данных, а часть изменений незавершённой уже записана. Какие действия поддерживает журнал транзакций? Выберите все верные варианты.",
+      "options": [
+        "Объявить каждую незавершённую транзакцию завершённой",
+        "Отменить изменения незавершённой транзакции",
+        "Всегда восстановить утраченную БД только из одного текущего журнала",
+        "Определить правильный бизнес-смысл ошибочного заказа",
+        "Повторно применить нужные зарегистрированные изменения"
+      ],
+      "explanation": "При восстановлении движок повторяет нужные изменения и откатывает незавершённые транзакции. Согласованное состояние после сбоя не заменяет резервную копию при утрате файлов."
+    },
+    "kk": {
+      "question": "Ақаудан соң SQL Server қалпына келтіруді бастайды. Бір бекітілген транзакцияның өзгерістері деректер файлына әлі жетпеген, ал аяқталмаған транзакцияның кей өзгерістері жазылған. Транзакциялар журналы қандай әрекеттерге мүмкіндік береді? Барлық дұрыс жауапты таңдаңыз.",
+      "options": [
+        "Әр аяқталмаған транзакцияны бекітілген деп жариялау",
+        "Аяқталмаған транзакцияның өзгерістерін кері қайтару",
+        "Жоғалған қорды әрқашан жалғыз ағымдағы журналдан қалпына келтіру",
+        "Қате тапсырыстың дұрыс бизнес-мағынасын анықтау",
+        "Журналға тіркелген қажетті өзгерістерді қайта қолдану"
+      ],
+      "explanation": "Қалпына келтіру кезінде жүйе қажетті өзгерістерді қайталап, аяқталмаған транзакцияларды кері қайтарады. Файлдар жоғалса, журнал сақтық көшірменің орнын толық баспайды."
+    },
+    "en": {
+      "question": "SQL Server restarts after a crash. Changes from one committed transaction had not reached the data files, while some changes from an incomplete transaction had. Which actions does the transaction log support? Select all correct answers.",
+      "options": [
+        "Declare every incomplete transaction committed",
+        "Undo incomplete transaction changes",
+        "Always recreate a lost database from the current log alone",
+        "Infer the intended business meaning of an incorrect order",
+        "Redo necessary logged changes"
+      ],
+      "explanation": "Recovery redoes necessary changes and undoes incomplete transactions. Crash recovery is distinct from restoring lost database files from backups."
+    }
+  }
+]

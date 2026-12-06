@@ -1,8 +1,8 @@
 import Link from 'next/link';
 import { Icon as PhosphorIcon, YgMark } from '../yg/Icon';
 
-export function Brand({ href = '/' }: { href?: string }) {
-  return <Link href={href} className="f-brand" aria-label="YeahGrind home"><YgMark size={44} /><span>YeahGrind</span></Link>;
+export function Brand({ href = '/', label = 'YeahGrind home' }: { href?: string; label?: string }) {
+  return <Link href={href} className="f-brand" aria-label={label}><YgMark size={44} /><span>YeahGrind</span></Link>;
 }
 
 const icons: Record<string, string> = {

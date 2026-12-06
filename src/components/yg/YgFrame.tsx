@@ -42,7 +42,7 @@ export default function YgFrame({ children, requireElective = true }: { children
   // Тёмный фон под страницей: иначе при прокрутке за край видно светлый body старого сайта.
   useEffect(() => {
     const h = document.documentElement, b = document.body, prev = [h.style.background, b.style.background];
-    h.style.background = b.style.background = "#0B0B0D";
+    h.style.background = b.style.background = "var(--yg-app-bg, #0B0B0D)";
     return () => { h.style.background = prev[0]; b.style.background = prev[1]; };
   }, []);
 
@@ -83,11 +83,11 @@ export default function YgFrame({ children, requireElective = true }: { children
     setTimeout(() => setRefreshing(false), Math.max(0, 900 - (Date.now() - t0)));
   }, []);
 
-  if (!ygReady || isMob === null || (requireElective && !elective)) return <div className="yg" style={{ minHeight: "100vh", background: "#0B0B0D" }} />;
+  if (!ygReady || isMob === null || (requireElective && !elective)) return <div className="yg" style={{ minHeight: "100vh", background: "var(--yg-app-bg, #0B0B0D)" }} />;
 
   return (
     <YgContext.Provider value={ctx}>
-      <div className="yg" data-no-i18n={requireElective ? true : undefined} style={{ position: "relative", minHeight: "100vh", background: "#0B0B0D", color: "#EDEDEF", WebkitFontSmoothing: "antialiased", ["--acc" as string]: accent }}>
+      <div className="yg" data-no-i18n={requireElective ? true : undefined} style={{ position: "relative", minHeight: "100vh", background: "var(--yg-app-bg, #0B0B0D)", color: "var(--yg-app-ink, #EDEDEF)", WebkitFontSmoothing: "antialiased", ["--acc" as string]: accent }}>
         {isMob
           ? <Mobile path={path} calm={motion === "less"} pendingAnim={pendingAnim} sheet={sheet} setSheet={setSheet} ctxMenu={ctxMenu} setCtxMenu={setCtxMenu} refresh={refresh} toast={toastS}>{children}</Mobile>
           : <Desktop path={path} calm={motion === "less"} sheet={sheet} setSheet={setSheet} menuOpen={menuOpen} setMenuOpen={setMenuOpen} toast={toastS}>{children}</Desktop>}
@@ -131,7 +131,7 @@ function Desktop({ path, calm, sheet, setSheet, menuOpen, setMenuOpen, toast, ch
         <div className="yg-sep" />
         <nav aria-label="Разделы" style={{ display: "flex", flexDirection: "column", gap: 6 }}>
           {NAV.map((n, i) => {
-            const on = path === n.href || path.startsWith(n.href + "/");
+            const on = path === n.href || path.startsWith(n.href + "/") || (n.href === "/courses" && (path === "/events" || path.startsWith("/events/")));
             return (
               <button key={n.href} className="yg-ri" onClick={() => go(n.href)} aria-current={on ? "page" : undefined} aria-label={n.label} data-tip={n.label}>
                 <span className="yg-tile"><Icon name={n.icon} fill={on} />{n.href === "/deadlines" && soon > 0 && <span className="yg-badge">{soon}</span>}</span>
@@ -142,7 +142,7 @@ function Desktop({ path, calm, sheet, setSheet, menuOpen, setMenuOpen, toast, ch
         </nav>
         <div style={{ flex: 1 }} />
         <div style={{ position: "relative" }}>
-          <button className="yg-ri" onClick={() => setMenuOpen(!menuOpen)} aria-expanded={menuOpen} aria-label="Меню профиля" data-tip={me.name}>
+          <button className="yg-ri" onClick={() => setMenuOpen(!menuOpen)} aria-expanded={menuOpen} aria-current={path === "/today" || path.startsWith("/today/") ? "page" : undefined} aria-label="Меню профиля" data-tip={me.name}>
             <span className="yg-tile yg-av">{me.letter}</span>
             {open && <span className="yg-ri-sub"><span style={{ color: "#EDEDEF" }}>{me.name}</span><small>Студент · AITU</small></span>}
           </button>
@@ -242,7 +242,7 @@ function tabIndex(path: string) {
   const index = MNAV.findIndex(n => path === n.href || path.startsWith(n.href + "/"));
   return index < 0 ? 3 : index;
 }
-const tabOf = (path: string) => (path.startsWith("/settings") || path.startsWith("/account") ? 3 : tabIndex(path));
+const tabOf = (path: string) => (path.startsWith("/settings") || path.startsWith("/account") || path === "/today" || path.startsWith("/today/") ? 3 : path === "/events" || path.startsWith("/events/") ? 2 : tabIndex(path));
 
 function Mobile({ path, calm, pendingAnim, sheet, setSheet, ctxMenu, setCtxMenu, refresh, toast, children }: {
   path: string; calm: boolean; pendingAnim: React.MutableRefObject<Anim>;
@@ -269,7 +269,6 @@ function Mobile({ path, calm, pendingAnim, sheet, setSheet, ctxMenu, setCtxMenu,
     setPageCls(pendingAnim.current + (navN.current % 2));
     pendingAnim.current = "tab";
     scRef.current?.scrollTo({ top: 0 });
-    navRef.current?.classList.remove("hide");
   }, [path, pendingAnim]);
 
   const navGo = useRef<(() => void)[]>([]);
@@ -299,7 +298,7 @@ function Mobile({ path, calm, pendingAnim, sheet, setSheet, ctxMenu, setCtxMenu,
     if (!el || !nav) return;
     const page = () => el.querySelector<HTMLElement>(".ym-page");
     const bar = () => el.parentElement?.querySelector<HTMLElement>(".ym-ptr") ?? null;
-    let suppress = 0, busy = false, lastY = 0;
+    let suppress = 0, busy = false;
     let py0: number | null = null, px0 = 0, pd = 0, pv: boolean | null = null;
     type G = { id: number; x0: number; y0: number; dx: number; mode: null | "lp" | "none" | "back" | "row" | "zone"; edge: boolean; row: HTMLElement | null; zone: HTMLElement | null; card: HTMLElement | null; lp?: number; el?: HTMLElement | null; arm?: boolean };
     let g: G | null = null;
@@ -329,11 +328,6 @@ function Mobile({ path, calm, pendingAnim, sheet, setSheet, ctxMenu, setCtxMenu,
       if (pd > 4) suppress = performance.now();
       pd = 0;
       if (goNow) { busy = true; void refreshRef.current().finally(() => { busy = false; const bb = bar(); if (bb) bb.style.transform = "scaleX(0)"; }); }
-    };
-    const onScroll = () => {
-      const y = el.scrollTop;
-      if (y > lastY + 6 && y > 90) nav.classList.add("hide"); else if (y < lastY - 6 || y < 40) nav.classList.remove("hide");
-      lastY = y;
     };
     const ts = (e: TouchEvent) => { if (e.touches.length === 1) pStart(e.touches[0].clientX, e.touches[0].clientY); };
     const tm = (e: TouchEvent) => pMove(e.touches[0].clientX, e.touches[0].clientY, e);
@@ -414,7 +408,6 @@ function Mobile({ path, calm, pendingAnim, sheet, setSheet, ctxMenu, setCtxMenu,
     };
     const cm = (e: Event) => { if ((e.target as HTMLElement).closest("[data-lp]")) e.preventDefault(); };
     const clickGuard = (e: Event) => { if (suppress && performance.now() - suppress < 350) { e.stopPropagation(); e.preventDefault(); } };
-    el.addEventListener("scroll", onScroll, { passive: true });
     el.addEventListener("touchstart", ts, { passive: true });
     el.addEventListener("touchmove", tm, { passive: false });
     el.addEventListener("touchend", pEnd, { passive: true });
@@ -469,7 +462,6 @@ function Mobile({ path, calm, pendingAnim, sheet, setSheet, ctxMenu, setCtxMenu,
     nav.addEventListener("contextmenu", ncm);
     nav.addEventListener("click", nclick, true);
     return () => {
-      el.removeEventListener("scroll", onScroll);
       el.removeEventListener("touchstart", ts); el.removeEventListener("touchmove", tm);
       el.removeEventListener("touchend", pEnd); el.removeEventListener("touchcancel", pEnd);
       el.removeEventListener("mousedown", md);

@@ -31,7 +31,7 @@ test("Монохром: экраны, логотип, кольца и учебн
       localStorage.setItem("yd-install-dismissed", "1");
       localStorage.setItem(
         "yeahdays-theme",
-        JSON.stringify({ state: { theme: "light" }, version: 0 }),
+        JSON.stringify({ state: { theme: "light" }, version: 2 }),
       );
     },
   });
@@ -76,7 +76,7 @@ test("Монохром: экраны, логотип, кольца и учебн
         (locale) =>
           localStorage.setItem(
             "yg-locale",
-            JSON.stringify({ state: { locale }, version: 0 }),
+            JSON.stringify({ state: { locale }, version: 2 }),
           ),
         locale,
       );
@@ -169,7 +169,7 @@ test("Монохром: экраны, логотип, кольца и учебн
     await page.evaluate(() =>
       localStorage.setItem(
         "yg-locale",
-        JSON.stringify({ state: { locale: "ru" }, version: 0 }),
+        JSON.stringify({ state: { locale: "ru" }, version: 2 }),
       ),
     );
     for (const width of [390, 1440]) {

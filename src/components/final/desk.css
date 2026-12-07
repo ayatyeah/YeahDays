@@ -481,3 +481,23 @@
     transition-duration: .001ms !important;
   }
 }
+
+/* Светлая тема: те же токены, что и у оболочки yg */
+:root[data-theme=light] .desk-root {
+  --desk-card: #fff;
+  --desk-inset: #edf0f8;
+  --desk-line: #d6dce7;
+  --desk-line-hot: #b9c3d6;
+  --desk-ink: #202637;
+  --desk-mut: #505c72;
+  --desk-dim: #5f6b82;
+}
+
+/* Выбор времени и типа плана: рамка одна — у самой подписи, а не у вложенного span */
+.yg .desk-root :is(.g-duration, .g-plan-style) input:not(:checked) + span,
+.yg .desk-root :is(.g-duration, .g-plan-style) input:checked + span { border: 0; background: none; padding: 0; }
+.yg .desk-root :is(.g-duration, .g-plan-style) label:has(input:checked) { box-shadow: inset 0 0 0 2px var(--acc, #7088ff); }
+
+/* Главная кнопка в светлой теме — тёмная, иначе сливается с белой карточкой */
+:root[data-theme=light] .yg .desk-root .f-button.f-button:not(.f-button-outline),
+:root[data-theme=light] .yg .desk-root .f-button.f-button:not(.f-button-outline) * { background-color: #202637; color: #fff !important; }

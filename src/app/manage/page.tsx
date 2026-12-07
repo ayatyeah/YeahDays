@@ -186,6 +186,7 @@ function ActionsTab() {
         value={q}
         onChange={(e) => setQ(e.target.value)}
         placeholder="Поиск по названию"
+        aria-label="Поиск по названию"
         className="mb-2 h-11 w-full rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-2)] px-4 text-[16px] outline-none focus:border-[var(--color-fg-dim)]"
       />
       <div className="mb-3 flex gap-1.5 overflow-x-auto pb-1">

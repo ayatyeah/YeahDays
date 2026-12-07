@@ -27,10 +27,16 @@ interface LocaleState {
 export const useLocaleStore = create<LocaleState>()(
   persist(
     (set) => ({
-      locale: "en",
+      locale: "ru",
       setLocale: (locale) => set({ locale }),
     }),
-    { name: LOCALE_KEY, version: 1, migrate: () => ({ locale: "en" as Locale }) },
+    // Версия 2: основной язык — русский. «en» версии 1 проставлялся всем
+    // принудительно, поэтому сохраняем только осознанно выбранный казахский.
+    {
+      name: LOCALE_KEY,
+      version: 2,
+      migrate: (saved) => ({ locale: (saved as { locale?: Locale } | undefined)?.locale === "kk" ? "kk" : "ru" }) as LocaleState,
+    },
   ),
 );
 

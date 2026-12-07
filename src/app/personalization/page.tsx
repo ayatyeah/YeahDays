@@ -12,7 +12,7 @@ export default function PersonalizationPage() {
   async function save(enabled: boolean, ai: boolean) { if (!owner) return; setBusy(true); await store.request(owner, { action: "consent", version: POLICY_VERSION, enabled, ai, timezone: Intl.DateTimeFormat().resolvedOptions().timeZone }); setBusy(false); }
   const needsAcceptance = data?.version !== POLICY_VERSION;
   return <div className="mx-auto max-w-3xl space-y-5 px-4 pb-8">
-    <Link href="/account" className="text-sm underline">← Профиль</Link><h1 className="ios-title">{needsAcceptance ? "Одно согласие на всё" : "Мой ритм и приватность"}</h1>
+    <header><Link href="/account" className="text-sm underline">← Профиль</Link><h1 className="ios-title">{needsAcceptance ? "Одно согласие на всё" : "Мой ритм и приватность"}</h1></header>
     {!data ? <p role="status">{store.error || "Загружаем настройки…"}{owner && <Button onClick={() => void store.request(owner)}>Повторить</Button>}</p> : <>
       <section className="surface space-y-4 rounded-3xl p-5">
         {needsAcceptance ? <>
@@ -36,8 +36,8 @@ export default function PersonalizationPage() {
           <h2 className="text-lg font-semibold">Твои настройки приватности</h2>
           <p className="text-sm">Политика версии {POLICY_VERSION} принята. <Link href="/privacy" target="_blank" rel="noopener" className="underline">Прочитать ↗</Link></p>
           <div className="space-y-3">
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--color-border)] p-4"><div className="min-w-0 flex-1"><p className="font-semibold">Передача данных в ИИ: {data.ai ? "разрешена" : "выключена"}</p><p className="text-xs text-[var(--color-muted)]">{data.ai ? "ИИ-функции не спрашивают разрешение каждый раз." : "ИИ-функции будут спрашивать разрешение перед каждой отправкой."}</p></div><Button size="sm" disabled={busy} onClick={() => void save(data.enabled, !data.ai)}>{data.ai ? "Выключить" : "Разрешить"}</Button></div>
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--color-border)] p-4"><div className="min-w-0 flex-1"><p className="font-semibold">Учёт активности: {data.enabled ? "включён" : "выключен"}</p><p className="text-xs text-[var(--color-muted)]">Отключение удаляет накопленную статистику и достижения этого раздела. Задачи, XP, монеты и скины сохраняются.</p></div><Button size="sm" disabled={busy} onClick={() => void save(!data.enabled, !!data.ai)}>{data.enabled ? "Отключить и удалить" : "Включить"}</Button></div>
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--color-border)] p-4"><div className="min-w-0 flex-1 basis-56"><p className="font-semibold">Передача данных в ИИ: {data.ai ? "разрешена" : "выключена"}</p><p className="text-xs text-[var(--color-muted)]">{data.ai ? "ИИ-функции не спрашивают разрешение каждый раз." : "ИИ-функции будут спрашивать разрешение перед каждой отправкой."}</p></div><Button size="sm" disabled={busy} onClick={() => void save(data.enabled, !data.ai)}>{data.ai ? "Выключить" : "Разрешить"}</Button></div>
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--color-border)] p-4"><div className="min-w-0 flex-1 basis-56"><p className="font-semibold">Учёт активности: {data.enabled ? "включён" : "выключен"}</p><p className="text-xs text-[var(--color-muted)]">Отключение удаляет накопленную статистику и достижения этого раздела. Задачи, XP, монеты и скины сохраняются.</p></div><Button size="sm" disabled={busy} onClick={() => void save(!data.enabled, !!data.ai)}>{data.enabled ? "Отключить и удалить" : "Включить"}</Button></div>
           </div>
         </>}
         <div className="flex gap-4 text-sm"><a href="/api/account" className="underline">Выгрузить данные</a><Link href="/account" className="underline">Управление аккаунтом</Link></div>

@@ -203,3 +203,7 @@
 .yg-ascii .yg-ep>svg{width:17px;height:17px;transition:transform .45s var(--ease)}
 .yg-ascii .yg-ep:hover>svg{transform:rotate(-180deg)}
 .yg-ascii .yg-ep.busy>svg{animation:yg-e-rot .8s linear infinite}
+
+/* Ссылки-подписи: зона нажатия 44px без смещения соседей */
+.yg-entry .yg-elnk{position:relative}
+.yg-entry .yg-elnk::after{content:'';position:absolute;left:-4px;right:-4px;top:50%;height:44px;transform:translateY(-50%)}

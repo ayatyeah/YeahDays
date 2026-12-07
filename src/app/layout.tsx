@@ -53,19 +53,19 @@ export const metadata: Metadata = {
     type: "website",
     url: SITE,
     siteName: "YeahGrind",
-    locale: "en_US",
-    title: "YeahGrind — Make learning a practice",
-    description: "A personal study plan, focused sessions and progress you can see.",
-    images: [{ url: "/og-final.png?v=original-yg", width: 1200, height: 630, alt: "YeahGrind — Make learning a practice" }],
+    locale: "ru_RU",
+    title: "YeahGrind — учёба по шагам",
+    description: "Личный учебный план, короткие занятия и видимый прогресс.",
+    images: [{ url: "/og-final.png?v=original-yg", width: 1200, height: 630, alt: "YeahGrind — учёба по шагам" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "YeahGrind — Make learning a practice",
-    description: "A personal study plan, focused sessions and progress you can see.",
+    title: "YeahGrind — учёба по шагам",
+    description: "Личный учебный план, короткие занятия и видимый прогресс.",
     images: ["/og-final.png?v=original-yg"],
   },
   applicationName: "YeahGrind",
-  title: "YeahGrind — Make learning a practice",
+  title: "YeahGrind — учёба по шагам",
   description:
     "Turn your learning goal into concrete exercises, focused practice and personal progress.",
   manifest: "/manifest.webmanifest",
@@ -163,7 +163,7 @@ export default async function RootLayout({
   // клиентский рендер этого атрибута расходятся намеренно; это ожидаемо
   // и не патчится React, но без флага заливает консоль лишним варнингом.
   return (
-    <html lang="en" className={`${ygFonts} ${inter.variable} ${manrope.variable} ${reader.variable}`} suppressHydrationWarning>
+    <html lang="ru" className={`${ygFonts} ${inter.variable} ${manrope.variable} ${reader.variable}`} suppressHydrationWarning>
       <body>
         {/* eslint-disable-next-line @next/next/no-sync-scripts */}
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT + PERFORMANCE_INIT_SCRIPT }} />

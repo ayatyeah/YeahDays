@@ -8,7 +8,7 @@ for (const locale of ['ru', 'en', 'kk']) test(`Языки: вход, перва�
  const user = await newUser({ state: { name: 'Alex' } });
  const profile = { xp: 50, coins: 20, owned: ['default'], equipped: 'default', skills: [{ id: 'locale-skill', title: 'SQL basics', subject: { name: 'Databases', materials: '' }, goal: 'Understand joins', minutes: 15, createdAt: new Date().toISOString(), quests: [{ id: 'locale-quest', title: 'LEFT JOIN', lesson: 'LEFT JOIN retains unmatched left rows.', exercise: 'Explain LEFT JOIN.', rubric: 'left rows', boss: false, completed: true, attempts: 1, feedback: 'Correct: unmatched rows remain.' }] }] };
  sql(`INSERT INTO "LearningProfile" ("userId", data, revision, "updatedAt") VALUES ('${user.id}', '${JSON.stringify(profile)}'::jsonb, 1, now())`);
- const { page, browser } = await session({ user, serviceWorkers: 'block', initScript: `localStorage.setItem('yg-locale', ${JSON.stringify(JSON.stringify({ state: { locale }, version: 0 }))})` });
+ const { page, browser } = await session({ user, serviceWorkers: 'block', initScript: `localStorage.setItem('yg-locale', ${JSON.stringify(JSON.stringify({ state: { locale }, version: 2 }))})` });
  try {
   await openSection(page, '/today');
   await page.getByRole('button', { name: t('flow.add'), exact: true }).click();

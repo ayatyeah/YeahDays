@@ -72,3 +72,8 @@
 @media(max-width:1200px){.libGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.libHeader h1{font-size:24px}.libGrid{grid-template-columns:minmax(0,1fr);gap:12px}.libCourse{min-height:0;padding:18px}}
 @media(prefers-reduced-motion:reduce){.libCourse,.libCreate{transition:none}.libCourse:hover,.libCreate:hover{transform:none}}
+
+:global(:root[data-theme=light]) :is(.libCatalog,.libHeader h1,.libText h2){color:#202637}
+:global(:root[data-theme=light]) .libCourse{background:#fff;color:#202637;box-shadow:inset 0 0 0 1px #d6dce7}
+:global(:root[data-theme=light]) :is(.libText p,.libKicker,.libCount,.libArrow){color:#505c72}
+:global(:root[data-theme=light]) .libCatalog a.libCreate{background:#202637;color:#fff}

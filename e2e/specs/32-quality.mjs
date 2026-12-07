@@ -45,7 +45,7 @@ test('Качество: два устройства работают офлай�
    check(await a.page.locator('.yg-sidebar [aria-current="page"]').innerText() === 'Сегодня', 'календарь относится к Сегодня на десктопе');
    await a.page.screenshot({ path: 'artifacts/quality/calendar-desktop.png' });
    for (const [locale, label] of [['en', 'Today'], ['kk', 'Бүгін']]) {
-     await a.page.evaluate(locale => localStorage.setItem('yg-locale', JSON.stringify({ state: { locale }, version: 0 })), locale);
+     await a.page.evaluate(locale => localStorage.setItem('yg-locale', JSON.stringify({ state: { locale }, version: 2 })), locale);
      await a.page.reload({ waitUntil: 'networkidle' });
      check((await a.page.locator('.yg-sidebar [aria-current="page"]').innerText()) === label, `навигация переведена: ${locale}`);
    }

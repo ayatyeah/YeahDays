@@ -6,7 +6,7 @@ import { courseForEvent } from "@/lib/events/courses";
 import { steps } from "@/lib/events/engine";
 import { routeStops } from "@/lib/events/route";
 
-export const metadata = { title: "Study plan | YeahGrind" };
+export const metadata = { title: "Учебный план · YeahGrind" };
 
 export default async function Page({ searchParams }: { searchParams: Promise<{ view?: string }> }) {
   const { view } = await searchParams;

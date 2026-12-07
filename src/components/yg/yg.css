@@ -1,8 +1,9 @@
 /* Новый интерфейс YeahGrind: перенесено из макета «YeahGrind — макет редизайна».
    Шрифты приходят из next/font через --yg-sans и --yg-mono. */
 .yg{font-family:var(--yg-sans)}
-.yg a{color:#A1A1AA}.yg a:hover{color:#FFFFFF}
-.yg button{font:inherit;color:inherit;cursor:pointer}
+/* Старые страницы (.yg-study-shell) сюда не входят: правило без @layer перебивало бы их классы Tailwind */
+.yg a:not(:where(.yg-study-shell a)){color:#A1A1AA}.yg a:not(:where(.yg-study-shell a)):hover{color:#FFFFFF}
+.yg button:not(:where(.yg-study-shell button)){font:inherit;color:inherit;cursor:pointer}
 .yg-daylist{display:none}
 .yg-btn:hover{background:rgba(255,255,255,.06)!important}
 .yg button:focus-visible,.yg a:focus-visible{outline:2px solid #7088FF;outline-offset:2px}
@@ -139,7 +140,7 @@
 .yg-ob{padding:18px 16px calc(112px + env(safe-area-inset-bottom))}
 .yg-ob-head{margin-bottom:22px}
 .yg-ob .yg-langs{gap:0}
-.yg-ob .yg-lang{height:28px;padding:0 8px}
+.yg-ob .yg-lang{height:44px;min-width:44px;padding:0 8px}
 .yg-ob-h1{font-size:30px}
 .yg-ob .yg-card{background:#141418;padding:16px}
 .yg-obw{display:none}
@@ -183,7 +184,7 @@
 .yg-ri:hover .yg-tile{border-radius:15px;background:#25252C;color:#EDEDEF}
 .yg-ri:active .yg-tile svg{transform:translateY(1px)}
 .yg-ri[aria-current] .yg-tile{border-radius:15px;background:var(--acc);color:#0B0B0D}
-.yg-ri-l{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#C9CBD1;animation:yg-rise .45s cubic-bezier(.2,.8,.2,1) var(--d,.1s) both}
+.yg-ri-l{min-width:0;line-height:1.25;color:#C9CBD1;animation:yg-rise .45s cubic-bezier(.2,.8,.2,1) var(--d,.1s) both}
 .yg-ri[aria-current] .yg-ri-l{color:#FFFFFF}
 .yg-badge{position:absolute;right:-4px;bottom:-4px;min-width:20px;height:20px;padding:0 5px;box-sizing:border-box;border-radius:10px;border:3px solid #0E0E11;background:#FFB86B;color:#0B0B0D;font:700 10.5px/14px var(--yg-mono);text-align:center}
 .yg-rail:not(.open) .yg-ri[data-tip]:hover::after{content:attr(data-tip);position:absolute;left:72px;top:50%;transform:translateY(-50%);padding:7px 11px;border-radius:8px;background:#000;color:#EDEDEF;font:600 13px var(--yg-sans);white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.5);pointer-events:none;animation:yg-tip .18s ease-out both}
@@ -632,6 +633,7 @@
 .ym-gi-ic{width:32px;height:32px;flex:none;border-radius:10px;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--gc) 18%,transparent);color:var(--gc)}
 .ym-gi-ic svg{width:18px;height:18px}
 .ym-gi-l{flex:1}
+.ym-gi>svg{width:18px;height:18px;flex:none}
 .ym-gi-v{font-size:13px;color:#6B6B74;max-width:42%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .yg .ym-gi.danger{color:#FF7A7E}
 .ym-setcard{border-radius:18px;background:#131317;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);overflow:hidden}
@@ -886,6 +888,7 @@
 }
 :root[data-theme=light] .yg {
   & .ym {background-color:var(--yg-app-bg);color:var(--yg-app-ink)}
+  & .ym::after {background:linear-gradient(transparent,var(--yg-app-bg) 72%)}
   & :is(.yg-rail,.ym-nav,.yg-set-card,.ym-setcard,.yg-wk,.yg-wk-corner,.yg-wk-hd,.yg-now,.ym-el,.ym-group,.yg-dlg,.ym-dl-fg,.yg-rows,.yg-sdl,.yg-acc-grp,.yg-acc-out,.yg-acc-dlg,.ym-workspace-link,.yg-sheet,.ym-sheet,.yg-menu,.ym-ctx-menu,.yg-seg,.yg-tabs3,.ym-tabs3,.ym-chips,.yg-dchip,.ym-prof,.yg-set-prof,.yg-acc-prof) {
     background-color:#fff;color:var(--yg-app-ink);border-color:var(--yg-app-line);
   }

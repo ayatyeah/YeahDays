@@ -6,14 +6,16 @@
  * ?step=1 (смена электива из меню профиля).
  */
 
+import { useLocaleStore } from "@/i18n/locale";
 import { useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useYgHydrated, useYgStore } from "@/store/useYgStore";
+import { useYgStore } from "@/store/useYgStore";
 import { BASE, CORE_COURSES, COURSES, ELECTIVE_KEYS, ELECTIVES, type ElectiveKey, type Slot } from "@/lib/yg/data";
 import { dayBlocks, pairCount } from "@/lib/yg/schedule";
 import { DAYS, clock, pairs } from "@/lib/yg/time";
 import { BtnTex, Scramble, spotMove } from "../fx";
 import { Icon } from "../Icon";
+import { useElectiveSync } from "../electiveSync";
 import { EntryView, useEntry, useEntryPage, type Station } from "./EntryStage";
 
 const weekOf = (list: readonly Slot[]) => [0, 1, 2, 3, 4, 5].flatMap((d) => dayBlocks(d, list).map((b) => ({ d, ...b })));
@@ -24,7 +26,7 @@ export default function Onboarding() {
   const step = Number(params.get("step")) || 0;
   const initial: Station = step >= 2 ? "ob3" : step === 1 ? "ob2" : "ob1";
   const e = useEntryPage(initial);
-  const ready = useYgHydrated();
+  const ready = useElectiveSync();
   const station = e.station ?? initial;
   if (!ready) return null;
   if (station === "ob2") return <Electives key="ob2" />;
@@ -41,7 +43,7 @@ function Top({ n, onBack }: { n: number; onBack?: () => void }) {
         {onBack && <button type="button" className="yg-eback" onClick={onBack} aria-label="Назад"><Icon name="caret-left" /></button>}
         <span className="yg-esteps" role="img" aria-label={`Шаг ${n} из 3`}>{[1, 2, 3].map((i) => <i key={i} className={i === n ? "on" : i < n ? "done" : ""} />)}</span>
       </span>
-      <span className="yg-elangs">{(["RU", "EN", "KK"] as const).map((l) => <button key={l} className="yg-elang" onClick={() => setLang(l)} aria-pressed={lang === l}>{l}</button>)}</span>
+      <span className="yg-elangs">{(["RU", "EN", "KK"] as const).map((l) => <button key={l} className="yg-elang" onClick={() => { setLang(l); useLocaleStore.getState().setLocale(l.toLowerCase() as "ru" | "en" | "kk"); }} aria-pressed={lang === l}>{l}</button>)}</span>
     </div>
   );
 }
@@ -49,7 +51,7 @@ function Top({ n, onBack }: { n: number; onBack?: () => void }) {
 function Subjects() {
   const { go } = useEntry();
   return (
-    <EntryView wide lang="ru">
+    <EntryView wide>
       <Top n={1} />
       <h1><Scramble text="Это твои предметы?" delay={300} /></h1>
       <div className="yg-elist">
@@ -82,7 +84,7 @@ function Electives() {
   let total = 0;
   for (let d = 0; d < 6; d++) total += pairCount(dayBlocks(d, list));
   return (
-    <EntryView wide lang="ru">
+    <EntryView wide>
       <Top n={2} onBack={back} />
       <h1><Scramble text="Выбери электив" delay={200} /></h1>
       <div className="yg-eels">
@@ -120,7 +122,7 @@ function Moodle() {
     warp(() => router.replace(moodle ? "/settings?s=crs&lms=1" : callbackUrl));
   };
   return (
-    <EntryView wide lang="ru">
+    <EntryView wide>
       <Top n={3} onBack={back} />
       <h1><Scramble text="Подключить Moodle?" delay={200} /></h1>
       <p className="yg-esub">Задания и квизы сами появятся в «Дедлайнах».</p>

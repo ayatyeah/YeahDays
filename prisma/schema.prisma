@@ -22,6 +22,10 @@ datasource db {
 model User {
   quizQuestionLanguage String?
   quizExplanationLanguage String?
+  /// электив YeahGrind (ent | te), чтобы выбор шёл за аккаунтом, а не за браузером
+  ygReminders       Json?
+  studyProgress     StudyProgress?
+  ygElective        String?
   id                String                    @id @default(cuid())
   name              String?
   email             String?                   @unique
@@ -78,6 +82,10 @@ model User {
   challengeProgress SharedChallengeProgress[]
   pathGoals         PathGoal[]                @relation("pathGoalOwner")
   pathMembers       PathMember[]
+  feedReactions     FeedReaction[]
+  feedComments      FeedComment[]
+  feedSent          FeedSend[]                @relation("feedSendFrom")
+  feedInbox         FeedSend[]                @relation("feedSendTo")
   pathMastery       PathMastery[]
   pathLearner       PathLearner?
   pathQuizzes       PathQuiz[]
@@ -1210,4 +1218,51 @@ model FinalLeakBatch {
   data Json
   published Boolean @default(true)
   createdAt DateTime @default(now())
+}
+
+/// Лента: лайк или сохранение ролика (kind = like | save). itemId — id из src/lib/feed.ts.
+model FeedReaction {
+  userId    String
+  itemId    String
+  kind      String
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([userId, itemId, kind])
+  @@index([itemId, kind])
+}
+
+/// Комментарий к ролику ленты.
+model FeedComment {
+  id        String   @id @default(cuid())
+  itemId    String
+  userId    String
+  text      String
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([itemId, createdAt, id])
+}
+
+/// Ролик, отправленный другу внутри YeahGrind; seenAt — открыл ли получатель.
+model FeedSend {
+  id        String    @id @default(cuid())
+  itemId    String
+  fromId    String
+  toId      String
+  note      String?
+  createdAt DateTime  @default(now())
+  seenAt    DateTime?
+  from      User      @relation("feedSendFrom", fields: [fromId], references: [id], onDelete: Cascade)
+  to        User      @relation("feedSendTo", fields: [toId], references: [id], onDelete: Cascade)
+
+  @@index([toId, createdAt])
+}
+
+/// Account-owned monotonic read/score progress, separate from browser preferences.
+model StudyProgress {
+  userId String @id
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  data Json
+  updatedAt DateTime @updatedAt
 }

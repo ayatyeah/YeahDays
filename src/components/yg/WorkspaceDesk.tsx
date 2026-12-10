@@ -1,4 +1,5 @@
 "use client";
+import { useCopy } from "@/i18n/useCopy";
 
 import Link from "next/link";
 import { COURSES } from "@/lib/yg/data";
@@ -10,6 +11,7 @@ import { useWeek, useYg } from "./state";
 
 /** Верх рабочего пространства: пары на сегодня, ближайшие дедлайны, экзамены. */
 export function WorkspaceDesk() {
+  const ygT = useCopy();
   const w = useWeek();
   const { openClass } = useYg();
   const bl = w.today <= 5 ? w.blocks(w.today) : [];
@@ -18,18 +20,16 @@ export function WorkspaceDesk() {
   return (
     <>
       <div className="yg-desk-grid">
-        <section className="yg-side-card" aria-label="Сегодня">
+        <section className="yg-side-card" aria-label={ygT("Сегодня")}>
           <div className="yg-desk-head">
-            <span className="yg-side-k">Сегодня</span>
+            <span className="yg-side-k">{ygT("Сегодня")}</span>
             <Link className="yg-desk-link" href="/schedule">
-              Расписание
-              <Icon name="arrow-right" />
+              {ygT("Расписание")}<Icon name="arrow-right" />
             </Link>
           </div>
           {hol ? (
             <p className="yg-side-note">
-              {hol.name} · пар нет
-            </p>
+              {hol.name} {ygT("· пар нет")}</p>
           ) : bl.length ? (
             <div className="yg-desk-list">
               {bl.map((b) => {
@@ -54,22 +54,12 @@ export function WorkspaceDesk() {
             </div>
           ) : (
             <p className="yg-side-note">
-              Пар нет{mondayFirst ? ` · понедельник, ${clock(mondayFirst.s)}` : ""}
+              {ygT("Пар нет")}{mondayFirst ? ` · понедельник, ${clock(mondayFirst.s)}` : ""}
             </p>
           )}
         </section>
-        <SoonDeadlinesCard title="Дедлайны" footerLabel="Все дедлайны" />
+        <SoonDeadlinesCard title={ygT("Дедлайны")} footerLabel={ygT("Все дедлайны")} />
       </div>
-      <Link className="yg-exams-card yg-desk-exams" href="/events">
-        <span className="yg-exams-ic" aria-hidden="true">
-          <Icon name="books" />
-        </span>
-        <span className="yg-exams-t">
-          <span className="yg-exams-k">Библиотека</span>
-          <b>Экзамены и конспекты</b>
-        </span>
-        <Icon name="caret-right" />
-      </Link>
     </>
   );
 }

@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 
 /** Warm only the primary destinations, one per idle period. Secondary links
  * retain Next's own viewport/intent prefetch instead of loading ten routes at once. */
-const ROUTES = ["/learn", "/events", "/today"];
+const ROUTES = ["/schedule", "/deadlines", "/courses"];
 const AGAIN_AFTER = 10 * 60_000;
 
 export default function RoutePrefetch() {
@@ -35,7 +35,7 @@ export default function RoutePrefetch() {
         if (route) router.prefetch(route);
         schedule();
       };
-      handle = "requestIdleCallback" in window ? window.requestIdleCallback(run) : (globalThis.setTimeout(run, 1500) as unknown as number);
+      handle = "requestIdleCallback" in window ? window.requestIdleCallback(run, { timeout: 5000 }) : (globalThis.setTimeout(run, 1500) as unknown as number);
     };
     const start = () => {
       if (!allowed()) { cancel(); return; }

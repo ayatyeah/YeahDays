@@ -1,5 +1,5 @@
 import type { ChatMessage } from './aiChat';
-export const AI_ACCESS_VERSION = '2026-09-30-v1';
+export const AI_ACCESS_VERSION = '2026-12-09-gemini-v2';
 export const AI_SCOPES = [
   { id: 'plan', label: 'План и расписание', description: 'До 40 задач, 20 действий, 7 дней расписания и состояние подключения LMS. Без заметок и секретной ссылки.' },
   { id: 'learning', label: 'Учёба', description: 'До 15 учебных целей, названия предметов и статусы квестов. Без ответов, приложенных материалов и переписок.' },

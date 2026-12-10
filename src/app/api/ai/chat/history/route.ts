@@ -1,3 +1,4 @@
+import { geminiAvailable } from "@/lib/geminiTutor";
 import { NextResponse } from 'next/server';
 import { Prisma } from '@prisma/client';
 import { auth } from '@/auth';
@@ -41,6 +42,6 @@ export async function POST(req:Request) {
       if(target)await tx.aiChatArchive.delete({where:{id:target.id}});
       return tx.aiChat.update({where:{userId},data:{messages:(target?.messages??[]) as Prisma.InputJsonValue,pendingId:null,pendingAt:null,revision:{increment:1}}});
     },{timeout:15000});
-    return json({messages:row.messages,revision:row.revision,busy:!!row.pendingId&&!!row.pendingAt&&Date.now()-row.pendingAt.getTime()<120000,available:!!process.env.OPENAI_API_KEY?.trim()});
+    return json({messages:row.messages,revision:row.revision,busy:!!row.pendingId&&!!row.pendingAt&&Date.now()-row.pendingAt.getTime()<120000,available:geminiAvailable()});
   }catch(e){return json({error:e instanceof HistoryError?e.message:'Не удалось изменить историю'},e instanceof HistoryError?e.status:503);}
 }

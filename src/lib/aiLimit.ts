@@ -30,7 +30,7 @@ export interface LimitDb {
 const utcDay = (at: Date) => at.toISOString().slice(0, 10);
 
 /** Суточный лимит на конкретной базе — отдельно, чтобы проверить без Postgres. */
-export async function dailyLimitWith(db: LimitDb, key: string, limit: number, now = new Date()): Promise<boolean> {
+export async function dailyLimitWith(db: LimitDb, key: string, limit: number, now = new Date(), cleanup = true): Promise<boolean> {
   const day = utcDay(now);
   try {
     const row = await db.aiLimit.upsert({
@@ -40,7 +40,7 @@ export async function dailyLimitWith(db: LimitDb, key: string, limit: number, no
       select: { count: true },
     });
     // Изредка убираем позавчерашние и более старые сутки: таблица не растёт.
-    if (Math.random() < 0.02) void db.aiLimit.deleteMany({ where: { day: { lt: utcDay(new Date(now.getTime() - DAY)) } } }).catch(() => {});
+    if (cleanup && Math.random() < 0.02) void db.aiLimit.deleteMany({ where: { day: { lt: utcDay(new Date(now.getTime() - DAY)) } } }).catch(() => {});
     return row.count <= limit;
   } catch {
     return false;
@@ -48,7 +48,8 @@ export async function dailyLimitWith(db: LimitDb, key: string, limit: number, no
 }
 
 /** true — запрос в пределах суточного лимита (по аккаунту или общего). */
-export async function dailyLimit(key: string, limit: number): Promise<boolean> {
+export async function dailyLimit(key: string, limit: number, db?: LimitDb): Promise<boolean> {
+  if (db) return dailyLimitWith(db, key, limit, new Date(), false);
   // В тестах базы нет, а .env разработчика может смотреть в боевую.
   if (process.env.NODE_ENV === "test") return rateLimit(key, limit, DAY);
   try {

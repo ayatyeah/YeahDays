@@ -28,6 +28,15 @@ function removeMatching(storage: BrowserStorage, matches: (key: string) => boole
 export function clearAccountBrowserData(userId: string, local: BrowserStorage, session?: BrowserStorage) {
   if (!userId) return;
   removeMatching(local, key => accountOwnsBrowserKey(key, userId));
+  // Version 2 contains account namespaces; never remove another account's offline work.
+  try {
+    const raw = local.getItem("yg-study-v2");
+    const saved = raw ? JSON.parse(raw) : null;
+    if (saved?.state?.byOwner && Object.hasOwn(saved.state.byOwner, userId)) {
+      delete saved.state.byOwner[userId];
+      if ("setItem" in local) (local as Storage).setItem("yg-study-v2", JSON.stringify(saved));
+    }
+  } catch { /* corrupted or unavailable storage does not broaden deletion */ }
   // These legacy records are not namespaced. Only clear a snapshot known to
   // belong to the account being deleted. Keep the active-account sentinel so
   // StateSync can reset its in-memory store when the session signs out.

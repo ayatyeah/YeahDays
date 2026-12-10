@@ -1,5 +1,7 @@
 "use client";
+import { useCopy } from "@/i18n/useCopy";
 
+import { haptic } from "@/lib/haptics";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { MON, W7, clock, fmtLong, isoDay } from "@/lib/yg/time";
@@ -25,6 +27,7 @@ function TickNum({ value }: { value: number }) {
 }
 
 export default function Deadlines() {
+  const ygT = useCopy();
   const { isMob, now, loading, zones, dlAct } = useYg();
   const w = useWeek();
   const { list, toggle } = useDeadlines();
@@ -45,14 +48,15 @@ export default function Deadlines() {
   const dayOff = (x: DeadlineRow) => Math.round((new Date(x.due.getFullYear(), x.due.getMonth(), x.due.getDate()).getTime() - today0) / 86_400_000);
   const weekEnd = w.dateOf(6).getTime();
   const groups = (tab.k === "todo"
-    ? [["СЕГОДНЯ", "var(--acc)", todo.filter((x) => dayOff(x) === 0)], ["ЭТА НЕДЕЛЯ", "#EDEDEF", todo.filter((x) => dayOff(x) > 0 && x.due.getTime() <= weekEnd)], ["ПОЗЖЕ", "#A1A1AA", todo.filter((x) => dayOff(x) > 0 && x.due.getTime() > weekEnd)]]
-    : tab.k === "done" ? [["СДЕЛАНО", "#86EFAC", done]] : [["ПРОСРОЧЕНО", "#FFB86B", over]]
+    ? [[ygT("СЕГОДНЯ"), "var(--acc)", todo.filter((x) => dayOff(x) === 0)], [ygT("ЭТА НЕДЕЛЯ"), "var(--y-ink, #EDEDEF)", todo.filter((x) => dayOff(x) > 0 && x.due.getTime() <= weekEnd)], [ygT("ПОЗЖЕ"), "var(--y-muted, #A1A1AA)", todo.filter((x) => dayOff(x) > 0 && x.due.getTime() > weekEnd)]]
+    : tab.k === "done" ? [[ygT("СДЕЛАНО"), "#86EFAC", done]] : [[ygT("ПРОСРОЧЕНО"), "#FFB86B", over]]
   ).filter((g) => (g[2] as DeadlineRow[]).length) as [string, string, DeadlineRow[]][];
 
   const flip = (x: DeadlineRow) => {
     if (pend[x.id]) return;
-    if (x.done) { toggle(x); return; }
+    if (x.done) { haptic(); toggle(x); return; }
     // Сначала проигрываем анимацию кнопки, потом переносим дедлайн в «Сделано».
+    haptic("success");
     setPend((p) => ({ ...p, [x.id]: true }));
     timers.current.push(window.setTimeout(() => { toggle(x); setPend((p) => { const n = { ...p }; delete n[x.id]; return n; }); }, 950));
   };
@@ -64,9 +68,9 @@ export default function Deadlines() {
     return {
       cls: [p ? "pend" : "", x.done ? "done" : ov ? "over" : urg ? "urg" : ""].join(" ").trim(),
       btn: (x.done || p ? "on" : "") + (p ? " pop" : ""),
-      countdown: x.done ? "сдано" : ov ? "просрочено " + fmtLong(-x.rel) : "через " + fmtLong(x.rel),
+      countdown: x.done ? ygT("сдано") : ov ? ygT("просрочено ") + fmtLong(-x.rel) : ygT("через ") + fmtLong(x.rel),
       due: dayWord(x.due, now) + ", " + clock(x.due.getHours() * 60 + x.due.getMinutes()),
-      label: (x.done ? "Вернуть в активные: " : "Отметить сделанным: ") + x.title,
+      label: (x.done ? ygT("Вернуть в активные: ") : ygT("Отметить сделанным: ")) + x.title,
     };
   };
   const doneBtn = (x: DeadlineRow, r: ReturnType<typeof row>) => (
@@ -75,12 +79,12 @@ export default function Deadlines() {
       <span className="yg-done-burst" aria-hidden="true">{[0, 1, 2, 3, 4, 5, 6, 7].map((i) => <i key={i} style={{ ["--i" as string]: i }} />)}</span>
     </button>
   );
-  const tabs = ([["todo", "Назначено", todo.length], ["done", "Сделано", done.length], ["over", "Просрочено", over.length]] as [Tab, string, number][]);
+  const tabs = ([["todo", ygT("Назначено"), todo.length], ["done", ygT("Сделано"), done.length], ["over", ygT("Просрочено"), over.length]] as [Tab, string, number][]);
   const sub = `${active.length} активных · ${over.length} просрочено`;
   const paneCls = tab.dir ? `in-${tab.dir}${tab.n % 2}` : "";
   const empty = !groups.length && !loading;
   const noLms = !list.length && !loading;
-  const emptyTitle = noLms && tab.k === "todo" ? "Пока нет заданий" : EMPTY[tab.k][0];
+  const emptyTitle = noLms && tab.k === "todo" ? ygT("Пока нет заданий") : EMPTY[tab.k][0];
 
   const todayN = todo.filter((x) => dayOff(x) === 0).length;
   const weekN = todo.filter((x) => dayOff(x) > 0 && x.due.getTime() <= weekEnd).length;
@@ -105,7 +109,7 @@ export default function Deadlines() {
     pick(dayItems.some((x) => x.rel < 0) ? "over" : "todo");
     window.setTimeout(() => scrollToDate(iso), 80);
   };
-  const MONTHS_NOM = ["Январь", "Февраль", "Март", "Апрель", "Май", "Июнь", "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"];
+  const MONTHS_NOM = [ygT("Январь"), ygT("Февраль"), ygT("Март"), ygT("Апрель"), ygT("Май"), ygT("Июнь"), ygT("Июль"), ygT("Август"), ygT("Сентябрь"), ygT("Октябрь"), ygT("Ноябрь"), ygT("Декабрь")];
   const calCells: ReactNode[] = (() => {
     const y = now.getFullYear(), mo = now.getMonth();
     const lead = (new Date(y, mo, 1).getDay() + 6) % 7;
@@ -126,16 +130,16 @@ export default function Deadlines() {
     return cells;
   })();
   const sidePanel = <>
-    <section className="yg-side-card" aria-label="Сводка">
-      <div className="yg-side-head"><span className="yg-side-k">Сводка</span></div>
+    <section className="yg-side-card" aria-label={ygT("Сводка")}>
+      <div className="yg-side-head"><span className="yg-side-k">{ygT("Сводка")}</span></div>
       <div className="yg-side-counts">
-        <div><span className="n"><TickNum value={todayN} /></span><span className="l">Сегодня</span></div>
-        <div><span className="n"><TickNum value={weekN} /></span><span className="l">Эта неделя</span></div>
-        <div><span className="n"><TickNum value={laterN} /></span><span className="l">Позже</span></div>
-        <div className={overN ? "over" : ""}><span className="n"><TickNum value={overN} /></span><span className="l">Просрочено</span></div>
+        <div><span className="n"><TickNum value={todayN} /></span><span className="l">{ygT("Сегодня")}</span></div>
+        <div><span className="n"><TickNum value={weekN} /></span><span className="l">{ygT("Эта неделя")}</span></div>
+        <div><span className="n"><TickNum value={laterN} /></span><span className="l">{ygT("Позже")}</span></div>
+        <div className={overN ? "over" : ""}><span className="n"><TickNum value={overN} /></span><span className="l">{ygT("Просрочено")}</span></div>
       </div>
     </section>
-    <section className="yg-side-card" aria-label="Календарь дедлайнов">
+    <section className="yg-side-card" aria-label={ygT("Календарь дедлайнов")}>
       <div className="yg-cal-title">{MONTHS_NOM[now.getMonth()]} {now.getFullYear()}</div>
       <div className="yg-cal-dow" aria-hidden="true">{W7.map((d) => <span key={d}>{d}</span>)}</div>
       <div className="yg-cal-grid">{calCells}</div>
@@ -143,7 +147,7 @@ export default function Deadlines() {
   </>;
 
   if (isMob) return <>
-    <header className="ym-hd"><div><h1>Дедлайны</h1><p>{sub}</p></div></header>
+    <header className="ym-hd"><div><h1>{ygT("Дедлайны")}</h1><p>{sub}</p></div></header>
     <div className="ym-tabs3" style={{ ["--ti" as string]: ti }} role="tablist">
       <span className="ym-tabs3-ind" aria-hidden="true" />
       {tabs.map(([k, l, n]) => <button key={k} role="tab" className={k === "over" && n ? "warn" : ""} aria-selected={k === tab.k} onClick={() => pick(k)}>{l}<i>{n}</i></button>)}
@@ -156,7 +160,7 @@ export default function Deadlines() {
           <section key={title} className="ym-dlsec"><h2 style={{ color }}>{title} <span>{items.length}</span></h2>
             <div className="ym-dlg">{items.map((x) => { const r = row(x); return (
               <div key={x.id} className={"ym-dl-row " + r.cls} data-id={x.id}>
-                <div className="ym-dl-bg"><Icon name={x.done ? "arrow-counter-clockwise" : "check-circle"} fill={!x.done} /><span>{x.done ? "Вернуть" : "Сделано"}</span></div>
+                <div className="ym-dl-bg"><Icon name={x.done ? "arrow-counter-clockwise" : "check-circle"} fill={!x.done} /><span>{x.done ? ygT("Вернуть") : ygT("Сделано")}</span></div>
                 <div className="ym-dl-fg" style={{ ["--c" as string]: x.color }}>
                   <span className="yg-dlr-bar" />
                   <div className="ym-dl-main"><b>{x.title}</b><span>{x.courseLabel}</span><span className="ym-dl-when"><span className="yg-dlr-pill"><i /><span>{r.countdown}</span></span><small>{r.due}</small></span></div>
@@ -172,7 +176,7 @@ export default function Deadlines() {
   </>;
 
   return <div className="yg-page">
-    <h1 style={{ margin: 0, fontSize: 28, fontWeight: 700, letterSpacing: "-0.02em" }}>Дедлайны</h1>
+    <h1 style={{ margin: 0, fontSize: 28, fontWeight: 700, letterSpacing: "-0.02em" }}>{ygT("Дедлайны")}</h1>
     <p style={{ margin: "6px 0 0", fontFamily: "var(--yg-mono)", fontSize: 13, color: "#8B8B93" }}>{sub}</p>
     <div className="yg-tabs3" style={{ ["--ti" as string]: ti }} role="tablist">
       <span className="yg-tabs3-ind" aria-hidden="true" />
@@ -204,5 +208,6 @@ export default function Deadlines() {
 
 /** Пока дедлайнов нет совсем — скорее всего не подключён календарь LMS. */
 function NoLms() {
-  return <>Задания приходят из Moodle. <Link href="/settings?s=crs" style={{ color: "var(--acc)" }}>Подключить календарь LMS</Link></>;
+  const ygT = useCopy();
+  return <>{ygT("Задания приходят из Moodle.")}<Link href="/settings?s=crs" style={{ color: "var(--acc)" }}>{ygT("Подключить календарь LMS")}</Link></>;
 }

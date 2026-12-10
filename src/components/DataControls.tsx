@@ -1,4 +1,5 @@
 "use client";
+import { useStudyStore } from "@/store/useStudyStore";
 import { useCopy } from "@/i18n/useCopy";
 
 
@@ -52,7 +53,7 @@ export default function DataControls() {
       if (!res.ok) throw new Error();
       // локальные данные тоже стираем, иначе синхронизация вернёт их обратно
       try {
-        if (session?.user?.id) clearAccountBrowserData(session.user.id, localStorage, sessionStorage);
+        if (session?.user?.id) { useStudyStore.getState().forget(session.user.id); clearAccountBrowserData(session.user.id, localStorage, sessionStorage); }
       } catch {}
       await signOut({ callbackUrl: "/" });
     } catch {

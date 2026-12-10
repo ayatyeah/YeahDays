@@ -4,10 +4,16 @@ export function allowedMutationOrigin(req: Request): boolean {
   if (['GET', 'HEAD', 'OPTIONS'].includes(req.method)) return true;
   const origin = req.headers.get('origin');
   if (!origin) return !['cross-site', 'same-site'].includes(req.headers.get('sec-fetch-site') ?? '');
-  const allowed = new Set([new URL(req.url).origin, 'https://yeahgrind.site', 'https://yeahdays-production.up.railway.app']);
+  const requestUrl = new URL(req.url);
+  const allowed = new Set([requestUrl.origin, 'https://yeahgrind.site', 'https://yeahdays-production.up.railway.app']);
   for (const value of [process.env.AUTH_URL, process.env.NEXTAUTH_URL]) {
     if (!value) continue;
     try { const url = new URL(value); if (['http:', 'https:'].includes(url.protocol)) allowed.add(url.origin); } catch { /* Ignore invalid configuration. */ }
+  }
+  // Next dev can normalize a 127.0.0.1 listener to localhost in the proxy URL.
+  if (process.env.NODE_ENV === 'development' && requestUrl.hostname === 'localhost') {
+    requestUrl.hostname = '127.0.0.1';
+    allowed.add(requestUrl.origin);
   }
   return allowed.has(origin);
 }

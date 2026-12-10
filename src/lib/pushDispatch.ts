@@ -12,7 +12,13 @@
  * бесполезно и выглядит как спам.
  */
 
+import { isLmsDeadline } from "@/lib/lmsEventKind";
+import { reminderPrefs, reminderLead, reminderQuiet, deadlineReminders } from "@/lib/yg/reminders";
 import { ordinaryUsers } from "./ordinaryUsers";
+import { COURSES, ELECTIVE_KEYS, type ElectiveKey } from "@/lib/yg/data";
+import { dayBlocks, holidayOn, isLms, isTeams, roomText, slotsFor } from "@/lib/yg/schedule";
+import { clock, weekday } from "@/lib/yg/time";
+import { buildingOf } from "@/lib/yg/buildings";
 import { prisma } from "@/lib/db";
 import { sendPush, pushConfigured, localHour, localDateKey } from "@/lib/push";
 import {
@@ -67,6 +73,7 @@ interface TodoSnap {
   repeat?: { kind: string; weekday?: number };
   /** дни, в которые повтор отменён («Отменить в этот день») */
   skipDays?: string[];
+  source?: string;
   done: boolean;
   doneDays: string[];
 }
@@ -134,6 +141,30 @@ function todoStartAt(day: string, hour: number, minute: number, tzOffsetMinutes:
   return Date.UTC(y, m - 1, d, hour, minute, 0, 0) + tzOffsetMinutes * 60_000;
 }
 
+/** За 10 минут до каждой пары сегодня: «Скоро начнётся …» с кабинетом. */
+function classReminders(elective: string | null, day: string, tzOffset: number, nowMs: number, settings?: unknown) {
+  const [y, m, d] = day.split("-").map(Number);
+  const date = new Date(y, m - 1, d);
+  if (holidayOn(date)) return [];
+  const el = ELECTIVE_KEYS.includes(elective as ElectiveKey) ? (elective as ElectiveKey) : null;
+  const out: { key: string; fireAt: Date; title: string; body: string; url: string; kind: string }[] = [];
+  const prefs = reminderPrefs(settings);
+  for (const b of dayBlocks(weekday(date), slotsFor(el))) {
+    const lead = reminderLead(prefs, isTeams(b.room));
+    if (lead === null) continue;
+    const at = todoStartAt(day, Math.floor(b.s / 60), b.s % 60, tzOffset) - lead * 60_000;
+    if (at <= nowMs) continue;
+    const C = COURSES[b.c];
+    const where = isTeams(b.room) ? "онлайн в Teams" : isLms(b.room) ? "онлайн в LMS" : `каб. ${roomText(b.room)}${buildingOf(b.room) ? " · " + buildingOf(b.room)!.label : ""}`;
+    out.push({
+      key: `class:${day}:${b.s}`, fireAt: new Date(at), kind: "class", url: "/schedule",
+      title: `Скоро начнётся ${C.name}`,
+      body: `Через ${lead} мин, ${clock(b.s)} — ${where}`,
+    });
+  }
+  return out;
+}
+
 /** Досчитать и завести в очередь то, что ещё никто не запланировал. */
 async function scheduleProactive(now: Date) {
   let after: string | undefined;
@@ -146,6 +177,8 @@ async function scheduleProactive(now: Date) {
         id: true,
         pushSubs: { where: { enabled: true }, select: { tzOffset: true }, take: 1 },
         state: { select: { data: true } },
+        ygElective: true,
+        ygReminders: true,
       },
     });
 
@@ -167,6 +200,8 @@ async function scheduleProactive(now: Date) {
         const tzOffset = u.pushSubs[0]?.tzOffset ?? 0;
         const day = localDateKey(tzOffset, now);
         const data = (u.state?.data ?? {}) as StateSnap;
+        const yg = reminderPrefs(u.ygReminders);
+        if (!yg.push) continue;
         const prefs = prefsOf(u.state?.data);
 
         const plan = Array.isArray(data.plan) ? data.plan : [];
@@ -183,7 +218,7 @@ async function scheduleProactive(now: Date) {
         const todosRaw = Array.isArray(data.todos) ? data.todos : [];
         const todos: TodoInput[] = todosRaw
           .filter(
-            (t) => typeof t.hour === "number" && isTodoOnDay(t, day) && !isTodoDone(t, day),
+            (t) => !(u.ygReminders && isLmsDeadline(t)) && typeof t.hour === "number" && isTodoOnDay(t, day) && !isTodoDone(t, day),
           )
           .map((t) => ({
             id: t.id,
@@ -195,6 +230,9 @@ async function scheduleProactive(now: Date) {
             startAt: todoStartAt(day, t.hour as number, t.minute ?? 0, tzOffset),
           }));
 
+        for (const c of classReminders(u.ygElective, day, tzOffset, now.getTime(), u.ygReminders)) rows.push({ userId: u.id, ...c, taskId: null });
+
+        if (u.ygReminders) for (const reminder of deadlineReminders(todosRaw, yg, tzOffset, now.getTime())) rows.push({ userId: u.id, ...reminder, taskId: null });
         if (!active && todos.length === 0) continue;
 
         // Тихие часы здесь не применяем: buildSchedule считает их по часам
@@ -258,6 +296,7 @@ export async function runDispatch(now: Date = new Date()) {
         user: {
           select: {
             state: { select: { data: true } },
+            ygReminders: true,
             pushSubs: { where: { enabled: true } },
           },
         },
@@ -286,7 +325,10 @@ export async function runDispatch(now: Date = new Date()) {
       });
       if (claimed.count === 0) continue;
 
-      const prefs = prefsOf(item.user?.state?.data);
+      const yg = reminderPrefs(item.user?.ygReminders);
+      const prefs = { ...prefsOf(item.user?.state?.data), ...(item.user?.ygReminders ? reminderQuiet(yg) : {}) };
+      if (!yg.push) { skipped++; continue; }
+      if (item.kind === "class" && yg.before === "off" && !yg.teams) { skipped++; continue; }
       // тип уведомления выключен уже после планирования — молчим
       if (
         (item.kind === "task" && !prefs.tasks) ||

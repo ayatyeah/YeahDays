@@ -1,3 +1,4 @@
+import { reminderPrefs, reminderQuiet } from "@/lib/yg/reminders";
 import { plural } from "./plural";
 /**
  * Web Push — серверная часть.
@@ -86,15 +87,18 @@ export async function sendPushToUser(
 ): Promise<{ sent: number; skipped: number; expired: number }> {
   if (!pushConfigured) return { sent: 0, skipped: 0, expired: 0 };
 
-  const [subs, state] = await Promise.all([
+  const [subs, state, user] = await Promise.all([
     prisma.pushSubscription.findMany({ where: { userId, enabled: true } }),
     prisma.userState.findUnique({ where: { userId }, select: { data: true } }),
+    prisma.user.findUnique({ where: { id: userId }, select: { ygReminders: true } }),
   ]);
 
   const notify = (state?.data as { notify?: { quietFrom?: number; quietTo?: number } } | null)
     ?.notify;
-  const quietFrom = notify?.quietFrom ?? 23;
-  const quietTo = notify?.quietTo ?? 7;
+  const yg = reminderPrefs(user?.ygReminders);
+  if (!yg.push) return { sent: 0, skipped: subs.length, expired: 0 };
+  const quietFrom = user?.ygReminders ? reminderQuiet(yg).quietFrom : notify?.quietFrom ?? 23;
+  const quietTo = user?.ygReminders ? reminderQuiet(yg).quietTo : notify?.quietTo ?? 7;
 
   let sent = 0;
   let skipped = 0;

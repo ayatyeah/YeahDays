@@ -28,12 +28,16 @@ export const DEFAULT_PREFS: YgPrefs = {
 
 interface YgState {
   elective: ElectiveKey | null;
+  /** id аккаунта, которому принадлежит elective; null — выбран до входа (гость или старая версия). */
+  electiveOwner: string | null;
+  electiveDirty: boolean;
   accent: string;
   defMode: "day" | "week";
   lang: "RU" | "EN" | "KK";
   collapsed: boolean;
   prefs: YgPrefs;
   setElective: (e: ElectiveKey) => void;
+  adoptElective: (owner: string, e: ElectiveKey | null, dirty?: boolean) => void;
   setAccent: (c: string) => void;
   setDefMode: (m: "day" | "week") => void;
   setLang: (l: "RU" | "EN" | "KK") => void;
@@ -41,17 +45,29 @@ interface YgState {
   setPref: <K extends keyof YgPrefs>(k: K, v: YgPrefs[K]) => void;
 }
 
+/** Сохранить электив в аккаунт. Не вышло (нет сети) — выбор остаётся в браузере. */
+export function saveElective(elective: ElectiveKey, owner = useYgStore.getState().electiveOwner): Promise<unknown> {
+  return fetch("/api/elective", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ elective, owner }), signal: AbortSignal.timeout(8000) }).then(r => { if (!r.ok) throw new Error("elective save failed");
+    const s = useYgStore.getState(); if (s.electiveOwner === owner && s.elective === elective) useYgStore.setState({ electiveDirty: false }); });
+}
+
 /** Настройки нового интерфейса. Живут в браузере (ключ yg-prefs). */
 export const useYgStore = create<YgState>()(
   persist(
-    (set) => ({
+    (set, get) => ({
       elective: null,
+      electiveOwner: null,
+      electiveDirty: false,
       accent: "#7088FF",
       defMode: "day",
       lang: "RU",
       collapsed: false,
       prefs: DEFAULT_PREFS,
-      setElective: (elective) => set({ elective }),
+      setElective: (elective) => {
+        set({ elective, electiveDirty: true });
+        if (get().electiveOwner) void saveElective(elective).catch(() => {});
+      },
+      adoptElective: (electiveOwner, elective, electiveDirty = false) => set({ electiveOwner, elective, electiveDirty }),
       setAccent: (accent) => set({ accent }),
       setDefMode: (defMode) => set({ defMode }),
       setLang: (lang) => set({ lang }),

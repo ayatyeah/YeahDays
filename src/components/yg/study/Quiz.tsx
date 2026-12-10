@@ -41,17 +41,19 @@ export function Quiz({ id, n }: { id: CourseKey; n: number }) {
   const [open, setOpen] = useState(false);
   const [anim, setAnim] = useState({ d: "", k: 0 });
   const [done, setDone] = useState(false);
+  const instant = useYgStore(s => s.prefs.instant);
+  const [revealed, setRevealed] = useState<Record<number, boolean>>({});
   const saveScore = useStudyStore((s) => s.saveScore);
   if (!m || !L || !qs.length) return null;
   const back = `/courses/${id}/lecture/${n + 1}?p=${L.parts.length}`;
 
   if (done) return (
     <Result title={L.title} sub={`Лекция ${n + 1}`} qs={qs} picks={picks} color={C.color} backHref={back} backLabel={`Лекция ${n + 1}`}
-      onFix={(j) => { setDone(false); setQi(j); setOpen(true); }}
-      onAgain={() => { setPicks({}); setQi(0); setOpen(false); setSeed(seed + 1); setDone(false); }} />
+      onFix={(j) => { setDone(false); setQi(j); setRevealed(r => ({ ...r, [j]: true })); setOpen(true); }}
+      onAgain={() => { setPicks({}); setRevealed({}); setQi(0); setOpen(false); setSeed(seed + 1); setDone(false); }} />
   );
 
-  const Q = qs[qi], ord = order[qi], picked = picks[qi], answered = picked !== undefined, right = picked === Q.answer;
+  const Q = qs[qi], ord = order[qi], picked = picks[qi], answered = picked !== undefined && (instant || !!revealed[qi]), right = picked === Q.answer;
   const goQ = (j: number) => { setAnim({ d: j > qi ? "r" : "l", k: anim.k + 1 }); setQi(j); setOpen(false); };
   const finish = () => { const ok = qs.filter((q, j) => picks[j] === q.answer).length; saveScore(lectureKey(id, n), Math.round((ok / qs.length) * 100)); setDone(true); };
   const letter = (orig: number) => L4[ord.indexOf(orig)];
@@ -67,7 +69,7 @@ export function Quiz({ id, n }: { id: CourseKey; n: number }) {
           {ord.map((o, j) => {
             const cls = answered ? (o === Q.answer ? "ok" : o === picked ? "bad" : "dim") : "";
             return (
-              <button key={o} className={"yg-st-opt " + cls} disabled={answered} onClick={() => { try { navigator.vibrate?.(o === Q.answer ? 8 : [12, 40, 12]); } catch { /* без вибрации */ } setPicks({ ...picks, [qi]: o }); }}>
+              <button key={o} className={"yg-st-opt " + cls} aria-pressed={picked === o} disabled={answered} onClick={() => { try { navigator.vibrate?.(o === Q.answer ? 8 : [12, 40, 12]); } catch { /* без вибрации */ } setPicks({ ...picks, [qi]: o }); }}>
                 <span className="yg-st-key">{L4[j]}</span><span className="yg-st-ot">{Q.options[o]}</span>
                 {answered && o === Q.answer && <Icon name="check-circle" fill className="yg-st-opt-ic" />}
                 {answered && o === picked && !right && <Icon name="x-circle" fill className="yg-st-opt-ic" />}
@@ -75,6 +77,7 @@ export function Quiz({ id, n }: { id: CourseKey; n: number }) {
             );
           })}
         </div>
+        {picked !== undefined && !answered && <button className="yg-set-btn primary" onClick={() => setRevealed(r => ({ ...r, [qi]: true }))}>Проверить ответ</button>}
         {answered && (
           <div className={"yg-st-why " + (right ? "ok" : "bad")} role="status">
             <b><Icon name={right ? "check-circle" : "x-circle"} fill />{right ? "Верно" : "Неверно"}</b>

@@ -8,8 +8,14 @@ import { dayBlocks, holidayOn, slotsFor, weekMonday, type Block } from "@/lib/yg
 import type { Holiday } from "@/lib/yg/data";
 import { addDays, minutesOf, weekday } from "@/lib/yg/time";
 
-export type Anim = "tab" | "push" | "pop";
-export interface Zone { prev: (() => void) | null; next: (() => void) | null }
+/** slide — переход «Плана» через View Transitions, своя анимация страницы не нужна. */
+export type Anim = "tab" | "push" | "pop" | "slide";
+export interface Zone {
+  prev: (() => void) | null;
+  next: (() => void) | null;
+  /** Лента экранов (как «План»): получает свайп, когда зона дальше листать не может. */
+  pager?: { move: (dx: number) => void; end: (dx: number) => void };
+}
 
 export interface YgCtx {
   isMob: boolean;

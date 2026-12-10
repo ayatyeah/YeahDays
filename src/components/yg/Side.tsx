@@ -1,4 +1,5 @@
 "use client";
+import { useCopy } from "@/i18n/useCopy";
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -43,6 +44,7 @@ function nextPair(now: Date, elective: ElectiveKey | null, holPref: boolean): Ne
 }
 
 export function NextClassCard() {
+  const ygT = useCopy();
   const elective = useYgStore((s) => s.elective);
   const holPref = useYgStore((s) => s.prefs.hol);
   const [now, setNow] = useState(() => new Date());
@@ -62,8 +64,8 @@ export function NextClassCard() {
       ? `через ${fmt(b.s - nowMin)}`
       : `${DAYS_FULL[pick.wd].toLowerCase()}, ${date.getDate()} ${MON[date.getMonth()]} · через ${fmtLong(pick.off * 1440 + b.s - nowMin)}`;
   return (
-    <section className="yg-side-card" aria-label={current ? "Сейчас идёт пара" : "Следующая пара"}>
-      <div className="yg-side-k">{current ? "Сейчас идёт" : "Следующая пара"}</div>
+    <section className="yg-side-card" aria-label={current ? ygT("Сейчас идёт пара") : ygT("Следующая пара")}>
+      <div className="yg-side-k">{current ? ygT("Сейчас идёт") : ygT("Следующая пара")}</div>
       <div className="yg-side-course" style={{ ["--c" as string]: C.color }}>
         <span className="yg-side-code">{C.code}</span>
         <b>{C.name}</b>
@@ -91,6 +93,7 @@ export function NextClassCard() {
 
 /** 1–3 ближайших активных дедлайна; без LMS — строка про Moodle. */
 export function SoonDeadlinesCard({ title = "Ближайший дедлайн", footerLabel = "Все дедлайны" }: { title?: string; footerLabel?: string }) {
+  const ygT = useCopy();
   const { list } = useDeadlines();
   const { loading, now } = useYg();
   const active = list
@@ -99,13 +102,13 @@ export function SoonDeadlinesCard({ title = "Ближайший дедлайн",
     .slice(0, 3);
   const noLms = !list.length && !loading;
   return (
-    <section className="yg-side-card" aria-label={title}>
+    <section className="yg-side-card" aria-label={ygT(title)}>
       <div className="yg-side-head">
-        <span className="yg-side-k">{title}</span>
+        <span className="yg-side-k">{ygT(title)}</span>
       </div>
       {noLms ? (
         <p className="yg-side-note">
-          Задания приходят из Moodle. <Link href="/settings?s=crs">Подключить Moodle</Link>
+          {ygT("Задания приходят из Moodle.")}<Link href="/settings?s=crs">{ygT("Подключить Moodle")}</Link>
         </p>
       ) : active.length ? (
         <ul className="yg-side-list">
@@ -128,11 +131,11 @@ export function SoonDeadlinesCard({ title = "Ближайший дедлайн",
           ))}
         </ul>
       ) : (
-        <p className="yg-side-note">Ближайших дедлайнов нет</p>
+        <p className="yg-side-note">{ygT("Ближайших дедлайнов нет")}</p>
       )}
       {!noLms && (
         <Link className="yg-side-link" href="/deadlines">
-          {footerLabel}
+          {ygT(footerLabel)}
           <Icon name="arrow-right" />
         </Link>
       )}

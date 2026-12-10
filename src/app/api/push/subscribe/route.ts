@@ -109,7 +109,7 @@ export async function POST(req: Request) {
 }
 
 export async function DELETE(req: Request) {
-  let body: { endpoint?: unknown };
+  let body: { endpoint?: unknown; userId?: unknown };
   try {
     body = await boundedJson(req);
   } catch (error) {
@@ -120,9 +120,9 @@ export async function DELETE(req: Request) {
     return NextResponse.json({ error: "endpoint required" }, { status: 400 });
   }
   try {
-    await prisma.pushSubscription
-      .delete({ where: { endpoint } })
-      .catch(() => {});
+    const userId = await resolveUserId(body.userId);
+    if (!userId) return NextResponse.json({ error: "Нужен вход" }, { status: 401 });
+    await prisma.pushSubscription.deleteMany({ where: { endpoint, userId } });
     return NextResponse.json({ ok: true });
   } catch (e) {
     console.error("push unsubscribe failed:", e);

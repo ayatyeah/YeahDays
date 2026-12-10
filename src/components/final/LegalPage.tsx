@@ -1,8 +1,12 @@
+import { legacyFonts } from './fonts';
+import './final.css';
+import './studio.css';
+import './prime.css';
 import Link from 'next/link';
 import { Brand } from './Brand';
 export default function LegalPage({ kind }: { kind: 'privacy' | 'terms' }) {
   const privacy = kind === 'privacy';
-  return <div className="final-site" lang="en" data-no-i18n><header className="f-site-header"><Brand/><Link className="f-text-link" href="/app">Open workspace</Link></header><main className="f-legal"><Link href="/" className="f-text-link">Back to YeahGrind</Link><h1>{privacy ? 'Your data and privacy' : 'Using YeahGrind'}</h1><p className="f-section-kicker">Study workspace update · 14 November 2026</p>{privacy ? <>
+  return <div className={`final-site ${legacyFonts}`} lang="en" data-no-i18n><header className="f-site-header"><Brand/><Link className="f-text-link" href="/app">Open workspace</Link></header><main className="f-legal"><Link href="/" className="f-text-link">Back to YeahGrind</Link><h1>{privacy ? 'Your data and privacy' : 'Using YeahGrind'}</h1><p className="f-section-kicker">Study workspace update · 14 November 2026</p>{privacy ? <>
     <section><h2>Your account and saved work</h2><p>YeahGrind stores the account details needed for sign-in, your study goal, topic, stated difficulty, session length, selected plan mode, task text, timestamps, completion marks, reflections and optional feedback. Password sign-in uses a password hash. Existing event progress remains attached to your account.</p></section>
     <section><h2>Choosing an AI-personalized plan</h2><p>Before an AI plan is created, the setup form asks for your permission to send your goal, topic, stated difficulty and session length to Google Gemini. The request does not include your name, email, account identifier, private reflections or earlier research records. Keep personal details out of the context you enter.</p><p>The app saves the returned exercises, the model and response identifiers, the prompt version and the time of your consent. Generation uses Google’s Gemini API. Google’s service data policies apply to processing by that provider. A standard plan does not send a generation request to Google Gemini.</p></section>
     <section><h2>Access and control</h2><p>Your plan is loaded through your signed-in account. It is not published to a leaderboard or added to the historical research cohort. You can export the plan from Progress or download your account data from My account. Deleting the account also deletes its saved study workspace. Data already sent to an external provider cannot be recalled by changing the plan.</p></section>

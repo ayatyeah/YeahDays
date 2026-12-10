@@ -9,6 +9,22 @@ export function geminiKeys(): string[] {
 }
 export const geminiAvailable = () => geminiKeys().length > 0;
 let cursor = 0;
+
+/**
+ * Минимум «обдумывания» — первое слово приходит быстрее. Gemini 2.5 Flash
+ * понимает только бюджет, Gemini 3+ — уровень; Flash-Lite умеет minimal,
+ * остальные — не ниже low (minimal у них даёт ошибку 400).
+ */
+export function thinkingFor(model: string): { thinkingConfig?: { thinkingBudget?: number; thinkingLevel?: string } } {
+  if (model.startsWith("gemini-2.5-flash")) return { thinkingConfig: { thinkingBudget: 0 } };
+  if (/^gemini-([3-9]|\d{2})/.test(model) && !model.includes("pro")) return { thinkingConfig: { thinkingLevel: model.includes("flash-lite") ? "minimal" : "low" } };
+  return {};
+}
+/** Explicit, bounded budgets: long chat explanations need more room than a quiz hint. */
+export function outputBudget(feature: "tutor" | "chat"): number {
+  const raw = Number(feature === "chat" ? process.env.GEMINI_CHAT_MAX_OUTPUT_TOKENS : process.env.GEMINI_TUTOR_MAX_OUTPUT_TOKENS);
+  return Number.isInteger(raw) && raw >= 256 && raw <= 8192 ? raw : feature === "chat" ? 4096 : 1800;
+}
 const cooldown = new Map<string, number>();
 
 type Chunk = {
@@ -18,13 +34,13 @@ type Chunk = {
   usageMetadata?: { promptTokenCount?: number; candidatesTokenCount?: number };
 };
 
-export async function streamGeminiTutor(instructions: string, messages: { role: "user" | "assistant"; text: string }[], signal?: AbortSignal) {
+export async function streamGeminiTutor(instructions: string, messages: { role: "user" | "assistant"; text: string; files?: { mime: string; data: string }[] }[], signal?: AbortSignal, feature: "tutor" | "chat" = "tutor") {
   const keys = geminiKeys();
   const eligible = keys.filter((key) => (cooldown.get(key) || 0) <= Date.now());
   if (!eligible.length) throw new Error("Gemini temporarily unavailable");
   const start = cursor++ % eligible.length;
   const combinedSignal = signal ? AbortSignal.any([signal, AbortSignal.timeout(40_000)]) : AbortSignal.timeout(40_000);
-  const model = process.env.GEMINI_TUTOR_MODEL || "gemini-3.5-flash-lite";
+  const model = (feature === "chat" ? process.env.GEMINI_CHAT_MODEL : undefined) || process.env.GEMINI_TUTOR_MODEL || "gemini-3.5-flash-lite";
   let response: Response | undefined;
   for (let attempt = 0; attempt < Math.min(3, eligible.length); attempt++) {
     const key = eligible[(start + attempt) % eligible.length];
@@ -34,8 +50,8 @@ export async function streamGeminiTutor(instructions: string, messages: { role: 
         headers: { "Content-Type": "application/json", "x-goog-api-key": key },
         body: JSON.stringify({
           systemInstruction: { parts: [{ text: instructions }] },
-          contents: messages.map((m) => ({ role: m.role === "assistant" ? "model" : "user", parts: [{ text: m.text }] })),
-          generationConfig: { maxOutputTokens: 1800, ...(model.startsWith("gemini-2.5-flash") ? { thinkingConfig: { thinkingBudget: 0 } } : {}) },
+          contents: messages.map((m) => ({ role: m.role === "assistant" ? "model" : "user", parts: [{ text: m.text }, ...(m.files ?? []).map((f) => ({ inlineData: { mimeType: f.mime, data: f.data } }))] })),
+          generationConfig: { maxOutputTokens: outputBudget(feature), ...thinkingFor(model) },
         }),
       });
       if (current.ok && current.body) { response = current; break; }
@@ -57,10 +73,11 @@ export async function streamGeminiTutor(instructions: string, messages: { role: 
   let buffer = "";
   let usage: Chunk["usageMetadata"];
   let recorded = false;
+  let completed = false;
   function record() {
     if (recorded) return;
     recorded = true;
-    recordAiUsage("tutor", { input_tokens: usage?.promptTokenCount, output_tokens: usage?.candidatesTokenCount });
+    recordAiUsage(feature, { input_tokens: usage?.promptTokenCount, output_tokens: usage?.candidatesTokenCount });
   }
   function parse(lines: string[]) {
     let text = "";
@@ -72,7 +89,9 @@ export async function streamGeminiTutor(instructions: string, messages: { role: 
       if (chunk.error || chunk.promptFeedback?.blockReason) throw new Error("Gemini response unavailable");
       if (chunk.usageMetadata) usage = chunk.usageMetadata;
       const candidate = chunk.candidates?.[0];
-      if (candidate?.finishReason && !["STOP", "MAX_TOKENS"].includes(candidate.finishReason)) throw new Error("Gemini response unavailable");
+      if (candidate?.finishReason === "MAX_TOKENS") throw new Error("Gemini output truncated");
+      if (candidate?.finishReason && candidate.finishReason !== "STOP") throw new Error("Gemini response unavailable");
+      if (candidate?.finishReason === "STOP") completed = true;
       text += candidate?.content?.parts?.filter((part) => !part.thought).map((part) => part.text || "").join("") || "";
     }
     return text;
@@ -87,11 +106,11 @@ export async function streamGeminiTutor(instructions: string, messages: { role: 
           buffer = done ? "" : lines.pop() || "";
           const text = parse(lines);
           if (text) controller.enqueue(encoder.encode(text));
-          if (done) { record(); controller.close(); return; }
+          if (done) { if (!completed) throw new Error("Gemini stream interrupted"); record(); controller.close(); return; }
           if (text) return;
         }
-      } catch {
-        record(); controller.error(new Error("Gemini stream interrupted"));
+      } catch (error) {
+        record(); controller.error(new Error((error as Error).message === "Gemini output truncated" ? "Gemini output truncated" : "Gemini stream interrupted"));
         void reader.cancel().catch(() => {});
       }
     },

@@ -1,4 +1,5 @@
 "use client";
+import "./event-quiz-global.css";
 import EventNotes from "@/components/EventNotes";
 import AnswerOption from "@/components/events/AnswerOption";
 import { QuestionText } from "./QuestionLanguage";

@@ -1,5 +1,6 @@
 "use client";
 
+import additions from "./core-additions.json";
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 import { useLocaleStore, type Locale } from "./locale";
@@ -115,7 +116,7 @@ const reveal = () => document.documentElement.removeAttribute("data-i18n-pending
 
 export default function DomTranslator() {
   const pathname = usePathname();
-  const reactTranslated = ["/login", "/login/lms", "/register", "/forgot-password", "/settings"].includes(pathname) || pathname.startsWith("/learn/");
+  const reactTranslated = ["/login", "/login/lms", "/register", "/forgot-password"].includes(pathname) || pathname.startsWith("/learn/");
   const locale = useLocaleStore((s) => s.locale);
 
   useEffect(() => {
@@ -130,7 +131,7 @@ export default function DomTranslator() {
     loaders[locale]()
       .then(({ default: dictionary }) => {
         if (cancelled) return;
-        const translate = createTranslator(dictionary);
+        const translate = createTranslator({ ...dictionary, ...additions[locale] });
         const title = translate(document.title);
         if (title) document.title = title;
         apply(document.body, translate);

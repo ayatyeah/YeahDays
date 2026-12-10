@@ -13,6 +13,7 @@ const BUILD_ID =
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  output: "standalone",
   // Keep hot responses in a small LRU; the disk cache remains available.
   cacheMaxMemorySize: 8 * 1024 * 1024,
 
@@ -44,15 +45,26 @@ const nextConfig: NextConfig = {
      * сборкой, поэтому держим долго: переход по меню идёт без сети
      * (см. components/RoutePrefetch). По умолчанию было 5 минут.
      */
-    staleTimes: { static: 1800 },
+    staleTimes: { static: 1800, dynamic: 180 },
   },
 
   async redirects() {
-    return ["module", "test"].map(prefix => ({
-      source: `/events/network-final/${prefix}-:set.txt`,
-      destination: `/events/courses/computer-networks/practice/${prefix}-:set`,
-      permanent: false,
-    }));
+    // Страницы старого дизайна убраны — ведём старые ссылки в новые разделы.
+    const gone: [string, string][] = [
+      ["/settings/study", "/profile"], ["/personalization", "/profile"],
+      ["/calendar", "/schedule"], ["/today", "/schedule"], ["/manage", "/schedule"],
+      ["/progress", "/courses"], ["/challenge30", "/courses"], ["/shop", "/profile"], ["/app", "/profile"],
+      ["/team", "/profile"], ["/team/:key", "/profile"], ["/community", "/feed"],
+      ["/ordinary", "/schedule"], ["/versions", "/profile"], ["/events/all", "/courses"],
+    ];
+    return [
+      ...gone.map(([source, destination]) => ({ source, destination, permanent: false })),
+      ...["module", "test"].map(prefix => ({
+        source: `/events/network-final/${prefix}-:set.txt`,
+        destination: `/events/courses/computer-networks/practice/${prefix}-:set`,
+        permanent: false,
+      })),
+    ];
   },
 
   async headers() {

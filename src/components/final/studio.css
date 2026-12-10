@@ -19,14 +19,7 @@
   --g-scroll-track:#1c2330; --g-scroll-thumb:#62728f; --g-scroll-hover:#aac0ff;
   --g-cloud:#263653; --g-network:#263e34; --g-project:#41392b; --g-vision:#3a2f4a; --g-research:#463033;
 }
-html { scrollbar-color:var(--g-scroll-thumb) var(--g-scroll-track); scrollbar-width:auto; scroll-padding-top:110px; }
-* { scrollbar-color:var(--g-scroll-thumb) var(--g-scroll-track); scrollbar-width:thin; }
-::-webkit-scrollbar { width:11px; height:11px; }
-::-webkit-scrollbar-track { background:var(--g-scroll-track); border-radius:999px; }
-::-webkit-scrollbar-thumb { background:var(--g-scroll-thumb); border:3px solid var(--g-scroll-track); border-radius:999px; }
-::-webkit-scrollbar-thumb:hover { background:var(--g-scroll-hover); }
-::-webkit-scrollbar-corner { background:var(--g-scroll-track); }
-.section-pane,.section-pane * { scrollbar-width:thin; }
+html { scroll-padding-top:110px; }
 .section-pane::-webkit-scrollbar,.section-pane *::-webkit-scrollbar { display:block; }
 :root .final-site,:root .final-shell,:root .final-auth {
   --f-bg:var(--g-bg); --f-paper:var(--g-paper); --f-ink:var(--g-text); --f-muted:var(--g-muted);

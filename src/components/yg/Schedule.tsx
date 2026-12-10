@@ -1,4 +1,6 @@
 "use client";
+import { useCopy } from "@/i18n/useCopy";
+import { buildingOf } from "@/lib/yg/buildings";
 
 import { useEffect, useRef, useState } from "react";
 import { useYgStore } from "@/store/useYgStore";
@@ -28,8 +30,13 @@ function useClassView(w: Week) {
   };
 }
 
+function dur(m: number) {
+  const h = Math.floor(m / 60), r = m % 60;
+  return h ? `${h} ч${r ? ` ${r} мин` : ""}` : `${r} мин`;
+}
+
 function Room({ teams, lms, room }: { teams: boolean; lms: boolean; room: string }) {
-  return <span className="yg-rm">{teams && <i className="yg-live" />}{lms && <Icon name="laptop" />}<span>{room}</span></span>;
+  return <span className="yg-rm">{teams && <i className="yg-live" />}{lms && <Icon name="laptop" />}{!teams && !lms && room && <Icon name="map-pin" />}<span>{room}</span></span>;
 }
 
 function useNow(w: Week) {
@@ -67,6 +74,7 @@ export default function Schedule() {
 /* ================= Десктоп ================= */
 
 function DesktopSchedule() {
+  const ygT = useCopy();
   const w = useWeek();
   const { openClass, loading } = useYg();
   const defMode = useYgStore((s) => s.defMode);
@@ -86,12 +94,12 @@ function DesktopSchedule() {
   if (loading) return <div className="yg-page"><Skeleton /></div>;
   return <div className="yg-page">
     <div className="yg-sh yg-bf" style={{ ["--d" as string]: "0s" }}>
-      <div><h1>Расписание</h1><p>{range}</p></div>
+      <div><h1>{ygT("Расписание")}</h1><p>{range}</p></div>
       <div className="yg-tabsrow">
         <div className="yg-seg">
           <span className="yg-seg-ind" style={{ transform: `translateX(${m === "day" ? "0px" : "96px"})` }} />
-          <button onClick={() => setMode("day")} aria-pressed={m === "day"}>День</button>
-          <button onClick={() => setMode("week")} aria-pressed={m !== "day"}>Неделя</button>
+          <button onClick={() => setMode("day")} aria-pressed={m === "day"}>{ygT("День")}</button>
+          <button onClick={() => setMode("week")} aria-pressed={m !== "day"}>{ygT("Неделя")}</button>
         </div>
       </div>
     </div>
@@ -101,7 +109,7 @@ function DesktopSchedule() {
     {m !== "day" && wkHol && (
       <div className={`yg-holbig yg-holbig-wide yg-hol-${wkHol.key} yg-bf`} style={{ ["--d" as string]: ".14s" }}>
         <HolArt k={wkHol.key} big />
-        <div className="yg-holbig-in"><span className="yg-holbig-ic"><Icon name={wkHol.ic} fill /></span><h2>{wkHol.name}</h2><p>Всю неделю пар нет</p><small>Пары снова с понедельника, {nextMon.getDate()} {MON[nextMon.getMonth()]}</small></div>
+        <div className="yg-holbig-in"><span className="yg-holbig-ic"><Icon name={wkHol.ic} fill /></span><h2>{wkHol.name}</h2><p>{ygT("Всю неделю пар нет")}</p><small>{ygT("Пары снова с понедельника,")}{nextMon.getDate()} {MON[nextMon.getMonth()]}</small></div>
       </div>
     )}
 
@@ -137,7 +145,7 @@ function DesktopSchedule() {
               </button>
             </div>
           ); })())}
-        {!w.blocks(selDay).length && !w.holOf(selDay) && <div className="yg-dl-empty">В этот день пар нет.</div>}
+        {!w.blocks(selDay).length && !w.holOf(selDay) && <div className="ym-empty yg-day-empty"><Icon name="coffee" /><b>{ygT("Пар нет")}</b><span>{ygT("Свободный день — можно заняться дедлайнами")}</span></div>}
       </div>
         </div>
         <aside className="yg-side">
@@ -150,6 +158,7 @@ function DesktopSchedule() {
 }
 
 function NowRow({ line, onOpen }: { line: ReturnType<typeof nowLine>; onOpen: () => void }) {
+  const ygT = useCopy();
   return (
     <div className="yg-now yg-bf" style={{ ["--d" as string]: ".08s", ["--hc" as string]: line.holiday?.hc ?? "transparent" }}>
       <button className="yg-now-main" onClick={onOpen}>
@@ -159,12 +168,13 @@ function NowRow({ line, onOpen }: { line: ReturnType<typeof nowLine>; onOpen: ()
         <span className="yg-now-m">{line.m}</span>
       </button>
       {line.pct !== null && <span className="yg-prog"><i><b style={{ width: line.pct + "%" }} /></i><span>{line.left}</span></span>}
-      {line.next && <span className="yg-next">Дальше <b>{line.next}</b></span>}
+      {line.next && <span className="yg-next">{ygT("Дальше")}<b>{line.next}</b></span>}
     </div>
   );
 }
 
 function WeekGrid({ w, gaps, view, openClass }: { w: Week; gaps: boolean; view: ReturnType<typeof useClassView>; openClass: (d: number, s: number) => void }) {
+  const ygT = useCopy();
   const ref = useRef<HTMLDivElement>(null);
   const nowTop = Math.round((w.nowMin - H0) * PX);
   const inRange = w.nowMin >= H0 && w.nowMin <= 1200;
@@ -193,7 +203,7 @@ function WeekGrid({ w, gaps, view, openClass }: { w: Week; gaps: boolean; view: 
             <div key={label} className={"yg-col" + (isToday ? " today" : "") + (h ? " hol" : "")}>
               {isToday && gaps && bl.slice(0, -1).map((b, i) => {
                 const gp = bl[i + 1].s - b.e;
-                return gp >= 30 ? <div key={"g" + i} className="yg-gap2" style={{ top: Math.round((b.e - H0) * PX) + 2, height: Math.round(gp * PX) - 4 }}>окно {fmt(gp)}</div> : null;
+                return gp >= 30 ? <div key={"g" + i} className="yg-gap2" style={{ top: Math.round((b.e - H0) * PX) + 2, height: Math.round(gp * PX) - 4 }}>{ygT("окно")}{fmt(gp)}</div> : null;
               })}
               {bl.map((b, i) => {
                 const v = view(b, d);
@@ -207,8 +217,8 @@ function WeekGrid({ w, gaps, view, openClass }: { w: Week; gaps: boolean; view: 
                   </button>
                 );
               })}
-              {h && <div className={`yg-hol yg-hol-${h.key}`}><HolArt k={h.key} /><div className="yg-hol-in"><span className="yg-hol-ic"><Icon name={h.ic} fill /></span><b>{h.name}</b><span>Пар нет</span></div></div>}
-              {!bl.length && !h && <div className="yg-free">Свободный день</div>}
+              {h && <div className={`yg-hol yg-hol-${h.key}`}><HolArt k={h.key} /><div className="yg-hol-in"><span className="yg-hol-ic"><Icon name={h.ic} fill /></span><b>{h.name}</b><span>{ygT("Пар нет")}</span></div></div>}
+              {!bl.length && !h && <div className="yg-free">{ygT("Свободный день")}</div>}
               {isToday && inRange && !h && <div className="yg-nowline" style={{ top: nowTop }} />}
             </div>
           );
@@ -308,7 +318,8 @@ function useDayScrub(day: number, pick: (d: number) => void) {
   return ref;
 }
 
-function MobileSchedule() {
+export function MobileSchedule() {
+  const ygT = useCopy();
   const w = useWeek();
   const { openClass, loading, zones } = useYg();
   const gaps = useYgStore((s) => s.prefs.gaps);
@@ -328,8 +339,8 @@ function MobileSchedule() {
   const date = w.dateOf(d);
   const isToday = d === w.today;
   const bl = w.blocks(d);
-  const title = isToday ? "Сегодня" : DAYS_FULL[d];
-  const sub = (isToday ? DAYS[d] + ", " : "") + `${date.getDate()} ${MON[date.getMonth()]} · ` + (w.holOf(d) ? "выходной" : bl.length ? pairs(pairCount(bl)) : "пар нет");
+  const title = isToday ? ygT("Сегодня") : DAYS_FULL[d];
+  const sub = (isToday ? DAYS[d] + ", " : "") + `${date.getDate()} ${MON[date.getMonth()]} · ` + (w.holOf(d) ? ygT("выходной") : bl.length ? pairs(pairCount(bl)) : ygT("пар нет"));
   const items = dayItems(w, d, gaps);
   const hol = w.holOf(d);
   return <>
@@ -363,12 +374,17 @@ function MobileSchedule() {
             : (() => { const v = view(it.b, d); return (
               <div key={it.key} className="ym-cl" style={{ ["--i" as string]: it.i }}>
                 <div className="ym-cl-t"><b>{clock(it.b.s)}</b><small>{clock(it.b.e)}</small></div>
-                <button className={"ym-card " + v.cls} onClick={() => openClass(d, it.b.s)} data-lp={`${d}:${it.b.s}`} style={{ ["--c" as string]: v.C.color }}>
-                  <span className="yg-pair-head"><span className="yg-pair-code">{v.C.code}</span><b>{v.C.name}</b></span><Room teams={v.teams} lms={v.lms} room={v.room} /><small>{kindEn(it.b.kind)}</small>
+                <button className={"ym-card " + v.cls + (kindEn(it.b.kind) === "Practice" ? " prac" : " lec") + (v.teams || v.lms ? " onl" : " off")} onClick={() => openClass(d, it.b.s)} data-lp={`${d}:${it.b.s}`} style={{ ["--c" as string]: v.C.color }}>
+                  <span className="ym-c2-top"><span className="ym-c2-where">{buildingOf(it.b.room)?.label ?? (v.teams || v.lms ? ygT("Онлайн") : "")}</span><small className="ym-c2-kind">{kindEn(it.b.kind) === "Practice" ? ygT("Практика") : ygT("Лекция")}</small></span>
+                  <b className="ym-c2-name">{v.C.name}</b>
+                  <span className="ym-c2-room"><Room teams={v.teams} lms={v.lms} room={v.room} /></span>
+                  {v.isNow ? <span className="ym-c2-prog"><span className="ym-c2-bar"><i style={{ width: v.pct + "%" }} /></span><span className="ym-c2-m"><span>{clock(it.b.s)}</span><span>{ygT("осталось")}{dur(it.b.e - w.nowMin)}</span><span>{clock(it.b.e)}</span></span></span>
+                    : isToday && w.nowMin < it.b.s ? <span className="ym-c2-note">{ygT("через")}{dur(it.b.s - w.nowMin)}</span>
+                    : isToday && w.nowMin >= it.b.e ? <span className="ym-c2-note">{ygT("прошла")}</span> : null}
                 </button>
               </div>
             ); })())}
-          {!bl.length && !hol && <div className="ym-empty"><Icon name="coffee" /><b>Пар нет</b><span>Свободный день</span></div>}
+          {!bl.length && !hol && <div className="ym-empty"><Icon name="coffee" /><b>{ygT("Пар нет")}</b><span>{ygT("Свободный день")}</span></div>}
         </div>
       </div>
     )}

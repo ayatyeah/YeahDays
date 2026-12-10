@@ -1,5 +1,7 @@
 "use client";
 
+import { useSession } from "next-auth/react";
+import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 import { needsLogin } from "@/lib/publicPaths";
 
@@ -11,12 +13,15 @@ import { needsLogin } from "@/lib/publicPaths";
  * доходит. Вышедший из аккаунта открыл бы приложение как ни в чём не бывало —
  * здесь его уводим на вход.
  *
- * Сессию спрашиваем сами, а не через useSession: тот без сети тоже говорит
- * «unauthenticated», и человека в метро выкидывало бы на вход, которого
- * офлайн не открыть. Уводим только по ответу сервера «сессии нет».
+ * Авторизованную сессию берём из общего SessionProvider без второго запроса.
+ * Его «unauthenticated» перепроверяем: такое состояние бывает и при обрыве
+ * сети. Уводим только по успешному ответу сервера «сессии нет».
  */
 export default function SessionGuard() {
+  const { status } = useSession();
+  const path = usePathname();
   useEffect(() => {
+    if (status !== "unauthenticated") return;
     const { pathname, search } = window.location;
     if (!needsLogin(pathname) || pathname === "/offline") return;
     let cancelled = false;
@@ -30,6 +35,6 @@ export default function SessionGuard() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [path, status]);
   return null;
 }

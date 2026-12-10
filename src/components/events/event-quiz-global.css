@@ -1,0 +1,29 @@
+/* Global reader chrome overrides; kept out of pure CSS Modules. */
+
+
+
+
+body:has([data-network-quiz=true],[data-quiz-menu]) .g-tutor-launch {
+  display:flex; width:48px; height:48px; min-height:48px; padding:0; justify-content:center; border-radius:50%;
+}
+body:has([data-network-quiz=true],[data-quiz-menu]) .g-tutor-launch span:last-child { display:none; }
+body:has([data-network-quiz=true],[data-quiz-menu]):has(.g-tutor-launch,.g-tutor-window) .p-global-assistant { display:none; }
+@media(max-width:900px) {
+  body:has([data-network-quiz=true],[data-quiz-menu]) .g-tutor-launch { bottom:calc(var(--g-reader-control-bottom, 16px) + 70px); }
+}
+@media (max-width: 760px) {
+  body:has([data-network-quiz=true]) { overflow:hidden; }
+  body:has([data-network-quiz=true]) .f-mobile-dock,
+  body:has([data-network-quiz=true]) .f-workspace-footer,
+  body:has([data-network-quiz=true]) .f-navigation-wrap { display:none !important; }
+  body [data-network-quiz=true] {
+    position:fixed; inset:0 0 calc(96px + env(safe-area-inset-bottom)); z-index:42;
+    display:block; overflow-y:auto; overscroll-behavior:contain;
+    padding:max(10px, env(safe-area-inset-top)) 14px 12px;
+    background:var(--color-bg);
+    box-shadow:0 100vh 0 100vh var(--color-bg);
+  }
+  body:has([data-network-quiz=true]) .g-tutor-launch {
+    bottom:calc(15px + env(safe-area-inset-bottom)); right:12px;
+  }
+}

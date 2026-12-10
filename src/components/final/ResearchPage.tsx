@@ -1,8 +1,12 @@
+import './final.css';
+import './studio.css';
+import './prime.css';
+import { legacyFonts } from './fonts';
 import Link from 'next/link';
 import { Icon } from './Brand';
 const weekly = [[30, 33], [32, 31], [31, 34]];
 export default function ResearchPage() {
-  return <div className="f-research-page" lang="en" data-no-i18n><div className="f-page-heading"><div><span className="f-section-kicker">Research Methods and Tools · Team YeahGrinders</span><h1>When a study task<br/>starts with the learner.</h1><p>Exploring personally generated tasks within a shared gamified learning experience.</p></div><span className="f-pill"><Icon name="research" size={17}/> Research project</span></div>
+  return <div className={`f-research-page ${legacyFonts}`} lang="en" data-no-i18n><div className="f-page-heading"><div><span className="f-section-kicker">Research Methods and Tools · Team YeahGrinders</span><h1>When a study task<br/>starts with the learner.</h1><p>Exploring personally generated tasks within a shared gamified learning experience.</p></div><span className="f-pill"><Icon name="research" size={17}/> Research project</span></div>
     <nav className="f-research-tabs" aria-label="Research sections"><a href="#question">The question</a><a href="#method">The approach</a><a href="#results">Reported results</a><a href="#limits">What we learned</a></nav>
     <section className="f-research-question" id="question"><span className="f-section-kicker">Our research question</span><h2>How did recorded task completion differ between the two described conditions over three weeks?</h2><p>The broader motivation is to understand personalized tasks within a shared reward structure. The final paper focuses on the outcome the source records can support: student-marked completion. It does not test whether AI improves learning.</p></section>
     <div className="f-research-conditions"><section><span className="f-condition-letter">A</span><h2>A shared starting point</h2><p>General study instructions. The student turns a planning, practice or reflection prompt into a subject-specific activity.</p><div className="f-example"><span>Example task</span><p>Choose a study activity. Write three steps and estimate the time needed for each.</p></div></section><section><span className="f-condition-letter">B</span><h2>A task from your context</h2><p>The described intervention creates an exercise around the student’s stated goal and difficulty, within the same reward structure.</p><div className="f-example"><span>Example from the revised account</span><p>Identify the keys in two small database tables and the field used to join them.</p></div></section></div>

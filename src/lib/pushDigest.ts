@@ -8,6 +8,7 @@
  * уведомление конкретное: «осталось 1 из 3», а не «зайди в приложение».
  */
 
+import { reminderPrefs, reminderQuiet } from "@/lib/yg/reminders";
 import { ordinaryUsers } from "./ordinaryUsers";
 import { prisma } from "@/lib/db";
 import {
@@ -106,7 +107,7 @@ export async function runDigest(now: Date = new Date()) {
     const subs = await prisma.pushSubscription.findMany({
       where: { enabled: true, user: ordinaryUsers, ...(after ? { id: { gt: after } } : {}) },
       orderBy: { id: "asc" },
-      include: { user: { select: { state: { select: { data: true } } } } },
+      include: { user: { select: { state: { select: { data: true } }, ygReminders: true } } },
       take: 25,
     });
 
@@ -116,7 +117,9 @@ export async function runDigest(now: Date = new Date()) {
       const hour = localHour(sub.tzOffset, now);
       const today = localDateKey(sub.tzOffset, now);
 
-      const prefs = prefsOf(sub.user?.state?.data);
+      const yg = reminderPrefs(sub.user?.ygReminders);
+      const prefs = { ...prefsOf(sub.user?.state?.data), ...(sub.user?.ygReminders ? reminderQuiet(yg) : {}) };
+      if (!yg.push) { skipped++; continue; }
       // человек выключил ритм дня или спит — ничего не шлём
       if (!prefs.daily || inQuietHours(hour, prefs.quietFrom, prefs.quietTo)) {
         skipped++;

@@ -1,3 +1,3 @@
-import Deadlines from "@/components/yg/Deadlines";
+import Plan from "@/components/yg/Plan";
 export const metadata = { title: "Дедлайны · YeahGrind" };
-export default function Page() { return <Deadlines />; }
+export default function Page() { return <Plan initial={1} />; }

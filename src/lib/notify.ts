@@ -148,7 +148,7 @@ export async function unsubscribeFromPush(): Promise<void> {
   await fetch("/api/push/subscribe", {
     method: "DELETE",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ endpoint: sub.endpoint }),
+    body: JSON.stringify({ endpoint: sub.endpoint, userId: getUserId() }),
   }).catch(() => {});
   await sub.unsubscribe().catch(() => {});
 }

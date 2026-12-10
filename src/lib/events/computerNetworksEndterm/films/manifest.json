@@ -1,0 +1,335 @@
+[
+  {
+    "partId": "cne-m8",
+    "module": 8,
+    "lecture": 5,
+    "title": "IP: путешествие пакета",
+    "src": "/events/computer-networks-endterm/films/m8.mp4",
+    "poster": "/events/computer-networks-endterm/films/m8.jpg",
+    "captions": "/events/computer-networks-endterm/films/m8.vtt",
+    "transcript": "/events/computer-networks-endterm/films/m8.txt",
+    "duration": 288.954021,
+    "chapters": [
+      {
+        "title": "Как запрос находит сервер?",
+        "start": 0
+      },
+      {
+        "title": "Данные получают оболочки",
+        "start": 25.652
+      },
+      {
+        "title": "Три обещания, которых IP не даёт",
+        "start": 57.667
+      },
+      {
+        "title": "IPv4 и IPv6: читаем заголовок",
+        "start": 92.979
+      },
+      {
+        "title": "MTU — размер, а не скорость",
+        "start": 140.783
+      },
+      {
+        "title": "Сосед или другая сеть?",
+        "start": 178.556
+      },
+      {
+        "title": "Побеждает самый точный маршрут",
+        "start": 229.556
+      }
+    ]
+  },
+  {
+    "partId": "cne-m9",
+    "module": 9,
+    "lecture": 5,
+    "title": "ARP и ND: найти соседа",
+    "src": "/events/computer-networks-endterm/films/m9.mp4",
+    "poster": "/events/computer-networks-endterm/films/m9.jpg",
+    "captions": "/events/computer-networks-endterm/films/m9.vtt",
+    "transcript": "/events/computer-networks-endterm/films/m9.txt",
+    "duration": 156.194011,
+    "chapters": [
+      {
+        "title": "IP известен. Но где MAC?",
+        "start": 0
+      },
+      {
+        "title": "ARP: запрос всем, ответ одному",
+        "start": 28.253
+      },
+      {
+        "title": "Две таблицы — две разные задачи",
+        "start": 56.181
+      },
+      {
+        "title": "Проверяем кэш и замечаем подмену",
+        "start": 88.389
+      },
+      {
+        "title": "IPv6: Neighbor Discovery",
+        "start": 120.171
+      }
+    ]
+  },
+  {
+    "partId": "cne-m10",
+    "module": 10,
+    "lecture": 5,
+    "title": "Cisco IOS: настройка с проверкой",
+    "src": "/events/computer-networks-endterm/films/m10.mp4",
+    "poster": "/events/computer-networks-endterm/films/m10.jpg",
+    "captions": "/events/computer-networks-endterm/films/m10.vtt",
+    "transcript": "/events/computer-networks-endterm/films/m10.txt",
+    "duration": 254.634444,
+    "chapters": [
+      {
+        "title": "Режим определяет доступные команды",
+        "start": 0
+      },
+      {
+        "title": "Сохранить — отдельное действие",
+        "start": 40.513
+      },
+      {
+        "title": "Базовая защита и консоль",
+        "start": 71.785
+      },
+      {
+        "title": "Настраиваем интерфейс",
+        "start": 108.815
+      },
+      {
+        "title": "SSH: собираем все условия",
+        "start": 161.124
+      },
+      {
+        "title": "Проверяем результат, а не только команды",
+        "start": 209.082
+      }
+    ]
+  },
+  {
+    "partId": "cne-m11",
+    "module": 11,
+    "lecture": 6,
+    "title": "IPv4: подсети без угадывания",
+    "src": "/events/computer-networks-endterm/films/m11.mp4",
+    "poster": "/events/computer-networks-endterm/films/m11.jpg",
+    "captions": "/events/computer-networks-endterm/films/m11.vtt",
+    "transcript": "/events/computer-networks-endterm/films/m11.txt",
+    "duration": 270.121633,
+    "chapters": [
+      {
+        "title": "32 бита: сеть и хост",
+        "start": 0
+      },
+      {
+        "title": "Шпаргалка размеров блоков",
+        "start": 43.16
+      },
+      {
+        "title": "Пример: 192.168.10.77/28",
+        "start": 81.868
+      },
+      {
+        "title": "Пример /22: меняется третий октет",
+        "start": 138.264
+      },
+      {
+        "title": "Пять сетей и VLSM",
+        "start": 176.889
+      },
+      {
+        "title": "Специальные диапазоны",
+        "start": 221.597
+      }
+    ]
+  },
+  {
+    "partId": "cne-m12",
+    "module": 12,
+    "lecture": 7,
+    "title": "IPv6: адреса и автоконфигурация",
+    "src": "/events/computer-networks-endterm/films/m12.mp4",
+    "poster": "/events/computer-networks-endterm/films/m12.jpg",
+    "captions": "/events/computer-networks-endterm/films/m12.vtt",
+    "transcript": "/events/computer-networks-endterm/films/m12.txt",
+    "duration": 180.492025,
+    "chapters": [
+      {
+        "title": "128 бит без лишних нулей",
+        "start": 0
+      },
+      {
+        "title": "Адрес определяет область действия",
+        "start": 35
+      },
+      {
+        "title": "Anycast и граница /64",
+        "start": 76.833
+      },
+      {
+        "title": "Кто выдаёт адрес, а кто шлюз?",
+        "start": 107.594
+      },
+      {
+        "title": "Interface ID и совместная работа",
+        "start": 144.469
+      }
+    ]
+  },
+  {
+    "partId": "cne-m13",
+    "module": 13,
+    "lecture": 7,
+    "title": "ICMP: диагностика по шагам",
+    "src": "/events/computer-networks-endterm/films/m13.mp4",
+    "poster": "/events/computer-networks-endterm/films/m13.jpg",
+    "captions": "/events/computer-networks-endterm/films/m13.vtt",
+    "transcript": "/events/computer-networks-endterm/films/m13.txt",
+    "duration": 138.907528,
+    "chapters": [
+      {
+        "title": "Ping задаёт конкретный вопрос",
+        "start": 0
+      },
+      {
+        "title": "Traceroute открывает путь",
+        "start": 30.083
+      },
+      {
+        "title": "Звёздочка — ещё не поломка",
+        "start": 56.85
+      },
+      {
+        "title": "Идём от своего ПК к сервису",
+        "start": 81.759
+      },
+      {
+        "title": "Код читается вместе с типом",
+        "start": 113.092
+      }
+    ]
+  },
+  {
+    "partId": "cne-m14",
+    "module": 14,
+    "lecture": 8,
+    "title": "TCP и UDP: доставка приложению",
+    "src": "/events/computer-networks-endterm/films/m14.mp4",
+    "poster": "/events/computer-networks-endterm/films/m14.jpg",
+    "captions": "/events/computer-networks-endterm/films/m14.vtt",
+    "transcript": "/events/computer-networks-endterm/films/m14.txt",
+    "duration": 209.200033,
+    "chapters": [
+      {
+        "title": "IP находит устройство, порт — приложение",
+        "start": 0
+      },
+      {
+        "title": "TCP и UDP: разные обязанности",
+        "start": 39.5
+      },
+      {
+        "title": "Три диапазона портов",
+        "start": 77.833
+      },
+      {
+        "title": "TCP handshake: договориться о начале",
+        "start": 114.213
+      },
+      {
+        "title": "ACK — следующий ожидаемый байт",
+        "start": 142.512
+      },
+      {
+        "title": "Окно получателя и перегрузка сети",
+        "start": 175.177
+      }
+    ]
+  },
+  {
+    "partId": "cne-m15",
+    "module": 15,
+    "lecture": 9,
+    "title": "Приложения: от DNS до почты",
+    "src": "/events/computer-networks-endterm/films/m15.mp4",
+    "poster": "/events/computer-networks-endterm/films/m15.jpg",
+    "captions": "/events/computer-networks-endterm/films/m15.vtt",
+    "transcript": "/events/computer-networks-endterm/films/m15.txt",
+    "duration": 257.41576,
+    "chapters": [
+      {
+        "title": "Три слоя OSI в одном TCP/IP",
+        "start": 0
+      },
+      {
+        "title": "DNS: имя превращается в запись",
+        "start": 32.875
+      },
+      {
+        "title": "DHCP: четыре шага DORA",
+        "start": 68.333
+      },
+      {
+        "title": "HTTP: действия над ресурсом",
+        "start": 106.458
+      },
+      {
+        "title": "Почта: отправить и получить — разное",
+        "start": 142.833
+      },
+      {
+        "title": "Файлы, управление и порты",
+        "start": 174.833
+      },
+      {
+        "title": "Клиент — тот, кто инициирует запрос",
+        "start": 220.594
+      }
+    ]
+  },
+  {
+    "partId": "cne-m16",
+    "module": 16,
+    "lecture": 10,
+    "title": "Безопасность: угроза и защита",
+    "src": "/events/computer-networks-endterm/films/m16.mp4",
+    "poster": "/events/computer-networks-endterm/films/m16.jpg",
+    "captions": "/events/computer-networks-endterm/films/m16.vtt",
+    "transcript": "/events/computer-networks-endterm/films/m16.txt",
+    "duration": 226.709478,
+    "chapters": [
+      {
+        "title": "Угроза, слабое место и способ атаки",
+        "start": 0
+      },
+      {
+        "title": "Определи категорию по сценарию",
+        "start": 32.875
+      },
+      {
+        "title": "Вредоносное ПО: различия",
+        "start": 69.958
+      },
+      {
+        "title": "Защита работает слоями",
+        "start": 99.511
+      },
+      {
+        "title": "AAA: три разных вопроса",
+        "start": 133.94
+      },
+      {
+        "title": "IOS: числа, которые нельзя перепутать",
+        "start": 159.499
+      },
+      {
+        "title": "Сеть ломается не только от атак",
+        "start": 193.928
+      }
+    ]
+  }
+]

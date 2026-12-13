@@ -4,6 +4,7 @@ import { useCopy } from "@/i18n/useCopy";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useYgStore } from "@/store/useYgStore";
+import { useAccountElective } from "./electiveSync";
 import { COURSES, type ElectiveKey } from "@/lib/yg/data";
 import { dayBlocks, holidayOn, isLms, isTeams, kindEn, roomText, slotsFor, type Block } from "@/lib/yg/schedule";
 import { DAYS_FULL, MON, addDays, clock, fmt, fmtLong, minutesOf, weekday } from "@/lib/yg/time";
@@ -45,7 +46,7 @@ function nextPair(now: Date, elective: ElectiveKey | null, holPref: boolean): Ne
 
 export function NextClassCard() {
   const ygT = useCopy();
-  const elective = useYgStore((s) => s.elective);
+  const elective = useAccountElective();
   const holPref = useYgStore((s) => s.prefs.hol);
   const [now, setNow] = useState(() => new Date());
   useEffect(() => {

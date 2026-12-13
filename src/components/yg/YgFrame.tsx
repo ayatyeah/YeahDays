@@ -37,11 +37,9 @@ export default function YgFrame({ children, requireElective = true }: { children
   const router = useRouter();
   const path = usePathname();
   const ygHydrated = useYgHydrated();
-  const electiveSynced = useElectiveSync();
-  const ygReady = ygHydrated && (!requireElective || electiveSynced);
+  const { needsSelection } = useElectiveSync();
   const userReady = useHydrated();
   const accent = useYgStore((s) => s.accent);
-  const elective = useYgStore((s) => s.elective);
   const motion = useYgStore((s) => s.prefs.motion);
   // Лёгкий режим для слабых телефонов: без размытий под стеклом, фоновых анимаций и тяжёлых теней.
   useEffect(() => {
@@ -74,7 +72,7 @@ export default function YgFrame({ children, requireElective = true }: { children
   }, []);
 
   // Первый вход: сначала элективы.
-  useEffect(() => { if (requireElective && ygReady && !elective) router.replace("/onboarding?callbackUrl=" + encodeURIComponent(path + window.location.search)); }, [requireElective, ygReady, elective, router, path]);
+  useEffect(() => { if (requireElective && needsSelection) router.replace("/onboarding?callbackUrl=" + encodeURIComponent(path + window.location.search)); }, [requireElective, needsSelection, router, path]);
 
   const [toastS, setToastS] = useState<{ t: string; n: number } | null>(null);
   const toastN = useRef(0);
@@ -90,7 +88,6 @@ export default function YgFrame({ children, requireElective = true }: { children
   const [sheet, setSheet] = useState<[number, number] | null>(null);
   const [ctxMenu, setCtxMenu] = useState<{ key: string; y: number } | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [refreshing, setRefreshing] = useState(false);
   const openClass = useCallback((d: number, s: number) => { setSheet([d, s]); setMenuOpen(false); }, []);
   useEffect(() => { setSheet(null); setCtxMenu(null); setMenuOpen(false); }, [path]);
 
@@ -99,18 +96,15 @@ export default function YgFrame({ children, requireElective = true }: { children
   const back = useRef<(() => void) | null>(null);
 
   const ctx = useMemo<YgCtx>(() => ({
-    isMob: !!isMob, now, loading: !userReady || refreshing, toast, go, openClass, zones, dlAct, back,
-  }), [isMob, now, userReady, refreshing, toast, go, openClass]);
+    isMob: !!isMob, now, loading: !userReady, toast, go, openClass, zones, dlAct, back,
+  }), [isMob, now, userReady, toast, go, openClass]);
 
   const refresh = useCallback(async () => {
-    setRefreshing(true);
-    const t0 = Date.now();
-    try { await fetch("/api/account/lms", { method: "POST" }); } catch { /* календарь не подключён или нет сети */ }
+    try { await fetch("/api/account/lms", { method: "POST", signal: AbortSignal.timeout(8000) }); } catch { /* календарь не подключён или нет сети */ }
     try { await useSyncStatus.getState().syncNow?.(); } catch { /* повторит сам */ }
-    setTimeout(() => setRefreshing(false), Math.max(0, 900 - (Date.now() - t0)));
   }, []);
 
-  if (!ygReady || isMob === null || (requireElective && !elective)) return <div className="yg" role="status" aria-live="polite" style={{ minHeight: "100vh", background: "var(--yg-app-bg, #0B0B0D)", padding: 32 }}>{ygT("Загружаем расписание…")}</div>;
+  if (!ygHydrated || isMob === null) return <div className="yg" role="status" aria-live="polite" style={{ minHeight: "100vh", background: "var(--yg-app-bg, #0B0B0D)", padding: 32 }}>{ygT("Загружаем расписание…")}</div>;
 
   return (
     <YgContext.Provider value={ctx}>
@@ -446,7 +440,10 @@ function Mobile({ path, calm, pendingAnim, sheet, setSheet, ctxMenu, setCtxMenu,
       }
     };
     const pd0 = (e: PointerEvent) => {
-      if (e.pointerType === "mouse" && e.button !== 0) return;
+      if (!e.isPrimary || (e.pointerType === "mouse" && e.button !== 0)) return;
+      suppress = 0;
+      clearTimeout(g?.lp);
+      g?.card?.classList.remove("lp");
       const r = el.getBoundingClientRect();
       const t = e.target as HTMLElement;
       const card = t.closest<HTMLElement>("[data-lp]");
@@ -536,8 +533,10 @@ function Mobile({ path, calm, pendingAnim, sheet, setSheet, ctxMenu, setCtxMenu,
       if (!cancel && !out && i !== tabRef.current) navGo.current[i]?.();
     };
     const nd = (e: PointerEvent) => {
+      if (!e.isPrimary || (e.pointerType === "mouse" && e.button !== 0)) return;
+      end(true);
+      navSuppress = 0;
       if ((e.target as Element).closest(".ym-ai-launch")) return;
-      if (e.pointerType === "mouse" && e.button !== 0) return;
       s = { id: e.pointerId, x0: e.clientX, y0: e.clientY, x: e.clientX, i: -1, on: false, out: false };
       s.t = window.setTimeout(() => { if (s && !s.on) start(); }, 260);
     };

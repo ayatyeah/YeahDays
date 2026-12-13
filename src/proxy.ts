@@ -1,4 +1,4 @@
-import { NextResponse } from 'next/server';
+import { NextResponse, type NextRequest } from 'next/server';
 import { auth } from '@/auth';
 import { needsLogin } from '@/lib/publicPaths';
 import { APP_MODE_COOKIE } from '@/lib/appMode';
@@ -11,16 +11,22 @@ import { allowedMutationOrigin } from '@/lib/requestSecurity';
  * раньше их встречало «С возвращением. Рады видеть снова».
  */
 const door=(req:{cookies:{has:(name:string)=>boolean}})=>req.cookies.has(APP_MODE_COOKIE)?'/login':'/register';
-export default auth(req=>{
-  const path=req.nextUrl.pathname;
+const protectPage = auth(req => {
+  if (req.auth) return;
+  const to = new URL(door(req), req.nextUrl.origin);
+  to.searchParams.set('callbackUrl', req.nextUrl.pathname + req.nextUrl.search);
+  return NextResponse.redirect(to);
+});
+
+export default function proxy(req: NextRequest) {
+  const path = req.nextUrl.pathname;
   // OAuth callback form posts are checked by Auth.js state/PKCE validation.
   if(path.startsWith('/api/') && !path.startsWith('/api/auth/callback/') && !allowedMutationOrigin(req)) return NextResponse.json({error:'invalid_origin'},{status:403,headers:{'Cache-Control':'private, no-store'}});
   // API routes keep their own authentication and authorization checks.
   if(path.startsWith('/api/'))return;
   // The RMT version picker was removed: old links open the main page.
   if(path==='/versions')return NextResponse.redirect(new URL('/',req.nextUrl.origin));
-  if(path.startsWith('/admin'))return;
-  if(req.auth||!needsLogin(path))return;
-  const to=new URL(door(req),req.nextUrl.origin);to.searchParams.set('callbackUrl',path+req.nextUrl.search);return NextResponse.redirect(to);
-});
+  if (!needsLogin(path)) return;
+  return protectPage(req, { params: Promise.resolve({}) });
+}
 export const config={matcher:['/api/:path*','/((?!api|_next/static|_next/image|.*\\..*).*)']};

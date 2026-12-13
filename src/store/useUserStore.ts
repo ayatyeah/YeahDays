@@ -1289,16 +1289,10 @@ export function useBestStreak(): number {
   return useMemo(() => selectBestStreak(plan, frozen, todos), [plan, frozen, todos]);
 }
 
-/** Надёжное определение конца гидратации из localStorage. */
+/** Локальное состояние читается синхронно. При ошибке хранилища остаются значения по умолчанию. */
 export function useHydrated() {
   const [hydrated, setHydrated] = useState(false);
-  useEffect(() => {
-    if (useUserStore.persist.hasHydrated()) setHydrated(true);
-    const unsub = useUserStore.persist.onFinishHydration(() =>
-      setHydrated(true),
-    );
-    return unsub;
-  }, []);
+  useEffect(() => { setHydrated(true); }, []);
   return hydrated;
 }
 

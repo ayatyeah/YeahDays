@@ -14,6 +14,7 @@ const BUILD_ID =
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   output: "standalone",
+  deploymentId: process.env.NODE_ENV === "production" ? BUILD_ID : undefined,
   // Keep hot responses in a small LRU; the disk cache remains available.
   cacheMaxMemorySize: 8 * 1024 * 1024,
 

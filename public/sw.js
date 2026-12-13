@@ -14,29 +14,7 @@ const STATIC = "yg-static-lecture-v2";
 /** Картинки и иконки — тоже переживают деплой. */
 const MEDIA = "yg-media-lecture-v2";
 
-const PRECACHE = [
-  "/app",
-  "/today",
-  "/schedule",
-  "/deadlines",
-  "/courses",
-  "/workspace",
-  "/profile",
-  "/logo-yg-original-blue-tight.png",
-  "/favicon-yg2.png",
-  "/icon-192-yg2.png",
-  "/calendar",
-  "/progress",
-  "/account",
-  "/settings",
-  "/learn",
-  "/events",
-  "/offline",
-  "/manifest.webmanifest",
-  "/characters/slim.webp",
-  "/characters/fit.webp",
-  "/characters/jacked.webp",
-];
+const PRECACHE = ["/schedule", "/deadlines", "/courses", "/workspace", "/profile"];
 
 /** Сколько записей держим в рантайм-кэшах, чтобы не съесть квоту устройства. */
 const LIMITS = { [STATIC]: 160, [MEDIA]: 80 };
@@ -136,15 +114,15 @@ async function trim(cacheName) {
   await Promise.all(keys.slice(0, keys.length - limit).map((k) => cache.delete(k)));
 }
 
-async function cacheFirst(request, cacheName) {
-  const cache = await caches.open(cacheName);
-  const hit = await cache.match(request);
+async function cacheFirst(event, cacheName) {
+  const { request } = event;
+  const cache = await caches.open(cacheName).catch(() => null);
+  const hit = await cache?.match(request).catch(() => null);
   if (hit) return hit;
   const res = await fetch(request);
   // переадресация (например, на вход) — не тот файл, который просили; не кэшируем
-  if (res.ok && res.type === "basic" && !res.redirected) {
-    await cache.put(request, res.clone());
-    trim(cacheName);
+  if (cache && res.ok && res.type === "basic" && !res.redirected) {
+    event.waitUntil(cache.put(request, res.clone()).then(() => trim(cacheName)).catch(() => {}));
   }
   return res;
 }
@@ -163,78 +141,34 @@ async function staleWhileRevalidate(request, cacheName) {
   return hit || network;
 }
 
-/**
- * Разделы-оболочки. Их HTML статичный и одинаковый у всех: данные
- * аккаунта приходят уже в браузере. Поэтому копию из кэша отдаём сразу,
- * а не после сети — иначе на каждом запуске PWA человек секунды смотрит
- * на белый экран, пока телефон заново поднимает соединение с сервером.
- * Вход проверяет SessionGuard в браузере: копия из кэша сервер минует.
- */
+/** Статические оболочки разделов, которые можно открыть при сбое сети. */
 const INSTANT = new Set(["/schedule", "/deadlines", "/courses", "/profile", "/workspace", "/app", "/today", "/calendar", "/progress", "/account", "/settings", "/learn", "/events", "/community", "/challenge30", "/chat"]);
-/** Страницы ивентов тоже статичные (контент приходит отдельным чанком), их оболочку — сразу из кэша. */
-// Пока сервер выбирал версию (обычная или для исследования), отдавать
-// оболочку из кэша было нельзя — могла открыться чужая версия, и мгновенный
-// запуск выключили. Выбора больше нет (layout всегда mode="normal"), и
-// запуск с ярлыка снова не ждёт сеть.
 const isInstant = (path) => INSTANT.has(path) || /^\/events\/[a-z0-9-]+$/.test(path);
 
-/** Обновить копию раздела в фоне — к следующему запуску она будет свежей. */
-async function refresh(event, cache, path) {
-  try {
-    // Safari не отдаёт preload, если на навигацию уже ответили кэшем: промис
-    // висит вечно. Ждём его недолго, дальше — обычный запрос.
-    const preload = await Promise.race([
-      event.preloadResponse,
-      new Promise((resolve) => setTimeout(resolve, 2000)),
-    ]);
-    const res = preload || (await fetch(event.request.url, { cache: "no-store" }));
-    // переадресация на вход (кончилась сессия) сюда не попадает: у неё
-    // redirected, а без следования за ней — ok false
-    if (res && res.ok && !res.redirected) await cache.put(path, res);
-  } catch {
-    /* нет сети — останется прежняя копия */
-  }
-}
-
-/**
- * Навигация: оболочка — из кэша сразу; остальное — сеть с ограничением по
- * времени → кэш → офлайн-страница.
- *
- * Таймаут принципиален. Без него в метро или при «есть сеть, но нет
- * интернета» приложение висит белым экраном до тайм-аута ОС, хотя рабочая
- * копия лежит в кэше в паре миллисекунд.
- */
+/** Актуальный HTML с сервера; сохранённая оболочка используется при сбое сети. */
 async function navigate(event) {
   const cache = await caches.open(SHELL);
-  const path = new URL(event.request.url).pathname;
-
-  if (isInstant(path)) {
-    const cached = await cache.match(path);
-    if (cached && !cached.redirected) {
-      event.waitUntil(refresh(event, cache, path));
-      return cached;
-    }
-  }
+  const { request } = event;
+  const canCache = isInstant(new URL(request.url).pathname);
+  let timer;
 
   try {
-    // preload тоже под таймаутом: раньше его ждали сколько угодно
     const fresh = await Promise.race([
-      (async () => (await event.preloadResponse) || fetch(event.request))(),
-      new Promise((_, reject) =>
-        setTimeout(() => reject(new Error("slow-network")), 3500),
-      ),
+      (async () => (await event.preloadResponse) || fetch(request))(),
+      new Promise((_, reject) => {
+        timer = setTimeout(() => reject(new Error("slow-network")), 5000);
+      }),
     ]);
-    if (fresh && fresh.ok && !fresh.redirected && isInstant(path)) {
-      cache.put(event.request, fresh.clone()).catch(() => {});
+    if (fresh.ok && !fresh.redirected && canCache) {
+      event.waitUntil(cache.put(request, fresh.clone()).catch(() => {}));
     }
     return fresh;
   } catch {
-    const cached =
-      (await cache.match(event.request)) ||
-      (await cache.match(new URL(event.request.url).pathname));
-    // Ответ «после редиректа» браузер для перехода по ссылке не примет — такой мог остаться от прежней версии воркера.
-    const usable = cached && !cached.redirected ? cached : null;
-    return usable || (await cache.match("/offline")) || Response.error();
+    const cached = canCache ? await cache.match(request) : null;
+    if (cached && !cached.redirected) return cached;
+    return (await cache.match("/offline")) || Response.error();
+  } finally {
+    clearTimeout(timer);
   }
 }
 
@@ -279,14 +213,14 @@ self.addEventListener("fetch", (event) => {
 
   // Сборочные ассеты неизменяемы по контракту Next — только кэш.
   if (url.pathname.startsWith("/_next/static/")) {
-    event.respondWith(cacheFirst(request, STATIC));
+    event.respondWith(cacheFirst(event, STATIC));
     return;
   }
 
   // Содержимое ивента (app/events-data): в адресе id сборки, файл неизменен —
   // берём из кэша этой сборки без перепроверки, сеть только в первый раз.
   if (url.pathname.startsWith("/events-data/")) {
-    event.respondWith(cacheFirst(request, SHELL));
+    event.respondWith(cacheFirst(event, SHELL));
     return;
   }
 

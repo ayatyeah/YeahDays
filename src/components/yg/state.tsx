@@ -3,6 +3,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef } from "react";
 import { useUserStore } from "@/store/useUserStore";
 import { useYgStore } from "@/store/useYgStore";
+import { useAccountElective } from "./electiveSync";
 import { toDeadlines, type Deadline } from "@/lib/yg/deadlines";
 import { dayBlocks, holidayOn, slotsFor, weekMonday, type Block } from "@/lib/yg/schedule";
 import type { Holiday } from "@/lib/yg/data";
@@ -20,7 +21,7 @@ export interface Zone {
 export interface YgCtx {
   isMob: boolean;
   now: Date;
-  /** скелетон: данные аккаунта ещё не пришли или идёт обновление */
+  /** Скелетон, пока браузер читает локальные данные. */
   loading: boolean;
   toast: (text: string) => void;
   go: (href: string, anim?: Anim) => void;
@@ -68,7 +69,7 @@ export interface Week {
 
 export function useWeek(): Week {
   const { now } = useYg();
-  const elective = useYgStore((s) => s.elective);
+  const elective = useAccountElective();
   const hol = useYgStore((s) => s.prefs.hol);
   const dayKey = now.toDateString();
   const nowMin = minutesOf(now);

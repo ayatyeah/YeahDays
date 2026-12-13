@@ -175,10 +175,13 @@ export default function EntryStage({ children }: { children: React.ReactNode }) 
 
   const warp = useCallback((then: () => void) => {
     spaceRef.current?.fly(APP, 1700, true);
-    window.setTimeout(() => spaceRef.current?.dim(0), 700);
     setSt((p) => ({ ...p, dir: "fwd", phase: "out" }));
     clearTimeout(timer.current);
-    timer.current = window.setTimeout(then, reducedMotion() ? 0 : 1300);
+    timer.current = window.setTimeout(() => {
+      // Keep the previous screen usable until navigation commits or if it fails.
+      setSt((p) => ({ ...p, dir: "init", phase: "in" }));
+      then();
+    }, reducedMotion() ? 0 : OUT_MS);
   }, []);
 
   const handoff = useCallback(() => {

@@ -3,6 +3,7 @@ import { useCopy } from "@/i18n/useCopy";
 
 import CourseLink from "@/app/events/courses/kt-m094/CourseLink";
 import { useYgStore } from "@/store/useYgStore";
+import { useAccountElective } from "./electiveSync";
 import { COURSES, SCHEDULE_ORDER, type CourseKey } from "@/lib/yg/data";
 import { plural } from "@/lib/yg/time";
 import { Icon } from "./Icon";
@@ -11,9 +12,10 @@ import { useBack, useDeadlines, useYg } from "./state";
 function useCourses() {
   const ygT = useCopy();
   const { list } = useDeadlines();
-  const elective = useYgStore((s) => s.elective) ?? "te";
+  const elective = useAccountElective();
   const order = useYgStore((s) => s.prefs.order);
-  const keys: CourseKey[] = [...SCHEDULE_ORDER, elective];
+  const keys: CourseKey[] = [...SCHEDULE_ORDER];
+  if (elective) keys.push(elective);
   if (order === "abc") keys.sort((a, b) => COURSES[a].name.localeCompare(COURSES[b].name));
   return keys.map((ck) => {
     const C = COURSES[ck];

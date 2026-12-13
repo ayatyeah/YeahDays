@@ -26,7 +26,7 @@ export default function Onboarding() {
   const step = Number(params.get("step")) || 0;
   const initial: Station = step >= 2 ? "ob3" : step === 1 ? "ob2" : "ob1";
   const e = useEntryPage(initial);
-  const ready = useElectiveSync();
+  const { ready } = useElectiveSync();
   const station = e.station ?? initial;
   if (!ready) return null;
   if (station === "ob2") return <Electives key="ob2" />;

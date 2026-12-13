@@ -5,7 +5,7 @@ on:
     branches: [main]
 jobs:
   quality:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     services:
       postgres:
@@ -35,7 +35,11 @@ jobs:
       - run: npx vitest run src/lib/userState.db.test.ts
         env:
           SYNC_DB_TEST: "1"
-      - run: npm run db:restore-check
+      - name: Rehearse restore with PostgreSQL 16 tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-client-16
+          PATH="/usr/lib/postgresql/16/bin:$PATH" npm run db:restore-check
       - run: npx playwright install --with-deps chromium
       - name: Browser checks for study workflow, privacy, quizzes, and responsive design
         env:
@@ -53,6 +57,8 @@ jobs:
             if curl --fail --silent http://localhost:3100/api/auth/csrf > /dev/null; then break; fi
             sleep 1
           done
+          node e2e/workspace-responsiveness.mjs
+          node e2e/sw-oauth.cjs
           node scripts/check-redesign.mjs
           node scripts/check-prime.mjs
           node e2e/run.mjs "Надёжность: диагностика"

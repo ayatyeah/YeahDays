@@ -85,12 +85,9 @@ export const useYgStore = create<YgState>()(
   ),
 );
 
-/** true, когда настройки уже прочитаны из localStorage (до этого — значения по умолчанию). */
+/** Используем прочитанные синхронно настройки или значения по умолчанию после монтирования. */
 export function useYgHydrated(): boolean {
   const [ok, setOk] = useState(false);
-  useEffect(() => {
-    if (useYgStore.persist.hasHydrated()) setOk(true);
-    return useYgStore.persist.onFinishHydration(() => setOk(true));
-  }, []);
+  useEffect(() => { setOk(true); }, []);
   return ok;
 }

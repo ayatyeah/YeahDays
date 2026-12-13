@@ -3,12 +3,12 @@
 import { useState } from "react";
 import { renderWallpaper, saveWallpaper, type WallDevice, type WallTheme } from "@/lib/yg/wallpaper";
 import { haptic } from "@/lib/haptics";
-import { useYgStore } from "@/store/useYgStore";
+import { useAccountElective } from "./electiveSync";
 import { useYg } from "./state";
 
 /** «Обои с расписанием»: тёмные или светлые, сразу в «Сохранить изображение» на телефоне. */
 export default function WallpaperButtons() {
-  const elective = useYgStore((s) => s.elective);
+  const elective = useAccountElective();
   const { toast } = useYg();
   const { isMob } = useYg();
   const [device, setDevice] = useState<WallDevice>(isMob ? "phone" : "desktop");

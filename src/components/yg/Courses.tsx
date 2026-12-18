@@ -1,5 +1,6 @@
 "use client";
 import { useCopy } from "@/i18n/useCopy";
+import type { ReactNode } from "react";
 
 import CourseLink from "@/app/events/courses/kt-m094/CourseLink";
 import { useYgStore } from "@/store/useYgStore";
@@ -14,8 +15,8 @@ function useCourses() {
   const { list } = useDeadlines();
   const elective = useAccountElective();
   const order = useYgStore((s) => s.prefs.order);
-  const keys: CourseKey[] = [...SCHEDULE_ORDER];
-  if (elective) keys.push(elective);
+  const keys: CourseKey[] = [...SCHEDULE_ORDER, "ent"];
+  if (elective === "te") keys.push(elective);
   if (order === "abc") keys.sort((a, b) => COURSES[a].name.localeCompare(COURSES[b].name));
   return keys.map((ck) => {
     const C = COURSES[ck];
@@ -46,13 +47,12 @@ export function Courses() {
   </div>;
 }
 
-/** Страница курса. Материалов пока нет — спокойная заглушка до подключения конспектов и тестов. */
-export function CourseView({ id }: { id: CourseKey }) {
+export function CourseView({ id, children }: { id: CourseKey; children?: ReactNode }) {
   const ygT = useCopy();
   const { isMob, go } = useYg();
   useBack(() => go("/courses", "pop"));
   const C = COURSES[id];
-  const empty = (
+  const content = children ?? (
     <div className="yg-soon" style={{ ["--c" as string]: C.color }}>
       <div className="yg-soon-art" aria-hidden="true">
         <span className="yg-soon-sheet s3" /><span className="yg-soon-sheet s2" />
@@ -65,7 +65,7 @@ export function CourseView({ id }: { id: CourseKey }) {
   if (isMob) return <>
     <button className="ym-back" onClick={() => go("/courses", "pop")}><Icon name="caret-left" />{ygT("Курсы")}</button>
     <header className="ym-hd ym-hd-c"><span className="ym-code" style={{ ["--c" as string]: C.color }}>{C.code}</span><div><h1>{C.name}</h1><p>{C.teachers}</p></div></header>
-    {empty}
+    {content}
   </>;
   return <>
     <button className="yg-crs-back" onClick={() => go("/courses")}><Icon name="caret-left" />{ygT("Курсы")}</button>
@@ -73,6 +73,6 @@ export function CourseView({ id }: { id: CourseKey }) {
       <span className="yg-crs-code big" style={{ ["--c" as string]: C.color, background: `color-mix(in srgb, ${C.color} 14%, transparent)` }}>{C.code}</span>
       <div><h1>{C.name}</h1><p>{C.teachers}</p></div>
     </header>
-    {empty}
+    {content}
   </>;
 }

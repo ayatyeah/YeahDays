@@ -3,6 +3,7 @@
 /** Страница курса с материалами: прогресс, «Продолжить», инструменты, список лекций. */
 
 import type { CourseKey } from "@/lib/yg/data";
+import type { ReactNode } from "react";
 import { useStudyStore } from "@/store/useStudyStore";
 import { plural } from "@/lib/yg/time";
 import { spotMove } from "../fx";
@@ -10,7 +11,7 @@ import { Icon } from "../Icon";
 import { useYg } from "../state";
 import { BackBtn, lectureKey, qWord, useCourse } from "./common";
 
-export default function CourseHome({ id }: { id: CourseKey }) {
+export default function CourseHome({ id, children }: { id: CourseKey; children?: ReactNode }) {
   const { go } = useYg();
   const { m, C } = useCourse(id);
   const read = useStudyStore((s) => s.read);
@@ -69,6 +70,7 @@ export default function CourseHome({ id }: { id: CourseKey }) {
           </li>
         ))}
       </ol>
+      {children}
     </div>
   );
 }

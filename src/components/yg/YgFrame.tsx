@@ -206,7 +206,7 @@ function useSheetData(at: [number, number]) {
   const [room, building] = b.room.split(" · ");
   return {
     name: C.name, abbr: C.code, color: C.color, tint: `color-mix(in srgb, ${C.color} 14%, transparent)`, kind: kindEn(b.kind),
-    time: clock(b.s) + "–" + clock(b.e), when: `${DAYS_FULL[d]}, ${date.getDate()} ${MON[date.getMonth()]} · ${pairs(b.n)}`,
+    time: clock(b.s) + "–" + clock(b.e), when: `${DAYS_FULL[d % 7]}, ${date.getDate()} ${MON[date.getMonth()]} · ${pairs(b.n)}`,
     room: isTeams(b.room) ? "Microsoft Teams" : isLms(b.room) ? "learn.astanait.edu.kz/" : room,
     roomSub: isTeams(b.room) ? ygT("Онлайн, вживую: пропускать нельзя") : isLms(b.room) ? ygT("Онлайн-курс, в своём темпе") : building ? ygT("Корпус ") + (buildingOf(b.room)?.label ?? building) : "",
     route: buildingOf(b.room),
@@ -235,7 +235,7 @@ function SheetBody({ sh }: { sh: NonNullable<ReturnType<typeof useSheetData>> })
     <div className="yg-rows">
       <div className="yg-row"><Icon name="clock" /><span>{sh.time}<small>{sh.when}</small></span></div>
       <div className="yg-row"><Icon name="map-pin" /><span>{sh.room}{sh.roomSub && <small>{sh.roomSub}</small>}</span></div>
-      {sh.route && <a className="yg-route" href={routeUrl(sh.route)} target="_blank" rel="noopener noreferrer"><Icon name="map-pin" />{ygT("Маршрут в 2ГИС ·")}{sh.route.label}<Icon name="arrow-right" /></a>}
+      {sh.route && <a className="yg-route" href={routeUrl(sh.route)} target="_blank" rel="noopener noreferrer"><Icon name="map-pin" /><span>{ygT("Маршрут в 2ГИС ·")} {sh.route.label}</span><Icon name="arrow-right" /></a>}
       <div className="yg-row"><Icon name="chalkboard-teacher" /><span>{sh.teacher}<small>{sh.teacherSub}</small></span></div>
     </div>
     {sh.dls.length > 0 && <><h3>{ygT("Дедлайны по предмету")}</h3>{sh.dls.map((x) => <div className="yg-sdl" key={x.id}><span>{x.title}</span><span>{x.when}</span></div>)}</>}
@@ -251,8 +251,8 @@ function ClassSheet({ at, onClose }: { at: [number, number]; onClose: () => void
     <div className="yg-scrim" onClick={onClose} />
     <aside className="yg-sheet" role="dialog" aria-label={sh.name}>
       <div className="yg-sheet-top">
-        <span className="yg-tag" style={{ color: sh.color, background: sh.tint }}>{sh.abbr}</span>
-        <span className="yg-tag" style={{ color: "#C9CBD1", background: "rgba(255,255,255,.06)" }}>{sh.kind}</span>
+        <span className="yg-tag course" style={{ ["--c" as string]: sh.color, background: sh.tint }}>{sh.abbr}</span>
+        <span className="yg-tag">{sh.kind}</span>
         <button className="yg-x" onClick={onClose} aria-label={ygT("Закрыть")}><Icon name="x" /></button>
       </div>
       <SheetBody sh={sh} />
@@ -642,8 +642,8 @@ function MobileSheet({ at, sheetRef, onClose }: { at: [number, number]; sheetRef
     <aside className="ym-sheet" ref={sheetRef} role="dialog" aria-label={sh.name}>
       <div className="ym-grab" aria-hidden="true"><i /></div>
       <div className="yg-sheet-top">
-        <span className="yg-tag" style={{ color: sh.color, background: sh.tint }}>{sh.abbr}</span>
-        <span className="yg-tag" style={{ color: "#C9CBD1", background: "rgba(255,255,255,.06)" }}>{sh.kind}</span>
+        <span className="yg-tag course" style={{ ["--c" as string]: sh.color, background: sh.tint }}>{sh.abbr}</span>
+        <span className="yg-tag">{sh.kind}</span>
       </div>
       <SheetBody sh={sh} />
     </aside>

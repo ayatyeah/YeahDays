@@ -284,7 +284,8 @@
 .yg-sheet{position:fixed;top:12px;right:12px;bottom:12px;z-index:51;width:400px;max-width:calc(100% - 24px);box-sizing:border-box;padding:22px;border-radius:var(--r-xl,24px);background:#121215;box-shadow:inset 0 0 0 1px rgba(var(--y-tint,255,255,255),.08),0 30px 80px -20px rgba(0,0,0,.8);display:flex;flex-direction:column;gap:18px;overflow-y:auto;animation:yg-sheet .45s cubic-bezier(.2,.8,.2,1) both}
 @keyframes yg-sheet{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
 .yg-sheet-top{display:flex;align-items:center;gap:8px}
-.yg-tag{padding:4px 9px;border-radius:7px;font:600 12px var(--yg-mono)}
+.yg-tag{padding:4px 9px;border-radius:7px;font:600 12px var(--yg-mono);color:var(--y-body,#C9CBD1);background:rgba(var(--y-tint,255,255,255),.06)}
+.yg-tag.course{color:var(--c)}
 .yg .yg-x{margin-left:auto;width:36px;height:36px;border:0;border-radius:var(--r-s,10px);background:rgba(var(--y-tint,255,255,255),.05);color:var(--y-muted,#A1A1AA);display:flex;align-items:center;justify-content:center;cursor:pointer}
 .yg-x:hover{background:rgba(var(--y-tint,255,255,255),.1);color:var(--y-strong,#fff)}
 .yg-x svg{width:18px;height:18px}
@@ -953,6 +954,7 @@
   --yg-app-line:#d6dce7;
 }
 :root[data-theme=light] .yg {
+  --yg-accent-ink:color-mix(in srgb,var(--acc) 32%,var(--y-strong));
   & .ym {background-color:var(--yg-app-bg);color:var(--yg-app-ink)}
   & .ym::after {background:linear-gradient(transparent,var(--yg-app-bg) 72%)}
   & :is(.yg-rail,.ym-nav,.yg-set-card,.ym-setcard,.yg-wk,.yg-wk-corner,.yg-wk-hd,.yg-now,.ym-el,.ym-group,.yg-dlg,.ym-dl-fg,.yg-rows,.yg-sdl,.yg-acc-grp,.yg-acc-out,.yg-acc-dlg,.ym-workspace-link,.yg-sheet,.ym-sheet,.yg-menu,.ym-ctx-menu,.yg-seg,.yg-tabs3,.ym-tabs3,.ym-chips,.yg-dchip,.ym-prof,.yg-set-prof,.yg-acc-prof) {
@@ -964,7 +966,26 @@
   & :is(.ym-card,.yg-blk2,.yg-dl-c,.ym-ctx-card) {background:color-mix(in srgb,var(--c) 17%,white);color:var(--yg-app-ink)}
   & :is(.yg-set-seg button,.yg-chip,.yg-set-row,.ym-srow,.yg-rail) {border-color:var(--yg-app-line)}
   & .yg-set-seg button {color:var(--yg-app-muted);min-height:36px}
-  & .yg-set-seg button[aria-pressed=true], & .yg-dchip[aria-pressed=true] {background:#283d78;color:white;border-color:#283d78}
+  & .yg-set-seg button[aria-pressed=true], & .yg-dchip[aria-pressed=true] {background:#e3e8f5;color:#26385b;border-color:var(--yg-app-line)}
+  & .yg-chip[aria-pressed=true] {color:var(--yg-accent-ink)}
+  & .yg-rail:not(.open) .yg-ri[data-tip]:hover::after,
+  & :is(.yg-acc-in input,.ym-sk-row,.ym-sk-crs,.ym-sk-prof,.yg-soon-sheet.s3) {background:var(--y-card)}
+  & :is(.yg-crs-code,.ym-code,.yg-pair-code,.yg-side-code,.yg-blk2 small em,.yg-dl-c em,.ym-c2-where,.yg-tag.course) {
+    color:color-mix(in srgb,var(--c) 30%,var(--y-strong));
+  }
+  & :is(.yg-wk-hd.today > span,.yg-wk-hd.today b,.yg-dchip.today > span,.ym-chip.today > span,.yg-side-link,.yg-side-note a,.ym-back) {
+    color:var(--yg-accent-ink);
+  }
+  & :is(.yg-blk2,.yg-dl-c,.ym-card).teams .yg-rm {color:#962537}
+  & :is(.yg-blk2,.yg-dl-c,.ym-card).lms:not(.past) {opacity:1}
+  & :is(.yg-blk2,.yg-dl-c,.ym-card).lms .yg-rm {color:var(--yg-app-muted)}
+  & :is(.yg-hol,.yg-holbig,.ym-hol) {
+    --hc:var(--yg-accent-ink);
+    background:linear-gradient(155deg,var(--y-card),var(--y-card2));
+  }
+  & .yg-hol-cv {opacity:.2}
+  & .yg-holbig h2 {text-shadow:none}
+  & :is(.yg-hol-in > span:last-child,.yg-holbig p,.yg-holbig small,.ym-hol-in p,.ym-hol-in small) {color:var(--y-muted)}
   & .yg-course-folder {color:var(--yg-app-ink)}
   & .yg-course-folder::before {background:linear-gradient(155deg,color-mix(in srgb,var(--c) 28%,white),#fff 80%)}
   & .yg-folder-code {color:color-mix(in srgb,var(--c) 42%,#142034)}
@@ -1041,7 +1062,9 @@
   & .yg-side-counts .n {color:var(--yg-app-ink)}
   & .yg-side-item-main b {color:var(--yg-app-ink)}
   & .yg-cal-day {color:var(--yg-app-muted)}
-  & .yg-cal-day.today {background:#283d78;color:var(--y-strong,#fff)}
+  & button.yg-cal-day.today {background:#e3e8f5;color:#26385b}
+  & button.yg-cal-day.today:hover {background:#dce4f6;color:#26385b}
+  & :is(.yg-side-item.over .yg-dlr-pill,.yg-side-counts .over .n) {color:#764109}
   & .yg-desk-row {color:var(--yg-app-ink)}
 }
 

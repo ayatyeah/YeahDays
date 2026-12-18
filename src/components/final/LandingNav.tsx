@@ -35,8 +35,8 @@ export default function LandingNav({ locale, label, sections }: { locale: Locale
       const target = document.getElementById(href.slice(1));
       return target && target.getBoundingClientRect().top < window.innerHeight * .42;
     });
-    const anchored = items.findIndex(([href]) => href === location.hash);
-    const index = anchored >= 0 ? anchored : Math.max(0, current);
+    // Только по прокрутке: адрес с #разделом остаётся старым, когда человек листает дальше сам.
+    const index = Math.max(0, current);
     setVisibleSection(index);
     position.current = index;
     setRotation(index);

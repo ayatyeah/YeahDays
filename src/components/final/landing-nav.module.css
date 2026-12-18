@@ -1,9 +1,13 @@
 .trigger {
-  display:grid;place-items:center;width:42px;height:42px;padding:0;
-  border:0;border-left:1px solid var(--line);background:none;color:var(--ink);cursor:pointer;
+  display:grid;place-items:center;width:44px;height:44px;padding:0;
+  border:0;border-radius:10px;background:none;color:var(--ink);cursor:pointer;
 }
 .trigger:hover {background:var(--soft)}
-.trigger span {width:18px;height:8px;border-block:1.5px solid currentColor}
+.trigger span {position:relative;width:18px;height:9px}
+.trigger span::before,.trigger span::after {content:"";position:absolute;inset:0 0 auto;border-top:1.5px solid currentColor;transform-origin:left;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.trigger span::after {inset:auto 0 0;transform:scaleX(.62)}
+.trigger:hover span::before {transform:scaleX(.62)}
+.trigger:hover span::after {transform:none}
 .dialog {
   inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:70px 0 16px 12px;
   box-sizing:border-box;border:0;background:none;color:var(--ink);font:inherit;overscroll-behavior:contain;overflow-x:hidden;
@@ -84,5 +88,5 @@
 }
 @media (prefers-reduced-motion:reduce) {
   .content {animation:none}
-  .rotor {transition:none}
+  .rotor,.trigger span::before,.trigger span::after {transition:none}
 }

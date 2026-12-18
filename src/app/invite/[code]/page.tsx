@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { prisma } from "@/lib/db";
 import { auth } from "@/auth";
+import { SOCIAL_IMAGE } from "@/lib/siteMetadata";
 import InviteAccept from "./InviteAccept";
 
 export const dynamic = "force-dynamic";
@@ -10,6 +11,8 @@ export const metadata: Metadata = {
   // ссылку кидают в чаты — превью должно звать, а не показывать «Вход»
   description: "Тебя зовут в друзья: будете видеть серии друг друга.",
   robots: { index: false },
+  openGraph: { images: [SOCIAL_IMAGE] },
+  twitter: { card: "summary_large_image", images: [SOCIAL_IMAGE] },
 };
 
 /**

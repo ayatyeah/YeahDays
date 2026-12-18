@@ -53,7 +53,7 @@ function Start({ providerError }: { providerError: string | null }) {
         </button>
         <button type="button" className="yg-eb sec" onClick={() => void signIn("google", { callbackUrl: e.callbackUrl })}>Continue with Google</button>
         <p className="yg-eno">No account? <button className="yg-elnk" onClick={() => e.go("register")}>Create one</button></p>
-        <a className="yg-elnk dim" href="/welcome">About YeahGrind</a>
+        <a className="yg-elnk dim" href="/">About YeahGrind</a>
         {err && <FormError>{err}</FormError>}
       </div>
     </EntryView>

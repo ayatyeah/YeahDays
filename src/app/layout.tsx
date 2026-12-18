@@ -9,6 +9,7 @@ import ErrorBoundary from "@/components/ErrorBoundary";
 import AuthProvider from "@/components/AuthProvider";
 import ThemeApplier from "@/components/ThemeApplier";
 import { PERFORMANCE_INIT_SCRIPT } from "@/lib/clientPerformance";
+import { SITE_ORIGIN } from "@/lib/siteMetadata";
 import "@/components/final/performance.css";
 
 /**
@@ -27,33 +28,11 @@ const THEME_INIT_SCRIPT = `(function(){try{var raw=localStorage.getItem('yeahday
  * Ключ хранилища — LOCALE_KEY из src/i18n/locale.ts.
  */
 
-/** Основной адрес сайта: от него строятся абсолютные ссылки в превью и sitemap. */
-const SITE = "https://yeahgrind.site";
-
 export const metadata: Metadata = {
-  // Без metadataBase относительный путь картинки превью остаётся
-  // относительным, и мессенджеры её не показывают.
-  metadataBase: new URL(SITE),
-  alternates: { canonical: "/" },
-  openGraph: {
-    type: "website",
-    url: SITE,
-    siteName: "YeahGrind",
-    locale: "ru_RU",
-    title: "YeahGrind — учёба по шагам",
-    description: "Личный учебный план, короткие занятия и видимый прогресс.",
-    images: [{ url: "/og-final.png?v=original-yg", width: 1200, height: 630, alt: "YeahGrind — учёба по шагам" }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "YeahGrind — учёба по шагам",
-    description: "Личный учебный план, короткие занятия и видимый прогресс.",
-    images: ["/og-final.png?v=original-yg"],
-  },
+  metadataBase: new URL(SITE_ORIGIN),
+  robots: { index: false, follow: true },
   applicationName: "YeahGrind",
   title: "YeahGrind — учёба по шагам",
-  description:
-    "Turn your learning goal into concrete exercises, focused practice and personal progress.",
   manifest: "/manifest.webmanifest",
   appleWebApp: {
     capable: true,

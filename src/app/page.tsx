@@ -1,8 +1,27 @@
-import type { Metadata } from 'next';
 import FinalLanding from '@/components/final/FinalLanding';
-export const metadata: Metadata = {
-  title: 'YeahGrind — Короткие уроки. Прочные знания.',
-  description: 'Короткие объяснения, вопросы и практика. Попробуй первый урок за пять минут.',
-  openGraph: { title: 'YeahGrind — Короткие уроки. Прочные знания.', description: 'Разбери одну идею и сразу проверь себя на практике.', url: 'https://yeahgrind.site', siteName: 'YeahGrind', locale: 'ru_RU', type: 'website' },
+import { publicPageMetadata, SITE_ORIGIN } from '@/lib/siteMetadata';
+
+export const metadata = publicPageMetadata({
+  path: '/',
+  title: 'YeahGrind — короткие уроки и практика',
+  description: 'Платформа для микрообучения: разбирай темы короткими уроками, проверяй себя на практике и составляй личный учебный план. Попробуй урок за пять минут.',
+});
+
+const website = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'YeahGrind',
+  url: SITE_ORIGIN,
 };
-export default function Page() { return <FinalLanding/>; }
+
+export default function Page() {
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(website).replace(/</g, '\\u003c') }}
+      />
+      <FinalLanding />
+    </>
+  );
+}

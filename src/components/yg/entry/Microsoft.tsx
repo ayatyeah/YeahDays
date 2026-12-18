@@ -8,7 +8,7 @@
 
 import { useEffect, useState } from "react";
 import { getProviders, useSession } from "next-auth/react";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { safeCallbackUrl } from "@/lib/fastSignIn";
 import { BtnTex, Scramble } from "../fx";
 import { YgMark } from "../Icon";
@@ -19,6 +19,7 @@ import { CardTop, FormError, MsMark, Spinner } from "./ui";
 export default function Microsoft() {
   const e = useEntryPage("ms");
   const params = useSearchParams();
+  const router = useRouter();
   const { status } = useSession();
   const ms = useMicrosoft({ onMsPage: true });
   const [available, setAvailable] = useState<boolean | null>(null);
@@ -33,7 +34,7 @@ export default function Microsoft() {
 
   return (
     <EntryView lang="en">
-      <CardTop onBack={e.back} right={<span />} />
+      <CardTop onBack={linking ? () => router.push(callbackUrl) : e.back} right={<span />} />
       <div style={{ textAlign: "center", display: "flex", flexDirection: "column", alignItems: "center" }}>
         <div className="yg-hand" aria-hidden="true"><span className="yg-node"><YgMark size={34} /></span><span className="yg-wire" /><span className="yg-node"><MsMark /></span></div>
         <h1>{linking ? "Link Microsoft AITU" : "Sign in with Microsoft AITU"}</h1>

@@ -29,6 +29,9 @@ const FileIc = () => <Svg d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0
 const ArrowUp = () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" /></svg>;
 const Plus = () => <Svg d="M12 5v14M5 12h14" />;
 
+/** Сбой сети браузер описывает по-английски («Failed to fetch») — показываем по-русски. */
+const problem = (e: unknown) => e instanceof TypeError || e instanceof SyntaxError || (e instanceof DOMException && /Abort|Timeout/.test(e.name)) ? 'Нет связи' : (e as Error).message;
+
 /** Проверка в браузере — только чтобы сразу подсказать; настоящая защита на сервере. */
 function checkFile(f: File): string | null {
   const ext = f.name.includes('.') ? f.name.split('.').pop()!.toLowerCase() : '';
@@ -145,6 +148,8 @@ function Conversation() {
   const alive = useRef(true); const generation = useRef(0); const retry = useRef({ text: '', access: '', id: '' }); const bottom = useRef<HTMLDivElement>(null);
   const etag = useRef('');
   const loading = useRef(false);
+  /** Ошибка на экране — от фоновой загрузки: уберём её, как только связь вернётся. */
+  const loadFailed = useRef(false);
   const stickToBottom = useRef(true);
   const apply = (data: Chat, g: number) => { if (alive.current && g === generation.current) setChat(old => !old || data.revision >= old.revision ? data : old); };
   const refresh = async (g: number) => {
@@ -152,10 +157,11 @@ function Conversation() {
     loading.current = true;
     try {
       const r = await fetch('/api/ai/chat', { cache: 'no-store', headers: etag.current ? { 'If-None-Match': etag.current } : {}, signal: AbortSignal.timeout(12000) });
+      if (loadFailed.current && (r.ok || r.status === 304)) { loadFailed.current = false; setError(''); }
       if (r.status === 304) return;
       const d = await r.json(); if (!r.ok) throw new Error(d.error);
       if (alive.current && g === generation.current) { etag.current = r.headers.get('etag') || ''; apply(d, g); }
-    } catch (e) { if (alive.current && g === generation.current) setError((e as Error).message); }
+    } catch (e) { if (alive.current && g === generation.current) { loadFailed.current = true; setError(problem(e)); } }
     finally { loading.current = false; }
   };
   useEffect(() => {
@@ -193,7 +199,7 @@ function Conversation() {
     e?.preventDefault();
     const message = text.trim() || (files.length ? 'Посмотри приложенные файлы' : '');
     if (operation.current || busy || chat?.busy || saved || !message) return;
-    operation.current = true; const g = generation.current; const sending = files; setBusy(true); setError('');
+    operation.current = true; const g = generation.current; const sending = files; setBusy(true); setError(''); loadFailed.current = false;
     if (retry.current.text !== message || retry.current.access !== scopes.join(',')) retry.current = { text: message, access: scopes.join(','), id: crypto.randomUUID() };
     const consent = scopes.length ? { accepted: true, version: AI_ACCESS_VERSION, scopes: [...scopes] } : null;
     const payload = JSON.stringify({ message, consent, requestId: retry.current.id, expectedRevision: chat?.revision, stream: true });
@@ -217,19 +223,19 @@ function Conversation() {
       sending.forEach(p => p.url && URL.revokeObjectURL(p.url));
       if (alive.current && g === generation.current) retry.current = { text: '', access: '', id: '' };
     } catch (e) {
-      if (alive.current && g === generation.current) { haptic('error'); void refresh(g); setError((e as Error).message); setText(t => t || text); setFiles(f => f.length ? f : sending); }
+      if (alive.current && g === generation.current) { haptic('error'); void refresh(g); setError(problem(e)); setText(t => t || text); setFiles(f => f.length ? f : sending); }
     } finally { live.stop(); setPending(null); operation.current = false; if (alive.current && g === generation.current) setBusy(false); }
   }
 
   async function loadHistory() {
     setHistoryBusy(true); setHistoryError('');
     try { const r = await fetch('/api/ai/chat/history', { cache: 'no-store' }); const d = await r.json(); if (!r.ok) throw new Error(d.error); if (alive.current) setThreads(d.threads); }
-    catch (e) { if (alive.current) setHistoryError((e as Error).message); } finally { if (alive.current) setHistoryBusy(false); }
+    catch (e) { if (alive.current) setHistoryError(problem(e)); } finally { if (alive.current) setHistoryBusy(false); }
   }
   async function openSaved(id: string) {
     if (operation.current) return; operation.current = true; setHistoryBusy(true); setHistoryError('');
     try { const r = await fetch('/api/ai/chat/history?id=' + encodeURIComponent(id), { cache: 'no-store' }); const d = await r.json(); if (!r.ok) throw new Error(d.error); if (alive.current) { setSaved(d); setVisibleCount(40); setSideOpen(false); } }
-    catch (e) { if (alive.current) setHistoryError((e as Error).message); } finally { operation.current = false; if (alive.current) setHistoryBusy(false); }
+    catch (e) { if (alive.current) setHistoryError(problem(e)); } finally { operation.current = false; if (alive.current) setHistoryBusy(false); }
   }
   async function historyAction(action: 'new' | 'restore' | 'delete' | 'deleteAll', id?: string) {
     if (operation.current || busy) return;
@@ -243,9 +249,9 @@ function Conversation() {
       if (action !== 'delete' || saved?.id === id) setSaved(null);
       if (action !== 'delete') { setText(''); setFiles([]); setVisibleCount(40); setSideOpen(false); retry.current = { text: '', access: '', id: '' }; }
       await loadHistory();
-    } catch (e) { if (alive.current) { setError((e as Error).message); setHistoryError((e as Error).message); } } finally { operation.current = false; if (alive.current) setBusy(false); }
+    } catch (e) { if (alive.current) { setError(problem(e)); setHistoryError(problem(e)); } } finally { operation.current = false; if (alive.current) setBusy(false); }
   }
-  async function clear() { if (!confirm('Удалить сообщения текущего чата со всех устройств? Сохранённые разговоры останутся.')) return; etag.current = ''; const g = ++generation.current; operation.current = false; setBusy(true); try { const r = await fetch('/api/ai/chat', { method: 'DELETE' }); const d = await r.json(); if (!r.ok) throw new Error(d.error); apply(d, g); setError(''); setSaved(null); setVisibleCount(40); retry.current = { text: '', access: '', id: '' }; } catch (e) { if (alive.current) setError((e as Error).message); } finally { if (alive.current) setBusy(false); } }
+  async function clear() { if (!confirm('Удалить сообщения текущего чата со всех устройств? Сохранённые разговоры останутся.')) return; etag.current = ''; const g = ++generation.current; operation.current = false; setBusy(true); try { const r = await fetch('/api/ai/chat', { method: 'DELETE' }); const d = await r.json(); if (!r.ok) throw new Error(d.error); apply(d, g); setError(''); setSaved(null); setVisibleCount(40); retry.current = { text: '', access: '', id: '' }; } catch (e) { if (alive.current) setError(problem(e)); } finally { if (alive.current) setBusy(false); } }
 
   const drawerSwipe = useDrawerSwipe(sideOpen, () => setSideOpen(false));
   const waiting = busy || !!chat?.busy;
@@ -337,7 +343,7 @@ function Conversation() {
       <div className="space-y-4"><p className="text-sm">Выбранные данные будут прочитаны из твоего аккаунта и переданы Gemini вместе с твоими сообщениями. Доступ только на чтение: ИИ не меняет задачи и не публикует сообщения от твоего имени.</p>
         {AI_SCOPES.map(s => <label key={s.id} className="flex gap-3 rounded-xl border border-[var(--color-border-strong)] p-3"><input type="checkbox" className="mt-1 self-start" checked={draft.includes(s.id)} onChange={e => { setDraft(old => e.target.checked ? [...old, s.id] : old.filter(id => id !== s.id)); setPreview(''); setPreviewError(''); previewGeneration.current++; setPreviewBusy(false); }} /><span><span className="block font-semibold">{s.label}</span><span className="mt-1 block text-xs text-[var(--color-fg-dim)]">{s.description}</span></span></label>)}
         <p className="text-xs text-[var(--color-fg-dim)]">Пароли, токены, email, чужие публикации и сообщения не включаются. Это снимок синхронизированных данных, а не полный доступ к LMS.</p>
-        <button type="button" disabled={!draft.length || previewBusy} className="min-h-11 text-sm underline disabled:opacity-50" onClick={async () => { const g = ++previewGeneration.current; setPreviewBusy(true); setPreviewError(''); try { const q = new URLSearchParams(); draft.forEach(s => q.append('scope', s)); const r = await fetch('/api/ai/context?' + q, { cache: 'no-store' }); const d = await r.json(); if (!r.ok) throw new Error(d.error); if (alive.current && g === previewGeneration.current) setPreview(JSON.stringify(d.context, null, 2)); } catch (e) { if (alive.current && g === previewGeneration.current) setPreviewError((e as Error).message); } finally { if (alive.current && g === previewGeneration.current) setPreviewBusy(false); } }}>{previewBusy ? 'Загружаем…' : 'Посмотреть, какие данные будут переданы'}</button>
+        <button type="button" disabled={!draft.length || previewBusy} className="min-h-11 text-sm underline disabled:opacity-50" onClick={async () => { const g = ++previewGeneration.current; setPreviewBusy(true); setPreviewError(''); try { const q = new URLSearchParams(); draft.forEach(s => q.append('scope', s)); const r = await fetch('/api/ai/context?' + q, { cache: 'no-store' }); const d = await r.json(); if (!r.ok) throw new Error(d.error); if (alive.current && g === previewGeneration.current) setPreview(JSON.stringify(d.context, null, 2)); } catch (e) { if (alive.current && g === previewGeneration.current) setPreviewError(problem(e)); } finally { if (alive.current && g === previewGeneration.current) setPreviewBusy(false); } }}>{previewBusy ? 'Загружаем…' : 'Посмотреть, какие данные будут переданы'}</button>
         {previewError && <p role="alert">{previewError}</p>}{preview && <pre className="max-h-64 overflow-auto whitespace-pre-wrap break-words rounded-xl bg-[var(--color-surface-2)] p-3 text-xs">{preview}</pre>}
         <p className="text-xs">Разрешение действует, пока ты его не снимешь. Уже отправленные данные нельзя отозвать у провайдера.</p>
         <button type="button" className="min-h-12 w-full rounded-xl bg-[var(--color-intelligence)] p-3 font-semibold text-[var(--color-bg)] disabled:opacity-50" disabled={!draft.length} onClick={() => { setScopes([...draft]); setAccessOpen(false); previewGeneration.current++; setPreviewBusy(false); }}>Разрешить выбранное</button>

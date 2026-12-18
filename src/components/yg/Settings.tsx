@@ -14,6 +14,7 @@ import { useYgStore, type YgPrefs } from "@/store/useYgStore";
 import { ACCENTS, COURSES } from "@/lib/yg/data";
 import { Icon, YgMark } from "./Icon";
 import { useProfile } from "./YgFrame";
+import { useAccountElective } from "./electiveSync";
 import { useBack, useYg } from "./state";
 
 type Sec = "cal" | "rem" | "crs" | "sys" | "acc";
@@ -85,7 +86,7 @@ function useRows(sec: Sec): Row[] {
     catch (e) { toast((e as Error).message); }
     finally { setBusy(false); }
   };
-  const el = s.elective;
+  const el = useAccountElective();
 
   if (sec === "cal") return [
     { label: ygT("Вид по умолчанию"), body: <Seg opts={[["day", ygT("День")], ["week", ygT("Неделя")]]} cur={s.defMode} pick={s.setDefMode} /> },
@@ -216,12 +217,13 @@ export function MobileProfile() {
   const ygT = useCopy();
   const { go, loading, isMob } = useYg();
   const s = useYgStore();
+  const elective = useAccountElective();
   if (!isMob) return <Settings />;
-  const el = COURSES[s.elective ?? "te"];
+  const el = elective ? COURSES[elective] : null;
   const SWN: Record<string, string> = { "#7088FF": ygT("ультрамарин"), "#B8F25A": ygT("лайм"), "#5EE6D0": ygT("мята"), "#FFB86B": ygT("абрикос") };
   const val: Record<Sec, string> = {
     cal: s.prefs.gaps ? ygT("окна видны") : ygT("без окон"),
-    rem: s.prefs.before === "off" ? ygT("выкл") : `за ${s.prefs.before} мин`,
+    rem: !s.prefs.push || s.prefs.before === "off" ? ygT("выкл") : `за ${s.prefs.before} мин`,
     crs: s.prefs.order === "abc" ? ygT("по алфавиту") : ygT("по расписанию"),
     sys: `${s.lang} · ${SWN[s.accent.toUpperCase()] || ygT("свой")}`,
     acc: "AITU",
@@ -246,9 +248,9 @@ export function MobileProfile() {
         </section>
         <section aria-labelledby="mobile-elective">
           <h2 className="ym-cap" id="mobile-elective">{ygT("Элективы")}</h2>
-          <div className="ym-el" style={{ "--c": el.color } as React.CSSProperties}>
-            <span className="ym-code">{el.code}</span>
-            <div className="ym-tx"><b>{el.name}</b><small>{el.teachers}</small></div>
+          <div className="ym-el" style={el ? { "--c": el.color } as React.CSSProperties : undefined}>
+            {el && <span className="ym-code">{el.code}</span>}
+            <div className="ym-tx"><b>{el ? el.name : ygT("Не выбраны")}</b>{el && <small>{el.teachers}</small>}</div>
             <button className="yg-set-btn" onClick={() => go("/onboarding?step=1")}>{ygT("Изменить")}</button>
           </div>
         </section>

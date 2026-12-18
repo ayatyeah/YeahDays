@@ -15,8 +15,11 @@ export function useAfterSignIn() {
   const e = useEntry();
   const elective = useYgStore((s) => s.elective);
   const { handoff, warp, callbackUrl } = e;
-  return useCallback(() => {
-    if (!elective) { handoff(); enterApp("/onboarding?callbackUrl=" + encodeURIComponent(callbackUrl)); return; }
+  return useCallback(async () => {
+    // На новом устройстве электив есть в аккаунте, но ещё не в браузере — не гоняем человека по онбордингу второй раз.
+    const known = elective ?? await fetch("/api/elective", { cache: "no-store", signal: AbortSignal.timeout(4000) })
+      .then((r) => (r.ok ? r.json() : null)).then((d: { elective?: string | null } | null) => d?.elective ?? null).catch(() => null);
+    if (!known) { handoff(); enterApp("/onboarding?callbackUrl=" + encodeURIComponent(callbackUrl)); return; }
     warp(() => enterApp(callbackUrl));
   }, [elective, handoff, warp, callbackUrl]);
 }

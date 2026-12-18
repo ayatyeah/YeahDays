@@ -109,7 +109,7 @@ function DesktopSchedule() {
     {m !== "day" && wkHol && (
       <div className={`yg-holbig yg-holbig-wide yg-hol-${wkHol.key} yg-bf`} style={{ ["--d" as string]: ".14s" }}>
         <HolArt k={wkHol.key} big />
-        <div className="yg-holbig-in"><span className="yg-holbig-ic"><Icon name={wkHol.ic} fill /></span><h2>{wkHol.name}</h2><p>{ygT("Всю неделю пар нет")}</p><small>{ygT("Пары снова с понедельника,")}{nextMon.getDate()} {MON[nextMon.getMonth()]}</small></div>
+        <div className="yg-holbig-in"><span className="yg-holbig-ic"><Icon name={wkHol.ic} fill /></span><h2>{wkHol.name}</h2><p>{ygT("Всю неделю пар нет")}</p><small>{ygT("Пары снова с понедельника,")}{" "}{nextMon.getDate()} {MON[nextMon.getMonth()]}</small></div>
       </div>
     )}
 
@@ -168,7 +168,7 @@ function NowRow({ line, onOpen }: { line: ReturnType<typeof nowLine>; onOpen: ()
         <span className="yg-now-m">{line.m}</span>
       </button>
       {line.pct !== null && <span className="yg-prog"><i><b style={{ width: line.pct + "%" }} /></i><span>{line.left}</span></span>}
-      {line.next && <span className="yg-next">{ygT("Дальше")}<b>{line.next}</b></span>}
+      {line.next && <span className="yg-next">{ygT("Дальше")}{" "}<b>{line.next}</b></span>}
     </div>
   );
 }
@@ -203,7 +203,7 @@ function WeekGrid({ w, gaps, view, openClass }: { w: Week; gaps: boolean; view: 
             <div key={label} className={"yg-col" + (isToday ? " today" : "") + (h ? " hol" : "")}>
               {isToday && gaps && bl.slice(0, -1).map((b, i) => {
                 const gp = bl[i + 1].s - b.e;
-                return gp >= 30 ? <div key={"g" + i} className="yg-gap2" style={{ top: Math.round((b.e - H0) * PX) + 2, height: Math.round(gp * PX) - 4 }}>{ygT("окно")}{fmt(gp)}</div> : null;
+                return gp >= 30 ? <div key={"g" + i} className="yg-gap2" style={{ top: Math.round((b.e - H0) * PX) + 2, height: Math.round(gp * PX) - 4 }}>{ygT("окно")}{" "}{fmt(gp)}</div> : null;
               })}
               {bl.map((b, i) => {
                 const v = view(b, d);
@@ -378,8 +378,8 @@ export function MobileSchedule() {
                   <span className="ym-c2-top"><span className="ym-c2-where">{buildingOf(it.b.room)?.label ?? (v.teams || v.lms ? ygT("Онлайн") : "")}</span><small className="ym-c2-kind">{kindEn(it.b.kind) === "Practice" ? ygT("Практика") : ygT("Лекция")}</small></span>
                   <b className="ym-c2-name">{v.C.name}</b>
                   <span className="ym-c2-room"><Room teams={v.teams} lms={v.lms} room={v.room} /></span>
-                  {v.isNow ? <span className="ym-c2-prog"><span className="ym-c2-bar"><i style={{ width: v.pct + "%" }} /></span><span className="ym-c2-m"><span>{clock(it.b.s)}</span><span>{ygT("осталось")}{dur(it.b.e - w.nowMin)}</span><span>{clock(it.b.e)}</span></span></span>
-                    : isToday && w.nowMin < it.b.s ? <span className="ym-c2-note">{ygT("через")}{dur(it.b.s - w.nowMin)}</span>
+                  {v.isNow ? <span className="ym-c2-prog"><span className="ym-c2-bar"><i style={{ width: v.pct + "%" }} /></span><span className="ym-c2-m"><span>{clock(it.b.s)}</span><span>{ygT("осталось")}{" "}{dur(it.b.e - w.nowMin)}</span><span>{clock(it.b.e)}</span></span></span>
+                    : isToday && w.nowMin < it.b.s ? <span className="ym-c2-note">{ygT("через")}{" "}{dur(it.b.s - w.nowMin)}</span>
                     : isToday && w.nowMin >= it.b.e ? <span className="ym-c2-note">{ygT("прошла")}</span> : null}
                 </button>
               </div>

@@ -110,7 +110,8 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         if (!byIdentifier.allowed || (byIp && !byIp.allowed)) return null;
 
         const user = await prisma.user.findFirst({
-          where: { OR: [{ email: identifier }, { username: identifier }] },
+          // Почта хранится строчными, а клавиатура телефона сама ставит заглавную.
+          where: { OR: [{ email: identifier.toLowerCase() }, { username: identifier }] },
         });
         const valid = await bcrypt.compare(password, user?.passwordHash ?? DUMMY_HASH);
         if (!valid || !user?.passwordHash || user.banned) {

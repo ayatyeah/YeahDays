@@ -33,8 +33,12 @@ export default function Deadlines() {
   const { list, toggle } = useDeadlines();
   const [tab, setTab] = useState<{ k: Tab; dir: string; n: number }>({ k: "todo", dir: "", n: 0 });
   const [pend, setPend] = useState<Record<string, true>>({});
-  const timers = useRef<number[]>([]);
-  useEffect(() => () => timers.current.forEach(clearTimeout), []);
+  const waiting = useRef(new Map<string, { timer: number; commit: () => void }>());
+  // Ушли со страницы, пока кнопка доигрывала анимацию, — отметку всё равно сохраняем.
+  useEffect(() => {
+    const queue = waiting.current;
+    return () => { for (const x of queue.values()) { clearTimeout(x.timer); x.commit(); } queue.clear(); };
+  }, []);
 
   const ti = TABS.indexOf(tab.k);
   const pick = (k: Tab) => { const j = TABS.indexOf(k); if (j !== ti) setTab((t) => ({ k, dir: j > ti ? "r" : "l", n: t.n + 1 })); };
@@ -46,9 +50,10 @@ export default function Deadlines() {
   const done = list.filter((x) => x.done).sort((a, b) => b.due.getTime() - a.due.getTime());
   const today0 = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
   const dayOff = (x: DeadlineRow) => Math.round((new Date(x.due.getFullYear(), x.due.getMonth(), x.due.getDate()).getTime() - today0) / 86_400_000);
-  const weekEnd = w.dateOf(6).getTime();
+  // Начало следующего понедельника: воскресные сроки ещё входят в эту неделю.
+  const weekEnd = w.dateOf(7).getTime();
   const groups = (tab.k === "todo"
-    ? [[ygT("СЕГОДНЯ"), "var(--acc)", todo.filter((x) => dayOff(x) === 0)], [ygT("ЭТА НЕДЕЛЯ"), "var(--y-ink, #EDEDEF)", todo.filter((x) => dayOff(x) > 0 && x.due.getTime() <= weekEnd)], [ygT("ПОЗЖЕ"), "var(--y-muted, #A1A1AA)", todo.filter((x) => dayOff(x) > 0 && x.due.getTime() > weekEnd)]]
+    ? [[ygT("СЕГОДНЯ"), "var(--acc)", todo.filter((x) => dayOff(x) === 0)], [ygT("ЭТА НЕДЕЛЯ"), "var(--y-ink, #EDEDEF)", todo.filter((x) => dayOff(x) > 0 && x.due.getTime() < weekEnd)], [ygT("ПОЗЖЕ"), "var(--y-muted, #A1A1AA)", todo.filter((x) => dayOff(x) > 0 && x.due.getTime() >= weekEnd)]]
     : tab.k === "done" ? [[ygT("СДЕЛАНО"), "#86EFAC", done]] : [[ygT("ПРОСРОЧЕНО"), "#FFB86B", over]]
   ).filter((g) => (g[2] as DeadlineRow[]).length) as [string, string, DeadlineRow[]][];
 
@@ -58,7 +63,9 @@ export default function Deadlines() {
     // Сначала проигрываем анимацию кнопки, потом переносим дедлайн в «Сделано».
     haptic("success");
     setPend((p) => ({ ...p, [x.id]: true }));
-    timers.current.push(window.setTimeout(() => { toggle(x); setPend((p) => { const n = { ...p }; delete n[x.id]; return n; }); }, 950));
+    const commit = () => toggle(x);
+    const timer = window.setTimeout(() => { waiting.current.delete(x.id); commit(); setPend((p) => { const n = { ...p }; delete n[x.id]; return n; }); }, 950);
+    waiting.current.set(x.id, { timer, commit });
   };
   for (const x of list) dlAct.current[x.id] = () => toggle(x);
 
@@ -87,8 +94,8 @@ export default function Deadlines() {
   const emptyTitle = noLms && tab.k === "todo" ? ygT("Пока нет заданий") : EMPTY[tab.k][0];
 
   const todayN = todo.filter((x) => dayOff(x) === 0).length;
-  const weekN = todo.filter((x) => dayOff(x) > 0 && x.due.getTime() <= weekEnd).length;
-  const laterN = todo.filter((x) => dayOff(x) > 0 && x.due.getTime() > weekEnd).length;
+  const weekN = todo.filter((x) => dayOff(x) > 0 && x.due.getTime() < weekEnd).length;
+  const laterN = todo.filter((x) => dayOff(x) > 0 && x.due.getTime() >= weekEnd).length;
   const overN = over.length;
   const dueByDay = new Map<string, string[]>();
   for (const x of [...todo, ...over]) {
@@ -209,5 +216,5 @@ export default function Deadlines() {
 /** Пока дедлайнов нет совсем — скорее всего не подключён календарь LMS. */
 function NoLms() {
   const ygT = useCopy();
-  return <>{ygT("Задания приходят из Moodle.")}<Link href="/settings?s=crs" style={{ color: "var(--acc)" }}>{ygT("Подключить календарь LMS")}</Link></>;
+  return <>{ygT("Задания приходят из Moodle.")}{" "}<Link href="/settings?s=crs" style={{ color: "var(--acc)" }}>{ygT("Подключить календарь LMS")}</Link></>;
 }

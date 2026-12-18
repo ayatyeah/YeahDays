@@ -8,7 +8,7 @@ import type { CourseKey } from "@/lib/yg/data";
 import { useStudyStore } from "@/store/useStudyStore";
 import { Icon } from "../Icon";
 import { useYg } from "../state";
-import { BackBtn, Notes, lectureKey, qWord, tx, useCourse } from "./common";
+import { BackBtn, Notes, lectureKey, qWord, toTop, tx, useCourse } from "./common";
 
 export default function Lecture({ id, n }: { id: CourseKey; n: number }) {
   const { go } = useYg();
@@ -26,7 +26,7 @@ export default function Lecture({ id, n }: { id: CourseKey; n: number }) {
   const P = L.parts[pi];
   const hasEn = L.parts.some((p) => p.notes.en);
   const t = lang === "en" ? { short: "Short", lec: "Lecture", prev: "Previous", next: "Next", check: "Check yourself", part: "Part" } : { short: "Коротко", lec: "Лекция", prev: "Назад", next: "Дальше", check: "Проверить себя", part: "Часть" };
-  const to = (i: number) => { setDir({ d: i > pi ? "r" : "l", k: dir.k + 1 }); setPart(i); window.scrollTo({ top: 0 }); };
+  const to = (i: number) => { setDir({ d: i > pi ? "r" : "l", k: dir.k + 1 }); setPart(i); toTop(); };
 
   return (
     <div className="yg-st yg-st-page" style={{ ["--c" as string]: C.color }}>

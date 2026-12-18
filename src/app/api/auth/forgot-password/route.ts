@@ -8,6 +8,7 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
 import { rateLimit, clientIp } from "@/lib/rateLimit";
+import { boundedJson, RequestBodyError } from "@/lib/requestSecurity";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -22,9 +23,9 @@ export async function POST(req: Request) {
 
   let body: unknown;
   try {
-    body = await req.json();
-  } catch {
-    return NextResponse.json({ error: "Некорректный запрос" }, { status: 400 });
+    body = await boundedJson(req);
+  } catch (error) {
+    return NextResponse.json({ error: "Некорректный запрос" }, { status: error instanceof RequestBodyError ? error.status : 400 });
   }
 
   const { email, phone, birthYear, telegram } = (body ?? {}) as Record<string, unknown>;
@@ -34,16 +35,16 @@ export async function POST(req: Request) {
   const telegramStr = String(telegram ?? "").trim();
   const birthYearNum = Number(birthYear);
 
-  if (!EMAIL_RE.test(emailStr)) {
+  if (emailStr.length > 254 || !EMAIL_RE.test(emailStr)) {
     return NextResponse.json({ error: "Некорректный email" }, { status: 400 });
   }
-  if (phoneStr.length < 5) {
+  if (phoneStr.length < 5 || phoneStr.length > 40) {
     return NextResponse.json({ error: "Укажи номер телефона" }, { status: 400 });
   }
   if (!Number.isInteger(birthYearNum) || birthYearNum < 1900 || birthYearNum > CURRENT_YEAR) {
     return NextResponse.json({ error: "Некорректный год рождения" }, { status: 400 });
   }
-  if (!telegramStr) {
+  if (!telegramStr || telegramStr.length > 100) {
     return NextResponse.json({ error: "Укажи telegram для связи" }, { status: 400 });
   }
 

@@ -13,6 +13,9 @@ export const lectureKey = (id: string, n: number) => `${id}:${n}`;
 export const qWord = (n: number) => `${n} ${plural(n, "вопрос", "вопроса", "вопросов")}`;
 export const tx = (t: Text | undefined, lang: "ru" | "en") => (t ? (lang === "en" && t.en ? t.en : t.ru) : "");
 
+/** К началу страницы: на телефоне прокручивается не окно, а область .ym-sc. */
+export const toTop = () => { document.querySelector(".ym-sc")?.scrollTo({ top: 0 }); window.scrollTo({ top: 0 }); };
+
 /** Материалы курса для клиентских страниц (раздел выключен — null). */
 export function useCourse(id: CourseKey): { m: CourseMaterials | null; C: (typeof COURSES)[CourseKey] } {
   return { m: getMaterials(id), C: COURSES[id] };

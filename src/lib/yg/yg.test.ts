@@ -24,6 +24,10 @@ describe("schedule", () => {
     expect(nowLine(0, 20 * 60, of, () => null).kind).toBe("after");
     expect(nowLine(6, 12 * 60, of, () => null)).toMatchObject({ kind: "off", target: [0, 480] });
   });
+  it("opens the first pair of the next week, not of the week that has passed", () => {
+    const of = (d: number) => dayBlocks(d % 7, BASE);
+    expect(nowLine(5, 23 * 60, of, () => null).target).toEqual([7, 480]);
+  });
   it("declines pairs in Russian", () => {
     expect([1, 2, 5, 11, 21, 22].map(pairs)).toEqual(["1 пара", "2 пары", "5 пар", "11 пар", "21 пара", "22 пары"]);
   });

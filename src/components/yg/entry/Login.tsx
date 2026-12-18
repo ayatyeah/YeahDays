@@ -82,7 +82,7 @@ function EmailCard() {
       setError("No connection. Try again."); setBusy(false);
       return;
     }
-    after();
+    void after();
   }
 
   return (

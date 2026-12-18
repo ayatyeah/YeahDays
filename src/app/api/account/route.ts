@@ -36,6 +36,8 @@ export async function GET() {
           email: true,
           image: true,
           createdAt: true,
+          ygElective: true,
+          ygReminders: true,
         },
       }),
       prisma.event.findMany({
@@ -73,6 +75,13 @@ export async function GET() {
       prisma.follow.findMany({ where: { followerId: userId }, select: { followingId: true, createdAt: true } }),
       prisma.follow.findMany({ where: { followingId: userId }, select: { followerId: true, createdAt: true } }),
     ]);
+    const [studyProgress, feedReactions, feedComments, feedSent, feedReceived] = await Promise.all([
+      prisma.studyProgress.findUnique({ where: { userId }, select: { data: true, updatedAt: true } }),
+      prisma.feedReaction.findMany({ where: { userId }, select: { itemId: true, kind: true, createdAt: true } }),
+      prisma.feedComment.findMany({ where: { userId }, select: { itemId: true, text: true, createdAt: true } }),
+      prisma.feedSend.findMany({ where: { fromId: userId }, select: { itemId: true, toId: true, note: true, createdAt: true } }),
+      prisma.feedSend.findMany({ where: { toId: userId }, select: { itemId: true, fromId: true, note: true, createdAt: true, seenAt: true } }),
+    ]);
     const payload = {
       exportedAt: new Date().toISOString(),
       account: user,
@@ -82,6 +91,8 @@ export async function GET() {
       community: { profile: communityProfile, memberships, posts, attendance, reports },
       chat, chatHistory, challenge30, eventProgress, eventReports,
       social: { posts: socialPosts.map((p) => ({ ...p, media: p.media.map((m) => ({ url: `/api/media/${m.id}`, width: m.width, height: m.height, bytes: m.bytes })) })), likes: socialLikes, following, followers },
+      studyProgress,
+      feed: { reactions: feedReactions, comments: feedComments, sent: feedSent, received: feedReceived },
       events,
       eventCount: events.length,
     };

@@ -7,6 +7,7 @@
  */
 
 import { useLocaleStore } from "@/i18n/locale";
+import { useCopy } from "@/i18n/useCopy";
 import { useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useYgStore } from "@/store/useYgStore";
@@ -35,13 +36,14 @@ export default function Onboarding() {
 }
 
 function Top({ n, onBack }: { n: number; onBack?: () => void }) {
+  const t = useCopy();
   const lang = useYgStore((s) => s.lang);
   const setLang = useYgStore((s) => s.setLang);
   return (
     <div className="yg-ec-top">
       <span style={{ display: "flex", alignItems: "center", gap: 12 }}>
-        {onBack && <button type="button" className="yg-eback" onClick={onBack} aria-label="Назад"><Icon name="caret-left" /></button>}
-        <span className="yg-esteps" role="img" aria-label={`Шаг ${n} из 3`}>{[1, 2, 3].map((i) => <i key={i} className={i === n ? "on" : i < n ? "done" : ""} />)}</span>
+        {onBack && <button type="button" className="yg-eback" onClick={onBack} aria-label={t("Назад")}><Icon name="caret-left" /></button>}
+        <span className="yg-esteps" role="img" aria-label={`${t("Шаг")} ${n} / 3`}>{[1, 2, 3].map((i) => <i key={i} className={i === n ? "on" : i < n ? "done" : ""} />)}</span>
       </span>
       <span className="yg-elangs">{(["RU", "EN", "KK"] as const).map((l) => <button key={l} className="yg-elang" onClick={() => { setLang(l); useLocaleStore.getState().setLocale(l.toLowerCase() as "ru" | "en" | "kk"); }} aria-pressed={lang === l}>{l}</button>)}</span>
     </div>
@@ -49,11 +51,12 @@ function Top({ n, onBack }: { n: number; onBack?: () => void }) {
 }
 
 function Subjects() {
+  const t = useCopy();
   const { go } = useEntry();
   return (
     <EntryView wide>
       <Top n={1} />
-      <h1><Scramble text="Это твои предметы?" delay={300} /></h1>
+      <h1><Scramble text={t("Это твои предметы?")} delay={300} /></h1>
       <div className="yg-elist">
         {CORE_COURSES.map((k, i) => {
           const C = COURSES[k];
@@ -65,16 +68,17 @@ function Subjects() {
             </div>
           );
         })}
-        <div className="yg-erow dash" style={{ ["--d" as string]: "0.46s" }}><span className="yg-echip">GEC</span><span className="yg-erow-t"><b>Электив по выбору</b><small>Выберешь на следующем шаге</small></span></div>
+        <div className="yg-erow dash" style={{ ["--d" as string]: "0.46s" }}><span className="yg-echip">GEC</span><span className="yg-erow-t"><b>{t("Электив по выбору")}</b><small>{t("Выберешь на следующем шаге")}</small></span></div>
       </div>
       <div className="yg-eacts">
-        <button className="yg-ep" onClick={() => go("ob2")}><BtnTex /><Scramble text="Да, всё верно" delay={500} hover /><Icon name="arrow-right" /></button>
+        <button className="yg-ep" onClick={() => go("ob2")}><BtnTex /><Scramble text={t("Да, всё верно")} delay={500} hover /><Icon name="arrow-right" /></button>
       </div>
     </EntryView>
   );
 }
 
 function Electives() {
+  const t = useCopy();
   const { go, back } = useEntry();
   const saved = useYgStore((s) => s.elective);
   const setElective = useYgStore((s) => s.setElective);
@@ -86,7 +90,7 @@ function Electives() {
   return (
     <EntryView wide>
       <Top n={2} onBack={back} />
-      <h1><Scramble text="Выбери электив" delay={200} /></h1>
+      <h1><Scramble text={t("Выбери электив")} delay={200} /></h1>
       <div className="yg-eels">
         {ELECTIVE_KEYS.map((k) => {
           const C = COURSES[k], bl = weekOf(ELECTIVES[k]);
@@ -100,20 +104,21 @@ function Electives() {
         })}
       </div>
       <div className="yg-eweek">
-        <button className="yg-eweek-h" onClick={() => setOpen(!open)} aria-expanded={open}><b>Твоя неделя</b><span>{pairs(total)}</span><Icon name="caret-down" /></button>
+        <button className="yg-eweek-h" onClick={() => setOpen(!open)} aria-expanded={open}><b>{t("Твоя неделя")}</b><span>{pairs(total)}</span><Icon name="caret-down" /></button>
         {open && <div className="yg-eweek-l">{[0, 1, 2, 3, 4, 5].map((d) => {
           const all = dayBlocks(d, list), n = pairCount(all), add = pick ? pairCount(dayBlocks(d, ELECTIVES[pick])) : 0;
-          return <div key={d} className={"yg-eweek-d" + (n ? "" : " off")}><b>{DAYS[d]}</b><span>{n ? pairs(n) : "нет пар"}</span><em>{add ? "+" + add : ""}</em><small>{n ? clock(all[0].s) + "–" + clock(all[all.length - 1].e) : ""}</small></div>;
+          return <div key={d} className={"yg-eweek-d" + (n ? "" : " off")}><b>{DAYS[d]}</b><span>{n ? pairs(n) : t("нет пар")}</span><em>{add ? "+" + add : ""}</em><small>{n ? clock(all[0].s) + "–" + clock(all[all.length - 1].e) : ""}</small></div>;
         })}</div>}
       </div>
       <div className="yg-eacts">
-        <button className="yg-ep" disabled={!pick} onClick={() => { if (pick) { setElective(pick); go("ob3"); } }}><BtnTex /><span>Дальше</span><Icon name="arrow-right" /></button>
+        <button className="yg-ep" disabled={!pick} onClick={() => { if (pick) { setElective(pick); go("ob3"); } }}><BtnTex /><span>{t("Дальше")}</span><Icon name="arrow-right" /></button>
       </div>
     </EntryView>
   );
 }
 
 function Moodle() {
+  const t = useCopy();
   const { back, warp, callbackUrl } = useEntry();
   const router = useRouter();
   const elective = useYgStore((s) => s.elective);
@@ -124,11 +129,11 @@ function Moodle() {
   return (
     <EntryView wide>
       <Top n={3} onBack={back} />
-      <h1><Scramble text="Подключить Moodle?" delay={200} /></h1>
-      <p className="yg-esub">Задания и квизы сами появятся в «Дедлайнах».</p>
+      <h1><Scramble text={t("Подключить Moodle?")} delay={200} /></h1>
+      <p className="yg-esub">{t("Задания и квизы сами появятся в «Дедлайнах».")}</p>
       <div className="yg-eacts" style={{ marginTop: 24 }}>
-        <button className="yg-ep" onClick={() => finish(true)}><BtnTex /><Scramble text="Подключить Moodle" delay={400} hover /></button>
-        <button className="yg-eg" onClick={() => finish(false)} onMouseMove={spotMove}><span>Пропустить</span></button>
+        <button className="yg-ep" onClick={() => finish(true)}><BtnTex /><Scramble text={t("Подключить Moodle")} delay={400} hover /></button>
+        <button className="yg-eg" onClick={() => finish(false)} onMouseMove={spotMove}><span>{t("Пропустить")}</span></button>
       </div>
     </EntryView>
   );

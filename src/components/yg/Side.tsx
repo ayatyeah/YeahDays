@@ -97,9 +97,10 @@ export function SoonDeadlinesCard({ title = "Ближайший дедлайн",
   const ygT = useCopy();
   const { list } = useDeadlines();
   const { loading, now } = useYg();
+  // Сначала то, что ещё впереди; просроченное — свежее вперёд, и только на оставшиеся места.
   const active = list
     .filter((x) => !x.done)
-    .sort((a, b) => a.rel - b.rel)
+    .sort((a, b) => Number(a.rel < 0) - Number(b.rel < 0) || Math.abs(a.rel) - Math.abs(b.rel))
     .slice(0, 3);
   const noLms = !list.length && !loading;
   return (
@@ -109,7 +110,7 @@ export function SoonDeadlinesCard({ title = "Ближайший дедлайн",
       </div>
       {noLms ? (
         <p className="yg-side-note">
-          {ygT("Задания приходят из Moodle.")}<Link href="/settings?s=crs">{ygT("Подключить Moodle")}</Link>
+          {ygT("Задания приходят из Moodle.")}{" "}<Link href="/settings?s=crs">{ygT("Подключить Moodle")}</Link>
         </p>
       ) : active.length ? (
         <ul className="yg-side-list">

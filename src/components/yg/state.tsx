@@ -58,6 +58,7 @@ export function useBack(fn: (() => void) | null) {
 
 export interface Week {
   monday: Date;
+  /** День недели ≥ 7 — та же неделя, но следующая: 7 — её понедельник. */
   /** 0–5 — день недели сегодня, 6 — воскресенье (показываем следующую неделю) */
   today: number;
   nowMin: number;
@@ -78,8 +79,8 @@ export function useWeek(): Week {
     const monday = weekMonday(now);
     const slots = slotsFor(elective);
     const dateOf = (d: number) => addDays(monday, d);
-    const holOf = (d: number) => (hol && d >= 0 && d <= 5 ? holidayOn(dateOf(d)) : null);
-    const blocks = (d: number, split = false) => (holOf(d) ? [] : dayBlocks(d, slots, split));
+    const holOf = (d: number) => (hol && d >= 0 && d % 7 <= 5 ? holidayOn(dateOf(d)) : null);
+    const blocks = (d: number, split = false) => (holOf(d) ? [] : dayBlocks(d % 7, slots, split));
     return { monday, today, nowMin, dateOf, holOf, blocks };
     // now меняется каждые 30 с, но неделя пересчитывается только при смене дня
     // eslint-disable-next-line react-hooks/exhaustive-deps

@@ -74,13 +74,15 @@ export interface NowLine {
 
 /**
  * Строка «сейчас» над расписанием. today — индекс дня недели (6 = воскресенье),
- * blocksOf — пары дня с учётом праздников (пустой список в праздник).
+ * blocksOf — пары дня с учётом праздников (пустой список в праздник);
+ * день 7 и дальше — следующая неделя.
  */
 export function nowLine(today: number, nowMin: number, blocksOf: (d: number) => Block[], holidayOf: (d: number) => Holiday | null): NowLine {
   const nextDayFirst = () => {
     for (let k = 1; k <= 7; k++) {
-      const d = (today + k) % 7;
-      if (d > 5) continue;
+      // В воскресенье показана уже следующая неделя; иначе дни за субботой — 7, 8… (следующая неделя).
+      const d = today === 6 ? k - 1 : today + k;
+      if (d % 7 > 5) continue;
       const bl = blocksOf(d);
       if (bl.length) return { d, b: bl[0] };
     }
@@ -107,7 +109,7 @@ export function nowLine(today: number, nowMin: number, blocksOf: (d: number) => 
   if (nxt) return { kind: "before", k: "Сегодня", t: `Первая пара в ${clock(nxt.s)}`, m: `через ${fmt(nxt.s - nowMin)}`, pct: null, left: "", next: "", holiday: null, target: [today, nxt.s] };
   const nd = nextDayFirst();
   return { kind: today > 5 ? "off" : "after", k: "Сегодня", t: today > 5 ? "Выходной" : list.length ? "На сегодня всё" : "Пар нет",
-    m: nd ? `дальше ${DAYS_FULL[nd.d].toLowerCase()}, ${clock(nd.b.s)}` : "", pct: null, left: "", next: "", holiday: null,
+    m: nd ? `дальше ${DAYS_FULL[nd.d % 7].toLowerCase()}, ${clock(nd.b.s)}` : "", pct: null, left: "", next: "", holiday: null,
     target: nd ? [nd.d, nd.b.s] : null };
 }
 

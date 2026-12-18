@@ -171,7 +171,13 @@ export default function EntryStage({ children }: { children: React.ReactNode }) 
   }, [hrefOf, router]);
 
   const go = useCallback((to: Station) => move(to, false), [move]);
-  const back = useCallback(() => { const to = stackRef.current.pop() ?? (stationRef.current === "start" ? null : "start"); if (to) move(to, true); }, [move]);
+  const back = useCallback(() => {
+    const at = stationRef.current, to = stackRef.current.pop();
+    if (to) { move(to, true); return; }
+    // Онбординг открыли сразу по ссылке (смена электива): человек уже вошёл, ему назад в приложение, а не на вход.
+    if (at?.startsWith("ob")) { router.push(callbackUrl); return; }
+    if (at !== "start") move("start", true);
+  }, [move, router, callbackUrl]);
 
   const warp = useCallback((then: () => void) => {
     spaceRef.current?.fly(APP, 1700, true);

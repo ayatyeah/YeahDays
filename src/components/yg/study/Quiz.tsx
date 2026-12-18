@@ -14,7 +14,7 @@ import { useStudyStore } from "@/store/useStudyStore";
 import { useYgStore } from "@/store/useYgStore";
 import { Icon } from "../Icon";
 import { useYg } from "../state";
-import { BackBtn, L4, lectureKey, useCourse } from "./common";
+import { BackBtn, L4, lectureKey, toTop, useCourse } from "./common";
 
 type Picks = Record<number, number>;
 
@@ -53,23 +53,26 @@ export function Quiz({ id, n }: { id: CourseKey; n: number }) {
       onAgain={() => { setPicks({}); setRevealed({}); setQi(0); setOpen(false); setSeed(seed + 1); setDone(false); }} />
   );
 
-  const Q = qs[qi], ord = order[qi], picked = picks[qi], answered = picked !== undefined && (instant || !!revealed[qi]), right = picked === Q.answer;
-  const goQ = (j: number) => { setAnim({ d: j > qi ? "r" : "l", k: anim.k + 1 }); setQi(j); setOpen(false); };
-  const finish = () => { const ok = qs.filter((q, j) => picks[j] === q.answer).length; saveScore(lectureKey(id, n), Math.round((ok / qs.length) * 100)); setDone(true); };
+  // До «Проверить ответ» ни точки, ни вибрация не выдают, верный ли вариант.
+  const shown = (j: number) => instant || !!revealed[j];
+  const buzz = (good: boolean) => { try { navigator.vibrate?.(good ? 8 : [12, 40, 12]); } catch { /* без вибрации */ } };
+  const Q = qs[qi], ord = order[qi], picked = picks[qi], answered = picked !== undefined && shown(qi), right = picked === Q.answer;
+  const goQ = (j: number) => { setAnim({ d: j > qi ? "r" : "l", k: anim.k + 1 }); setQi(j); setOpen(false); toTop(); };
+  const finish = () => { const ok = qs.filter((q, j) => picks[j] === q.answer).length; saveScore(lectureKey(id, n), Math.round((ok / qs.length) * 100)); setDone(true); toTop(); };
   const letter = (orig: number) => L4[ord.indexOf(orig)];
 
   return (
     <div className="yg-st yg-st-page yg-st-qwrap" style={{ ["--c" as string]: C.color }}>
       <div className="yg-st-qtop"><BackBtn href={back} label={`Лекция ${n + 1}`} /><span className="yg-st-mono">{qi + 1} / {qs.length}</span></div>
       <h1 className="yg-st-qtitle">{L.title}</h1>
-      <div className="yg-st-dots" aria-hidden="true">{qs.map((q, j) => <i key={j} className={[j === qi ? "on" : "", picks[j] === undefined ? "" : picks[j] === q.answer ? "ok" : "bad"].join(" ")} />)}</div>
+      <div className="yg-st-dots" aria-hidden="true">{qs.map((q, j) => <i key={j} className={[j === qi ? "on" : "", picks[j] === undefined ? "" : !shown(j) ? "sel" : picks[j] === q.answer ? "ok" : "bad"].join(" ")} />)}</div>
       <div key={qi + ":" + anim.k} className={"yg-st-qcard" + (anim.d ? ` yg-st-qin-${anim.d}${anim.k % 2}` : "")}>
         <p className="yg-st-q">{Q.q}</p>
         <div className="yg-st-opts">
           {ord.map((o, j) => {
             const cls = answered ? (o === Q.answer ? "ok" : o === picked ? "bad" : "dim") : "";
             return (
-              <button key={o} className={"yg-st-opt " + cls} aria-pressed={picked === o} disabled={answered} onClick={() => { try { navigator.vibrate?.(o === Q.answer ? 8 : [12, 40, 12]); } catch { /* без вибрации */ } setPicks({ ...picks, [qi]: o }); }}>
+              <button key={o} className={"yg-st-opt " + cls} aria-pressed={picked === o} disabled={answered} onClick={() => { buzz(!instant || o === Q.answer); setPicks({ ...picks, [qi]: o }); }}>
                 <span className="yg-st-key">{L4[j]}</span><span className="yg-st-ot">{Q.options[o]}</span>
                 {answered && o === Q.answer && <Icon name="check-circle" fill className="yg-st-opt-ic" />}
                 {answered && o === picked && !right && <Icon name="x-circle" fill className="yg-st-opt-ic" />}
@@ -77,7 +80,7 @@ export function Quiz({ id, n }: { id: CourseKey; n: number }) {
             );
           })}
         </div>
-        {picked !== undefined && !answered && <button className="yg-set-btn primary" onClick={() => setRevealed(r => ({ ...r, [qi]: true }))}>Проверить ответ</button>}
+        {picked !== undefined && !answered && <button className="yg-set-btn primary" onClick={() => { buzz(right); setRevealed(r => ({ ...r, [qi]: true })); }}>Проверить ответ</button>}
         {answered && (
           <div className={"yg-st-why " + (right ? "ok" : "bad")} role="status">
             <b><Icon name={right ? "check-circle" : "x-circle"} fill />{right ? "Верно" : "Неверно"}</b>
@@ -118,17 +121,20 @@ export function MockTest({ id }: { id: CourseKey }) {
   useEffect(() => { finishRef.current = () => { if (done) return; const ok = qs.filter((q, j) => picks[j] === q.answer).length; saveMock(id, Math.round((ok / Math.max(1, qs.length)) * 100)); setConfirm(false); setDone(true); }; });
   useEffect(() => {
     if (done || !mock) return;
-    const t = window.setInterval(() => setLeft((s) => { if (s <= 1) { window.clearInterval(t); window.setTimeout(() => finishRef.current(), 0); return 0; } return s - 1; }), 1000);
-    return () => window.clearInterval(t);
+    // Считаем от момента окончания: в фоновой вкладке таймеры замедляются, и обратный отсчёт отставал.
+    const endAt = Date.now() + mock.minutes * 60_000;
+    const tick = () => { const s = Math.max(0, Math.ceil((endAt - Date.now()) / 1000)); setLeft(s); if (!s) { window.clearInterval(t); finishRef.current(); } };
+    const t = window.setInterval(tick, 1000);
+    document.addEventListener("visibilitychange", tick);
+    return () => { window.clearInterval(t); document.removeEventListener("visibilitychange", tick); };
   }, [done, mock]);
   if (!m || !mock || !qs.length) return null;
   if (done) return (
     <Result title={mock.name} sub={C.code} qs={qs} picks={picks} color={C.color} backHref={"/courses/" + id} backLabel={C.code}
-      onFix={(j) => { setDone(false); setTi(j); setLeft(Math.max(left, 60)); }}
       onAgain={() => { setPicks({}); setFlags({}); setTi(0); setLeft(mock.minutes * 60); setDone(false); }} />
   );
   const Q = qs[ti], ord = order[ti], answeredN = Object.keys(picks).length, flagN = Object.values(flags).filter(Boolean).length;
-  const goT = (j: number) => { setAnim({ d: j > ti ? "r" : "l", k: anim.k + 1 }); setTi(j); };
+  const goT = (j: number) => { setAnim({ d: j > ti ? "r" : "l", k: anim.k + 1 }); setTi(j); toTop(); };
   const mm = Math.floor(left / 60), ss = String(left % 60).padStart(2, "0");
 
   return (
@@ -172,8 +178,10 @@ const CONF = Array.from({ length: 16 }, (_, i) => { const a = (i / 16) * Math.PI
 
 export function Result({ title, sub, qs, picks, color, backHref, backLabel, onFix, onAgain }: {
   title: string; sub: string; qs: Question[]; picks: Picks; color: string; backHref: string; backLabel: string;
-  onFix: (j: number) => void; onAgain: () => void;
+  /** Открыть вопрос с разбором. Без него (пробный экзамен) кнопка ведёт к списку ошибок ниже: сам экзамен уже сдан. */
+  onFix?: (j: number) => void; onAgain: () => void;
 }) {
+  const errorsRef = useRef<HTMLHeadingElement>(null);
   const ok = qs.filter((q, j) => picks[j] === q.answer).length;
   const skip = qs.filter((_, j) => picks[j] === undefined).length;
   const pct = Math.round((ok / qs.length) * 100);
@@ -199,11 +207,11 @@ export function Result({ title, sub, qs, picks, color, backHref, backLabel, onFi
         </div>
       </section>
       <div className="yg-st-acts">
-        {miss.length > 0 && <button className="yg-st-btn pri" onClick={() => onFix(miss[0])}><Icon name="target" />Разобрать ошибки</button>}
+        {miss.length > 0 && <button className="yg-st-btn pri" onClick={() => (onFix ? onFix(miss[0]) : errorsRef.current?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }))}><Icon name="target" />Разобрать ошибки</button>}
         <button className="yg-st-btn" onClick={onAgain}><Icon name="arrow-counter-clockwise" />Пройти заново</button>
       </div>
       {miss.length > 0 && <>
-        <h2 className="yg-st-cap">Ошибки</h2>
+        <h2 className="yg-st-cap" ref={errorsRef}>Ошибки</h2>
         <div className="yg-st-miss">
           {miss.map((j) => (
             <div key={j} className="yg-st-mcard">

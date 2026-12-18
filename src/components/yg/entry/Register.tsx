@@ -43,7 +43,7 @@ export default function Register() {
       return;
     }
     // Аккаунт создан, даже если отдельный автовход не удался.
-    if (await credentialsSignIn(email, p1).catch(() => false)) after();
+    if (await credentialsSignIn(email, p1).catch(() => false)) void after();
     else router.replace(e.hrefOf("email"));
   }
 

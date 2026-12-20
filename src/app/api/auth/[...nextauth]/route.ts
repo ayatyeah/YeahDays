@@ -1,8 +1,13 @@
+import type { NextRequest } from "next/server";
 import { handlers } from "@/auth";
+import { withoutSessionRenewal } from "@/lib/sessionCookies";
 
-/**
- * Маршрут Auth.js. Здесь какое-то время жила диагностика входа через
- * Google (логировала имена кук в колбэке) — убрана: на каждый запрос она
- * писала в лог Railway, а причину так и не показала.
- */
-export const { GET, POST } = handlers;
+export async function GET(request: NextRequest) {
+  const response = await handlers.GET(request);
+  if (request.nextUrl.pathname === "/api/auth/session") {
+    return withoutSessionRenewal(response);
+  }
+  return response;
+}
+
+export const { POST } = handlers;

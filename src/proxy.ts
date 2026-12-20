@@ -3,6 +3,7 @@ import { auth } from '@/auth';
 import { needsLogin } from '@/lib/publicPaths';
 import { APP_MODE_COOKIE } from '@/lib/appMode';
 import { allowedMutationOrigin } from '@/lib/requestSecurity';
+import { withoutSessionRenewal } from '@/lib/sessionCookies';
 /**
  * Куда вести гостя с закрытой страницы. Кука yg-version (её ставит
  * /api/app-mode каждому вошедшему при каждом открытии приложения, живёт
@@ -18,7 +19,7 @@ const protectPage = auth(req => {
   return NextResponse.redirect(to);
 });
 
-export default function proxy(req: NextRequest) {
+export default async function proxy(req: NextRequest) {
   const path = req.nextUrl.pathname;
   // OAuth callback form posts are checked by Auth.js state/PKCE validation.
   if(path.startsWith('/api/') && !path.startsWith('/api/auth/callback/') && !allowedMutationOrigin(req)) return NextResponse.json({error:'invalid_origin'},{status:403,headers:{'Cache-Control':'private, no-store'}});
@@ -27,6 +28,11 @@ export default function proxy(req: NextRequest) {
   // The RMT version picker was removed: old links open the main page.
   if(path==='/versions')return NextResponse.redirect(new URL('/',req.nextUrl.origin));
   if (!needsLogin(path)) return;
-  return protectPage(req, { params: Promise.resolve({}) });
+  const response = await protectPage(req, { params: Promise.resolve({}) });
+  // RSC prefetches and service-worker warmups may finish after sign-out.
+  if (response && req.headers.get('sec-fetch-dest') !== 'document') {
+    return withoutSessionRenewal(response);
+  }
+  return response;
 }
 export const config={matcher:['/api/:path*','/((?!api|_next/static|_next/image|.*\\..*).*)']};

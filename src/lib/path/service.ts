@@ -19,7 +19,7 @@ import { blockedIds } from "@/lib/communityDb";
 import { requireMember as requireCommunityMember } from "@/lib/socialDb";
 import { generateSkillMap, generateUnit } from "./ai";
 import { LEVEL_DIFFICULTY } from "./elo";
-import { isMastered, planDay, recommend, reviewDue, type MasteryState } from "./pathway";
+import { isMastered, planDay, plannedMinutes, recommend, reviewDue, type MasteryState } from "./pathway";
 import { paragraphs } from "./validate";
 
 export class PathError extends Error {
@@ -216,6 +216,11 @@ export async function goalView(userId: string, goalId: string) {
     member.role === "owner" ? prisma.pathReport.findMany({ where: { goalId, resolved: false }, orderBy: { createdAt: "desc" }, take: 30 }) : Promise.resolve([]),
   ]);
   const ranked = recommend({ skills, units, mastery: masteryBy, progress: progressBy, deadline: member.deadline, today: day, now });
+  const plan = checkIn ? planDay(ranked, checkIn).map((step) => ({
+    ...step,
+    plannedMinutes: plannedMinutes(step),
+  })) : null;
+  const usedMinutes = plan?.reduce((total, step) => total + step.plannedMinutes, 0) ?? 0;
   // Ключ ответа в жалобе на вопрос владелец видит, только если сам уже на него отвечал.
   const reportedQuestions = reports.filter((r) => r.target === "question").map((r) => r.targetId);
   const attempted = new Set(reportedQuestions.length ? (await prisma.pathAttempt.findMany({ where: { userId, questionId: { in: reportedQuestions } }, select: { questionId: true } })).map((a) => a.questionId) : []);
@@ -237,7 +242,8 @@ export async function goalView(userId: string, goalId: string) {
     today: day,
     checkIn: checkIn ? { energy: checkIn.energy, minutes: checkIn.minutes } : null,
     checkInDefaults: { energy: lastCheckIn?.energy ?? 3, minutes: lastCheckIn?.minutes ?? member.minutes },
-    plan: checkIn ? planDay(ranked, checkIn) : null,
+    plan,
+    planSummary: checkIn ? { usedMinutes, remainingMinutes: checkIn.minutes - usedMinutes } : null,
     recommendations: ranked.slice(0, 8),
     skills: skills.map((s) => {
       const m = masteryBy[s.id];

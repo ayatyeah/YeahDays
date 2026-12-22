@@ -105,7 +105,6 @@ export default function GoalPage({ goalId }: { goalId: string }) {
   const due = view.skills.filter((s) => s.reviewDue);
   const done = view.units.filter((u) => u.completed).length;
   const mastered = view.skills.filter((s) => s.mastered).length;
-  const planMinutes = (view.plan ?? []).reduce((n, p) => n + (p.review ? Math.min(p.minutes, 3) : p.minutes), 0);
   const report = [...view.skills].sort((a, b) => (a.mastery === null ? 2 : a.mastery) - (b.mastery === null ? 2 : b.mastery));
   const inviteUrl = view.circle.invite && typeof window !== "undefined" ? `${window.location.origin}/learn/join/${view.circle.invite}` : "";
 
@@ -178,16 +177,19 @@ export default function GoalPage({ goalId }: { goalId: string }) {
             <section className="path-card path-stack" aria-label={tx("План на сегодня")}>
               <div className="path-row">
                 <h2 className="path-grow">{tx("План на сегодня")}</h2>
-                <span className="path-muted">{tx("{0} из {1} мин", {"0": planMinutes, "1": view.checkIn.minutes})}</span>
+                <span className="path-muted">{tx("{0} из {1} мин", {"0": view.planSummary?.usedMinutes ?? 0, "1": view.checkIn.minutes})}</span>
                 <button className="path-link" onClick={() => setEditCheckIn(true)}>{tx("Изменить")}</button>
               </div>
+              {view.planSummary && view.planSummary.remainingMinutes > 0 && (
+                <p className="path-muted">{tx("Свободно: {0} мин", {"0": view.planSummary.remainingMinutes})}</p>
+              )}
               {(view.plan ?? []).length === 0 && <p className="path-muted">{view.recommendations.length ? tx("В свободные минуты сегодня ничего не помещается — попробуй выбрать больше времени.") : tx("Сейчас всё освоено. Загляни, когда подойдёт повторение.")}</p>}
               {(view.plan ?? []).map((p) => (
                 <div key={p.unitId} className="path-plan-item">
                   <div className="path-row">
                     <b className="path-grow" data-no-i18n>{p.title}</b>
                     {p.review && <span className="path-chip warn">{tx("повторение")}</span>}
-                    <span className="path-chip">{tx("{0} мин", {"0": p.review ? Math.min(p.minutes, 3) : p.minutes})}</span>
+                    <span className="path-chip">{tx("{0} мин", {"0": p.plannedMinutes})}</span>
                   </div>
                   <p className="path-reason">{p.reason.text}</p>
                   {open === p.unitId && (

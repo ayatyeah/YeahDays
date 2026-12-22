@@ -173,7 +173,7 @@ const engines = { webkit, chromium };
  */
 // E2E_ENGINE=chromium — запасной вариант, когда WebKit на машине не запускается.
 export async function session({ user, engine = process.env.E2E_ENGINE || "webkit", permissions, initScript, serviceWorkers = "allow" } = {}) {
-  const browser = await engines[engine].launch();
+  const browser = await engines[engine].launch({ executablePath: process.env.E2E_BROWSER_PATH });
   const context = await browser.newContext({
     ...devices["iPhone 13"],
     baseURL: BASE,

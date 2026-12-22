@@ -173,6 +173,10 @@ export interface CheckIn {
  * План на сегодня: жадно по приоритету, пока хватает свободных минут. При
  * энергии 1–2 сначала повторения, потом короткие юниты.
  */
+export function plannedMinutes(item: Pick<Recommendation, "review" | "minutes">) {
+  return item.review ? Math.min(item.minutes, 3) : item.minutes;
+}
+
 export function planDay(ranked: Recommendation[], checkIn: CheckIn) {
   const lowEnergy = checkIn.energy <= 2;
   const ordered = lowEnergy
@@ -181,7 +185,7 @@ export function planDay(ranked: Recommendation[], checkIn: CheckIn) {
   const plan: Recommendation[] = [];
   let left = Math.max(0, checkIn.minutes);
   for (const item of ordered) {
-    const cost = item.review ? Math.min(item.minutes, 3) : item.minutes;
+    const cost = plannedMinutes(item);
     if (cost <= left) {
       plan.push(item);
       left -= cost;

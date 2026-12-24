@@ -704,14 +704,14 @@
 .ym-srow.wrap .yg-chips{justify-content:flex-start}
 .ym-srow.wrap .yg-set-seg{flex-wrap:wrap}
 /* ---- нижняя панель ---- */
-.ym-nav{--nav-surface:#141418;--nav-edge:rgba(var(--y-tint,255,255,255),0.10);position:absolute;left:max(12px, env(safe-area-inset-left));right:max(12px, env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom));z-index:20;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));height:66px;padding:0 6px;border-radius:var(--r-xl,24px);background:var(--nav-surface);box-shadow:inset 0 0 0 1px var(--nav-edge),0 14px 28px -14px #0008;isolation:isolate}
+.ym-nav{--nav-surface:#141418;--nav-edge:rgba(var(--y-tint,255,255,255),0.10);position:absolute;left:max(12px, env(safe-area-inset-left));right:max(12px, env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom));z-index:20;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));height:66px;padding:0 6px;border-radius:var(--r-xl,24px);background:var(--nav-surface);box-shadow:inset 0 0 0 1px var(--nav-edge),0 14px 28px -14px #0008;isolation:isolate}
 .ym-nav{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .ym::after{content:'';position:absolute;left:0;right:0;bottom:0;height:96px;background:linear-gradient(rgba(11,11,13,0),#0B0B0D 72%);pointer-events:none;z-index:19;transition:opacity .3s}
 .ym.navoff::after{opacity:0}
 .yg .ym-ni{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:0;border:0;background:transparent;color:var(--y-muted,#A1A1AA);font-family:inherit;transition:color .3s}
 .yg .ym-ni.on{color:var(--y-strong,#fff)}
-.ym-nav-slider{position:absolute;inset:7px auto 7px 6px;width:calc((100% - 12px) / 5);pointer-events:none;transform:translateX(var(--nav-drag-x,calc(var(--nav-index) * 100%)));transition:transform .43s cubic-bezier(.24,.72,.24,1)}
-.ym-nav-highlight{position:absolute;inset:0 3px;border-radius:var(--r-l,18px);background:color-mix(in srgb,var(--acc) 17%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc) 24%,transparent);animation:ym-nav-settle .43s both}
+.ym-nav-slider{position:absolute;inset:7px auto 7px 6px;width:calc((100% - 12px) / 6);pointer-events:none;transform:translateX(var(--nav-drag-x,calc(var(--nav-index) * 100%)));transition:transform .43s cubic-bezier(.24,.72,.24,1)}
+.ym-nav-highlight{position:absolute;inset:0 1px;border-radius:var(--r-l,18px);background:color-mix(in srgb,var(--acc) 17%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc) 24%,transparent);animation:ym-nav-settle .43s both}
 .ym-nav-highlight::before{content:"";position:absolute;top:0;left:50%;width:24px;height:3px;border-radius:0 0 4px 4px;transform:translateX(-50%);background:var(--acc)}
 .ym-nav.scrub .ym-nav-slider{transition:none}
 .ym-nav.scrub .ym-nav-highlight{animation:none;transform:scale(1.05,.94)}
@@ -734,11 +734,11 @@
 .ym-nav.chat .ym-nav-slider{opacity:0}
 .yg .ym-ai-launch:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 :root[data-theme=light] .ym-nav{--nav-surface:#fff;--nav-edge:#d6dce7}
-@media(max-width:350px){.ym .ym-ni-l{font-size:10px}}
+@media(max-width:374px){.ym .ym-ni-l{font-size:10px;letter-spacing:-.02em}}
 .ym-ni-ic{position:relative;width:26px;height:26px;display:flex;align-items:center;justify-content:center}
 .ym-ni-ic svg{width:24px;height:24px}
 .ym-ni-l{position:relative}
-.ym-ni-l{font:600 11px/14px var(--yg-sans);letter-spacing:.01em}
+.ym-ni-l{font:600 11px/14px var(--yg-sans);letter-spacing:-.01em}
 .yg a.ym-workspace-link{display:inline-flex;align-items:center;align-self:center;gap:7px;min-height:44px;padding:0 10px;border-radius:var(--r-m,14px);background:var(--y-card,#131317);color:var(--y-ink,#ededef);box-shadow:inset 0 0 0 1px rgba(var(--y-tint,255,255,255),0.09);font-size:13px;font-weight:600;flex:none}
 .ym-av{width:24px;height:24px;border-radius:50%;background:var(--y-card2,#2A2A31);color:var(--y-body,#D4D4D8);display:flex;align-items:center;justify-content:center;font:700 12px var(--yg-sans);transition:box-shadow .3s,background .3s}
 .ym-ni.on .ym-av{background:var(--acc);color:#0B0B0D;box-shadow:0 0 0 2px #141418,0 0 0 3.5px var(--acc)}

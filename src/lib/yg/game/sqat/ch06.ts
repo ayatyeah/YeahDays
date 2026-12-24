@@ -1,0 +1,62 @@
+import { chapter, q } from "./types";
+
+export default chapter({
+  n: 6, lecture: 1, title: "Гнездо дефектов", topic: "Жизнь дефекта, баг-репорт, severity и priority", src: "Лекция 1, слайды 48–55",
+  color: "#FF7AA8", theme: "hive", plan: "S^L>P>FvLvQ<PvF<B", vaults: [[4, ">"]],
+  foes: ["beetle", "splitter", "wasp", "ghost"],
+  intro: [
+    { who: "tester", text: "Тут матка. Каждый закрытый баг она открывает заново." },
+    { who: "hero", text: "Reopened?" },
+    { who: "tester", text: "Reopened, Reopened, Reopened. Если не описать её нормальным репортом, разработчик ответит «у меня не воспроизводится»." },
+  ],
+  cards: [
+    { title: "Bug или defect", src: "слайд 49", key: "Expected ≠ actual → defect.",
+      body: "- **Bug**: следствие ошибки в коде.\n- **Defect**: отклонение от требований пользователя или бизнеса. Находят, когда **actual result** расходится с **expected result**.\n- В индустрии слова взаимозаменяемы. Другие имена: issue, problem, incident, ticket." },
+    { title: "Жизненный цикл дефекта", src: "слайд 50", key: "New → Assigned → In progress → Fixed → Retest → Closed. Тест упал — Reopened.",
+      body: "New → Assigned → In progress → Fixed → Retest → **Closed**.\nНа входе менеджер решает: это дефект? в scope? уже был?\n- **Rejected**: не дефект.\n- **Duplicate**: уже описан.\n- **Deferred**: настоящий, но не для этого релиза.\n- **Reopened**: фикс не помог, или закрытый баг вернулся в новом релизе." },
+    { title: "Анатомия баг-репорта", src: "слайды 51, 53", key: "Точные шаги, expected и actual, версия и окружение.",
+      body: "Поля: **Defect ID**, Description, Version, **Steps**, Date raised, Reference, Detected by, **Status**, Fixed by, Date closed, **Severity**, **Priority**.\n> BUG-1027 · Checkout: кнопка Pay ничего не делает, если карта действует до 2030 года. v2.4.1, Chrome 131, Windows 11, test server. Пять шагов. Expected: оплата проходит, открывается подтверждение. Actual: ничего, в консоли «Invalid date», с 12/29 работает. High / High." },
+    { title: "Severity и priority", src: "слайд 52", key: "Severity — насколько больно (QA). Priority — насколько срочно (бизнес).",
+      body: "- **High / High**: оплата не работает ни у кого.\n- **High severity, low priority**: падение при экспорте в формат десятилетней давности, которым почти никто не пользуется.\n- **Low severity, high priority**: опечатка в **названии компании** на главной.\n- **Low / Low**: кривая подпись на редкой странице настроек." },
+    { title: "Планирование тестов", src: "слайд 54", key: "Test plan пишут вместе с требованиями, до начала реализации.",
+      body: "- Покрывает все виды и фазы тестирования. Отвечает: who, why, when, what.\n- Создаётся вместе с требованиями, функциональной спецификацией и high-level design.\n- Должен быть готов **до начала реализации**.\nВнутри: цели, расписание, стратегии, тест-кейсы (процедура, данные, ожидаемый результат), порядок действий при проблемах." },
+  ],
+  questions: [
+    q(0, "Когда фиксируют дефект?", ["Когда actual result не совпал с expected result", "Когда тест шёл дольше обычного", "Когда разработчик согласился, что ошибся в коде", "Когда покрытие упало ниже 80%"], "Expected ≠ actual → defect."),
+    q(0, "Чем по определению лекции defect отличается от bug?", ["Defect — отклонение от требований, bug — следствие ошибки в коде", "Defect находит клиент после релиза, bug — разработчик до релиза", "Defect всегда критический, bug — мелкий", "Defect бывает в документах, bug — только в интерфейсе"], "На практике слова взаимозаменяемы, но определения такие."),
+    q(1, "Фикс готов, повторный тест снова упал. Какой статус?", ["Reopened", "Rejected", "Deferred", "Duplicate"], "Test fails → Reopened. Он же ставится, если закрытый баг вернулся в новом релизе."),
+    q(1, "Баг настоящий, но чинить решили в следующем релизе. Какой статус?", ["Deferred", "Rejected", "Closed", "Reopened"], "Deferred: valid, but not for this release."),
+    q(1, "Менеджер решил, что поведение верное и это не дефект. Какой статус?", ["Rejected", "Deferred", "Duplicate", "Retest"], "Is it valid? Нет → Rejected."),
+    q(1, "Что идёт сразу после статуса Fixed?", ["Retest", "Closed", "Assigned", "In progress"], "Закрыть можно только после успешной повторной проверки."),
+    q(1, "Коллега уже описал этот баг вчера. Что получит твой репорт?", ["Duplicate", "Rejected", "Reopened", "Deferred"], "Already reported → Duplicate."),
+    q(2, "Какие шаги в баг-репорте хорошие?", ["Точные и нумерованные, с данными, чтобы любой повторил", "Короткие, без лишних данных: «оплата не работает, проверьте»", "С догадкой, кто из разработчиков виноват", "Только скриншот, без текста"], "Exact steps to reproduce, со скриншотами."),
+    q(2, "Зачем в BUG-1027 написано «с картой 12/29 работает»?", ["Сужает причину: ломается именно 2030 год", "Доказывает, что тестировщик проверил все карты", "Снижает severity дефекта", "Заменяет шаги воспроизведения"], "Контраст работает / не работает сразу ведёт разработчика к разбору даты."),
+    q(3, "Кто обычно ставит priority?", ["Бизнес", "QA", "Компилятор", "Бета-тестеры"], "Severity — QA, priority — бизнес."),
+    q(3, "Опечатка в названии компании на главной странице. Что ставим?", ["Low severity, high priority", "High severity, low priority", "High severity, high priority", "Low severity, low priority"], "Программе не больно, а репутации больно: чинить срочно."),
+    q(3, "Приложение падает при экспорте в древний формат, которым никто не пользуется. Что ставим?", ["High severity, low priority", "Low severity, high priority", "High severity, high priority", "Low severity, low priority"], "Падение — серьёзно, но срочности нет."),
+    q(3, "Что измеряет severity?", ["Насколько сильно дефект вредит приложению", "Как срочно его надо исправить", "Сколько часов займёт исправление", "Насколько срочно его ждёт бизнес и заказчик"], "Severity = impact, priority = urgency."),
+    q(4, "Когда должен быть готов test plan?", ["До начала реализации", "После кодирования", "После первого релиза", "Когда найден первый баг"], "Should be done before implementation starts."),
+    q(4, "Из чего состоит тест-кейс в плане?", ["Процедура, данные, ожидаемый результат", "Автор кода, дата, бюджет", "Severity, priority, статус и имя тестировщика", "Только название функции"], "Test cases: procedure, data, expected result. Severity и статус — это баг-репорт."),
+  ],
+  puzzles: [
+    { kind: "order", card: 1, title: "Жизнь дефекта", ask: "Проведи баг от рождения до смерти", items: ["New", "Assigned", "In progress", "Fixed", "Retest", "Closed"], why: "Исправленный баг закрывают только после retest. Тест упал — Reopened и по кругу." },
+    { kind: "sort", card: 3, title: "Больно или срочно", ask: "Severity / Priority: разнеси дефекты", bins: [
+      { name: "High / High", items: ["Оплата не работает"] },
+      { name: "High / Low", items: ["Краш экспорта в старый формат"] },
+      { name: "Low / High", items: ["Опечатка в имени компании"] },
+      { name: "Low / Low", items: ["Кривая подпись в настройках"] },
+    ], why: "Первое слово — severity (вред приложению), второе — priority (срочность для бизнеса)." },
+  ],
+  boss: { key: "queen", name: "МАТКА БАГОВ", title: "Status: Reopened", attacks: ["summon", "charge", "radial"], shields: 6,
+    intro: [
+      { who: "boss", text: "Закройте меня. Я откроюсь снова. Я ВСЕГДА открываюсь снова." },
+      { who: "hero", text: "Шаги воспроизведения: один — войти в гнездо. Два — достать меч." },
+      { who: "boss", text: "НЕ ВОСПРОИЗВОДИТСЯ!" },
+    ],
+    outro: [
+      { who: "tester", text: "Retest прошёл. Status: Closed." },
+      { who: "mentor-cheer", text: "Первая лекция пройдена! Дальше учимся не просто бить баги, а управлять процессом." },
+    ] },
+  trials: [{ kind: "set", ask: "Менеджер смотрит на новый баг. Какими статусами он может закрыть вопрос без фикса?", right: ["Rejected", "Duplicate", "Deferred"], wrong: ["Fixed", "Retest", "In progress"] }],
+  artifact: { name: "Книга репортов", desc: "Баги роняют вдвое больше токенов, и они сами летят к тебе.", effect: "magnet" },
+});

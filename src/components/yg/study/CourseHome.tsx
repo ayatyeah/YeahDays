@@ -9,6 +9,7 @@ import { plural } from "@/lib/yg/time";
 import { spotMove } from "../fx";
 import { Icon } from "../Icon";
 import { useYg } from "../state";
+import GameEntry from "./GameEntry";
 import { BackBtn, lectureKey, qWord, useCourse } from "./common";
 
 export default function CourseHome({ id, children }: { id: CourseKey; children?: ReactNode }) {
@@ -56,6 +57,7 @@ export default function CourseHome({ id, children }: { id: CourseKey; children?:
           {m.mock && <Tool onClick={() => go(base + "/test", "push")} c="#FFB86B" icon="timer" t={m.mock.name} s={`${qWord(m.mock.questions.length)} · ${m.mock.minutes} мин${mockBest !== undefined ? ` · лучший ${mockBest}%` : ""}`} />}
         </div>
       </div>
+      {id === "sqat" && <GameEntry />}
       <h2 className="yg-st-cap">Лекции</h2>
       <ol className="yg-st-lecs">
         {rows.map((r) => (

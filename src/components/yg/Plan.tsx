@@ -69,7 +69,7 @@ function MobilePlan({ initial }: { initial: 0 | 1 }) {
       end: (dx) => {
         const w = width(), cur = idxRef.current;
         // С «Дедлайнов» дальше влево — следующий раздел, как свайп между вкладками.
-        if (cur === 1 && dx < -w * 0.3) { place(-w, true); go("/feed"); return; }
+        if (cur === 1 && dx < -w * 0.3) { place(-w, true); go("/music"); return; }
         const to = Math.abs(dx) > w * 0.22 ? (Math.max(0, Math.min(1, cur + (dx < 0 ? 1 : -1))) as 0 | 1) : cur;
         show(to);
       },

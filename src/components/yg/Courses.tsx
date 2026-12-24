@@ -1,5 +1,6 @@
 "use client";
 import { useCopy } from "@/i18n/useCopy";
+import Link from "next/link";
 import type { ReactNode } from "react";
 
 import CourseLink from "@/app/events/courses/kt-m094/CourseLink";
@@ -7,7 +8,7 @@ import { useYgStore } from "@/store/useYgStore";
 import { useAccountElective } from "./electiveSync";
 import { COURSES, SCHEDULE_ORDER, type CourseKey } from "@/lib/yg/data";
 import { plural } from "@/lib/yg/time";
-import { Icon } from "./Icon";
+import { Icon, SoftIcon } from "./Icon";
 import { useBack, useDeadlines, useYg } from "./state";
 
 function useCourses() {
@@ -35,6 +36,7 @@ export function Courses() {
     <header className={isMob ? "ym-hd" : "yg-courses-heading"}>
       <div><h1>{ygT("Курсы")}</h1><p>{ygT("Семестровые курсы и подготовка к экзаменам")}</p></div>
     </header>
+    <Link href="/courses/sqat/game" prefetch={false} className="yg-exams-card yg-game-card"><span className="yg-exams-ic"><SoftIcon name="game" /></span><span className="yg-exams-t"><span className="yg-exams-k">{ygT("Игра")}</span><b>SQAT Quest</b></span><Icon name="arrow-right" /></Link>
     {isMob && loading ? <div className="ym-sk-wrap">{courses.map(c => <div key={c.key} className="ym-sk-crs"><i className="ym-sk" /></div>)}</div> :
       <div className="yg-folder-grid">
         {courses.map(c => <button key={c.key} className="yg-course-folder" onClick={() => go("/courses/" + c.key, "push")} style={{ ["--c" as string]: c.color }}>

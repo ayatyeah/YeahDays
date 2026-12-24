@@ -269,27 +269,29 @@ function ClassSheet({ at, onClose }: { at: [number, number]; onClose: () => void
 
 /* ================= Телефон ================= */
 
-/** Нижняя панель: «План» = расписание + дедлайны (переключатель вверху), освободившееся место — «Лента». */
+/**
+ * Нижняя панель — пять мест вместе с ИИ, больше на телефоне тесно. «План» =
+ * расписание + дедлайны, «Медиа» = музыка + лента (переключатели вверху),
+ * игра открывается карточкой в «Курсах».
+ */
 const MNAV = [
   { href: "/schedule", label: "План", icon: "calendar-blank" },
-  { href: "/feed", label: "Лента", icon: "film-slate" },
-  { href: "/music", label: "Музыка", icon: "music" },
+  { href: "/music", label: "Медиа", icon: "music" },
   { href: "/courses", label: "Курсы", icon: "books" },
-  { href: "/courses/sqat/game", label: "Игра", icon: "game" },
   { href: "/profile", label: "Профиль", icon: null },
 ];
 const PROFILE_TAB = MNAV.length - 1;
 /** Кнопка ИИ стоит в середине: перед вкладкой с этим номером. */
-const AI_AT = 3;
+const AI_AT = 2;
 function tabIndex(path: string) {
   const index = MNAV.findIndex(n => path === n.href || path.startsWith(n.href + "/"));
   return index < 0 ? PROFILE_TAB : index;
 }
-/** Разделы в порядке панели — для свайпа между ними. Игры здесь нет: она на весь экран, случайный свайп не должен в неё уводить. */
-const SWIPE_TABS = ["/schedule", "/feed", "/music", "/chat", "/courses", "/profile"];
+/** Разделы в порядке панели — для свайпа между ними. */
+const SWIPE_TABS = ["/schedule", "/music", "/chat", "/courses", "/profile"];
 const isChat = (path: string) => path === "/chat" || path.startsWith("/chat/");
 /** -1 — открыт ИИ-чат: подсветка встаёт под кнопку ИИ в середине панели. */
-const tabOf = (path: string) => (isChat(path) ? -1 : path === "/deadlines" || path.startsWith("/deadlines/") ? 0 : path.startsWith("/settings") || path.startsWith("/account") || path === "/today" || path.startsWith("/today/") ? PROFILE_TAB : path === "/events" || path.startsWith("/events/") ? AI_AT : tabIndex(path));
+const tabOf = (path: string) => (isChat(path) ? -1 : path === "/deadlines" || path.startsWith("/deadlines/") ? 0 : path === "/feed" || path.startsWith("/feed/") ? 1 : path.startsWith("/settings") || path.startsWith("/account") || path === "/today" || path.startsWith("/today/") ? PROFILE_TAB : path === "/events" || path.startsWith("/events/") ? AI_AT : tabIndex(path));
 
 function Mobile({ path, calm, pendingAnim, sheet, setSheet, ctxMenu, setCtxMenu, refresh, toast, children }: {
   path: string; calm: boolean; pendingAnim: React.MutableRefObject<Anim>;
@@ -629,7 +631,7 @@ function Mobile({ path, calm, pendingAnim, sheet, setSheet, ctxMenu, setCtxMenu,
               </Link>}
             <button className={"ym-ni" + (on ? " on" : "")} onClick={() => navGo.current[i]()} aria-current={on ? "page" : undefined} aria-label={ygT(n.label)}>
               <span className="ym-ni-ic">
-                {n.href === "/schedule" ? <SoftIcon name="plan" /> : n.href === "/feed" ? <SoftIcon name="feed" /> : n.href === "/courses" ? <SoftIcon name="courses" /> : n.icon === "game" ? <SoftIcon name="game" /> : n.icon === "music" ? (playing ? <Eq on /> : <SoftIcon name="music" />) : n.icon ? <Icon name={n.icon} fill={on} /> : <span className="ym-av">{me.letter}</span>}
+                {n.href === "/schedule" ? <SoftIcon name="plan" /> : n.href === "/courses" ? <SoftIcon name="courses" /> : n.icon === "music" ? (playing ? <Eq on /> : <SoftIcon name="music" />) : n.icon ? <Icon name={n.icon} fill={on} /> : <span className="ym-av">{me.letter}</span>}
                 {n.href === "/schedule" && soon > 0 && (
                   <b className={"ym-badge" + (urgent > 0 ? " urg" : "")}><span className="ym-tick" style={{ ["--n" as string]: Math.min(9, soon) }}>{[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((d) => <i key={d}>{d}</i>)}</span></b>
                 )}

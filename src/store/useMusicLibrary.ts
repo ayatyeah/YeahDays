@@ -23,12 +23,14 @@ interface Store extends MusicData {
 }
 const EMPTY: MusicData = { likes: [], recent: [], at: {}, shows: [], clips: [], rate: 1, volume: 1 };
 const arr = <T extends { id: unknown }>(v: unknown, max: number): T[] => (Array.isArray(v) ? v.filter((x) => x && typeof x === "object" && "id" in x).slice(0, max) : []);
+/** Треки YEAH убраны из приложения: в сохранённом любимом и недавнем их быть не должно. */
+const here = (l: Track[]) => l.filter((t) => !String(t.id).startsWith("yeah-"));
 export function parseMusic(raw: string | null): MusicData {
   try {
     const d = JSON.parse(raw ?? "null") as Partial<MusicData> | null;
     if (!d || typeof d !== "object") return EMPTY;
     const at = Object.fromEntries(Object.entries(d.at ?? {}).filter(([, v]) => typeof v === "number" && v > 0).slice(-300));
-    return { likes: arr(d.likes, 1000), recent: arr(d.recent, 30), at, shows: arr(d.shows, 100), clips: arr(d.clips, 200), rate: [1, 1.25, 1.5, 1.75, 2].includes(d.rate as number) ? d.rate! : 1, volume: typeof d.volume === "number" ? Math.min(1, Math.max(0, d.volume)) : 1 };
+    return { likes: here(arr(d.likes, 1000)), recent: here(arr(d.recent, 30)), at, shows: arr(d.shows, 100), clips: arr(d.clips, 200), rate: [1, 1.25, 1.5, 1.75, 2].includes(d.rate as number) ? d.rate! : 1, volume: typeof d.volume === "number" ? Math.min(1, Math.max(0, d.volume)) : 1 };
   } catch { return EMPTY; }
 }
 /** Адрес blob: умирает вместе со страницей — в записи его быть не должно. */

@@ -94,6 +94,12 @@
 
 /* ---------- Входящие ---------- */
 .inboxBtn { position: absolute; top: calc(env(safe-area-inset-top) + 16px); left: 14px; z-index: 5; display: grid; place-items: center; width: 42px; height: 42px; border: 0; border-radius: 50%; background: #0008; backdrop-filter: blur(10px); color: #fff; cursor: pointer; }
+.media { position: absolute; top: calc(env(safe-area-inset-top) + 18px); left: 66px; z-index: 5; }
+.media > :global(.ym-media) { margin: 0; background: #0009; }
+.media > :global(.ym-media) > span { background: #ffffff33 !important; box-shadow: none !important; }
+.media > :global(.ym-media) button { padding: 0 12px !important; color: #ffffffb3 !important; }
+.media > :global(.ym-media) button[aria-selected=true] { color: #fff !important; }
+@media (max-width: 345px) { .media { left: 62px; } .media > :global(.ym-media) button { padding: 0 8px !important; } }
 .inboxBtn svg { width: 22px; height: 22px; }
 .inboxBtn b { position: absolute; top: -3px; right: -3px; min-width: 18px; height: 18px; padding: 0 5px; box-sizing: border-box; border-radius: 9px; background: #FF4D6A; font: 700 11px/18px var(--yg-mono, monospace); }
 

@@ -33,13 +33,24 @@ export const useMiniShown = () => { const path = usePathname(), t = useCurrent()
 export function MusicMini({ rail, open: wide }: { rail?: boolean; open?: boolean }) {
   const T = useCopy(), t = useCurrent(), path = usePathname();
   const playing = usePlayer((p) => p.playing), error = usePlayer((p) => p.error);
+  // Вбок — соседний трек, вверх — большой плеер. Нажатие после жеста не считается.
+  const g = useRef<{ x: number; y: number; dx: number; dy: number } | null>(null), swiped = useRef(false), slide = useRef<HTMLDivElement>(null);
+  const move = (e: React.PointerEvent) => { const p = g.current; if (!p) return; p.dx = e.clientX - p.x; p.dy = e.clientY - p.y; if (!swiped.current && (Math.abs(p.dx) > 10 || p.dy < -10)) { swiped.current = true; e.currentTarget.setPointerCapture(e.pointerId); } if (slide.current && Math.abs(p.dx) > Math.abs(p.dy)) { slide.current.style.transition = "none"; slide.current.style.transform = `translateX(${p.dx * 0.5}px)`; } };
+  const up = (e: React.PointerEvent) => {
+    const p = g.current; g.current = null;
+    if (slide.current) { slide.current.style.transition = "transform .3s cubic-bezier(.2,.8,.2,1)"; slide.current.style.transform = ""; }
+    if (!p || e.type === "pointercancel") return;
+    if (Math.abs(p.dx) > 56 && Math.abs(p.dx) > Math.abs(p.dy)) (p.dx < 0 ? next : prev)();
+    else if (p.dy < -32) usePlayer.setState({ open: true });
+  };
+  const drag = rail ? {} : { onPointerDown: (e: React.PointerEvent) => { swiped.current = false; if (e.isPrimary) g.current = { x: e.clientX, y: e.clientY, dx: 0, dy: 0 }; }, onPointerMove: move, onPointerUp: up, onPointerCancel: up, onClickCapture: (e: React.MouseEvent) => { if (swiped.current) { swiped.current = false; e.stopPropagation(); e.preventDefault(); } } };
   if (!t || (!rail && !shown(path))) return null;
   const full = !rail || wide;
-  return <div data-no-i18n className={rail ? s.railMini : s.mini} data-open={wide}>
-    <button className={s.miniMain} onClick={() => usePlayer.setState({ open: true })} aria-label={`${T("Открыть плеер")}: ${t.title}`}>
+  return <div data-no-i18n className={rail ? s.railMini : s.mini} data-open={wide} {...drag}>
+    <div ref={slide} className={full ? s.slide : undefined}><button className={s.miniMain} onClick={() => usePlayer.setState({ open: true })} aria-label={`${T("Открыть плеер")}: ${t.title}`}>
       <span className={s.thumb}><Cover src={t.cover} eager />{!full && <Eq on={playing} />}</span>
       {full && <span className={s.rowTx}><b>{t.title}</b><small role={error ? "alert" : undefined}>{error ? T(error) : t.artist}</small></span>}
-    </button>
+    </button></div>
     {full && <button className={s.ctl} onClick={toggle} aria-label={T(playing ? "Пауза" : "Слушать")}><Icon name={playing ? "pause" : "play"} fill /></button>}
     {!rail && <button className={s.ctl} onClick={next} aria-label={T("Следующий")}><Icon name="skip-forward" fill /></button>}
     {full && <Line />}

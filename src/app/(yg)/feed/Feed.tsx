@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { createPortal } from "react-dom";
 import { Icon } from "@/components/yg/Icon";
+import MediaSwitch from "@/components/yg/MediaSwitch";
 import { FEED, type FeedItem } from "@/lib/feed";
 import { haptic } from "@/lib/haptics";
 import styles from "./feed.module.css";
@@ -127,6 +128,7 @@ export default function Feed() {
         })}
       </div>
 
+      <div className={styles.media}><MediaSwitch at="/feed" /></div>
       <button className={styles.inboxBtn} onClick={openInbox} aria-label={unread ? `Входящие: ${unread} новых` : "Входящие"}>
         {I.inbox}{unread > 0 && <b>{unread}</b>}
       </button>

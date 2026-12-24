@@ -7,6 +7,7 @@ import type { Collection, CollectionCard, Show } from "@/lib/yg/music/types";
 import { plural } from "@/lib/yg/time";
 import { useMusicLibrary } from "@/store/useMusicLibrary";
 import { Icon } from "../Icon";
+import MediaSwitch from "../MediaSwitch";
 import { useBack, useYg } from "../state";
 import Clips from "./Clips";
 import { addFiles, removeFile, useFiles } from "./files";
@@ -29,16 +30,17 @@ function Card({ c, big }: { c: CollectionCard; big?: boolean }) {
   return <button className={`${s.card} ${big ? s.big : ""}`} onClick={() => go(`/music/${c.id}`, "push")}><Cover src={c.cover} /><span><b data-no-i18n>{c.title}</b><small>{c.subtitle}</small><small className={s.mono}>{total(c.count, c.duration)}</small></span></button>;
 }
 
-export default function MusicPage({ yeah, study, sqat, pods, stories }: { yeah: Collection; study: Collection; sqat: Collection | null; pods: CollectionCard[]; stories: CollectionCard[] }) {
+export default function MusicPage({ study, sqat, pods, stories }: { study: Collection; sqat: Collection | null; pods: CollectionCard[]; stories: CollectionCard[] }) {
   const tab = useView((v) => v.tab), at = TABS.findIndex((t) => t[0] === tab);
   return (
     <div className={`yg-page ${s.page}`}>
+      <MediaSwitch at="/music" />
       <Head />
       <div className={s.tabs} role="tablist" aria-label="YeahMusic" style={{ "--ti": at } as React.CSSProperties}>
         <span className={s.tabInd} aria-hidden="true" />
         {TABS.map(([id, t]) => <button key={id} role="tab" aria-selected={tab === id} onClick={() => useView.setState({ tab: id })}>{t}</button>)}
       </div>
-      {tab === "music" ? <><Recent /><Songs yeah={yeah} study={study} /><Clips /></> : tab === "pods" ? <Pods sqat={sqat} pods={pods} stories={stories} /> : <Mine />}
+      {tab === "music" ? <><Recent /><Songs study={study} /><Clips /></> : tab === "pods" ? <Pods sqat={sqat} pods={pods} stories={stories} /> : <Mine />}
     </div>
   );
 }
@@ -46,17 +48,13 @@ function PlayAll({ c }: { c: Collection }) {
   const playing = usePlayer((p) => p.playing && c.tracks.some((t) => t.id === currentOf(p)?.id));
   return <button className={s.playAll} onClick={() => { const now = c.tracks.findIndex((t) => t.id === currentOf(usePlayer.getState())?.id); playQueue(c.tracks, Math.max(0, now)); }}><Icon name={playing ? "pause" : "play"} fill />{playing ? "Пауза" : "Слушать"}</button>;
 }
-function Songs({ yeah, study }: { yeah: Collection; study: Collection }) {
-  return <>
-    <section className={s.sec}>
-      <div className={s.hero}><Cover src={yeah.cover} eager /><div><h2 data-no-i18n>YEAH</h2><p>{total(yeah.tracks.length, yeah.tracks.reduce((a, t) => a + (t.duration ?? 0), 0))}</p><PlayAll c={yeah} /></div></div>
-      <ol className={s.list}>{yeah.tracks.map((t, i) => <Row key={t.id} list={yeah.tracks} i={i} />)}</ol>
-    </section>
+function Songs({ study }: { study: Collection }) {
+  return (
     <section className={s.sec}>
       <div className={s.capRow}><h2 className={s.cap}>Для учёбы</h2><PlayAll c={study} /></div>
       <div className={s.grid}>{study.tracks.map((t, i) => <Tile key={t.id} list={study.tracks} i={i} />)}</div>
     </section>
-  </>;
+  );
 }
 function Tile({ list, i }: { list: Collection["tracks"]; i: number }) {
   const t = list[i], playing = usePlayer((p) => p.playing && currentOf(p)?.id === t.id);

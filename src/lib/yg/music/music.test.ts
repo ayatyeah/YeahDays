@@ -17,8 +17,7 @@ describe("каталог YeahMusic", () => {
     expect(new Set(tracks.map((t) => t.id)).size).toBe(tracks.length);
     expect(new Set(COLLECTIONS.map((c) => c.id)).size).toBe(COLLECTIONS.length);
   });
-  it("песни, музыка для учёбы, разборы и истории на месте", () => {
-    expect(collectionById("yeah")?.tracks).toHaveLength(8);
+  it("музыка для учёбы, разборы и истории на месте", () => {
     expect(collectionById("study")?.tracks).toHaveLength(8);
     expect(COLLECTIONS.filter((c) => c.kind === "story")).toHaveLength(6);
     for (const c of COLLECTIONS) { expect(c.tracks.length).toBeGreaterThan(0); expect(c.id).toMatch(/^[a-z0-9-]+$/); expect(card(c).duration).toBeGreaterThan(60); for (const t of c.tracks) expect(t.from).toBe(c.id); }
@@ -66,6 +65,7 @@ describe("плеер и медиатека", () => {
   it("битые данные не ломают медиатеку", () => {
     for (const raw of [null, "", "{", "[]", '"x"', '{"likes":5,"at":{"a":"b","c":12},"rate":9,"volume":7}']) { const d = parseMusic(raw); expect(d.likes).toEqual([]); expect(d.rate).toBe(1); expect(d.volume).toBeLessThanOrEqual(1); }
     expect(parseMusic('{"at":{"a":"b","c":12}}').at).toEqual({ c: 12 });
+    expect(parseMusic('{"likes":[{"id":"yeah-shum"},{"id":"study-steppe"}]}').likes).toEqual([{ id: "study-steppe" }]);
   });
   it("время", () => { expect(clockOf(65)).toBe("1:05"); expect(clockOf(3661)).toBe("1:01:01"); expect(clockOf(NaN)).toBe("0:00"); });
 });

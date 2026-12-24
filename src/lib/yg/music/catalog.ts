@@ -8,11 +8,10 @@ import type { Collection, CollectionCard, Track } from "./types";
 /**
  * Каталог YeahMusic. Собирается на сервере: сценарии разборов и историй
  * весят сотни килобайт, странице нужны только названия и адреса звука.
- * Все песни — свои: треки YEAH и музыка из scripts/study-music.py. Чужие
+ * Вся музыка своя, из scripts/study-music.py. Чужие
  * mp3 сюда класть нельзя — известные артисты играют через YouTube (clips.ts).
  */
 const A = "/yeahmusic", cover = (id: string) => `${A}/covers/${id}.webp`;
-const yeah: [string, string, number][] = [["my-s-toboy", "Мы с тобой", 126], ["o-tebe", "О тебе", 110], ["next-up", "Next Up", 106], ["demki", "Пара демок", 100], ["polomka", "Поломка", 91], ["ne-para", "Не пара", 91], ["shum", "Шум", 72], ["rifma", "Где рифма?", 38]];
 const study: [string, string, number][] = [["night-library", "Ночная библиотека", 123], ["first-snow", "Первый снег", 116], ["bus-window", "Окно автобуса", 137], ["deadline-tomorrow", "Дедлайн завтра", 136], ["rain-over-esil", "Дождь над Есилем", 123], ["coffee-at-seven", "Кофе в семь", 131], ["steppe", "Степь", 112], ["last-page", "Последняя страница", 117]];
 
 const explainers = (list: ExplainerVideo[], from: string, art: string, artist: string): Track[] => list.filter((v) => v.audio).map((v) => {
@@ -21,7 +20,6 @@ const explainers = (list: ExplainerVideo[], from: string, art: string, artist: s
 });
 
 export const COLLECTIONS: Collection[] = [
-  { id: "yeah", title: "YEAH", subtitle: "Песни", cover: cover("yeah"), kind: "music", tracks: yeah.map(([id, title, duration]) => ({ id: `yeah-${id}`, title, artist: "YEAH", src: `${A}/yeah/${id}.m4a`, cover: cover(id), duration, kind: "song", from: "yeah" })) },
   { id: "study", title: "Для учёбы", subtitle: "Музыка без слов", cover: cover("night-library"), kind: "music", tracks: study.map(([id, title, duration]) => ({ id: `study-${id}`, title, artist: "YeahMusic", src: `${A}/study/${id}.m4a`, cover: cover(id), duration, kind: "study", from: "study" })) },
   { id: "sqat", title: "SQAT вслух", subtitle: "Лекции 1 и 2 в диалогах", cover: cover("pod-sqat"), kind: "podcast", tracks: (podcast as { id: string; title: string; lecture: number; duration: number }[]).map((e, i) => ({ id: e.id, title: `${i + 1}. ${e.title}`, artist: `SQAT вслух · Лекция ${e.lecture}`, src: `${A}/podcast/${e.id}.m4a`, cover: cover("pod-sqat"), duration: e.duration, kind: "episode", from: "sqat" })) },
   { id: "pm", title: "Project Management", subtitle: "Разборы за минуту", cover: cover("pod-pm"), kind: "podcast", tracks: explainers(pmVideos, "pm", "pod-pm", "Project Management") },

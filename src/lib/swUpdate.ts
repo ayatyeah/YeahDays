@@ -27,6 +27,15 @@ export function swVersion(scriptURL: string | null | undefined): string | null {
   }
 }
 
+/**
+ * На сервере уже другая сборка? Воркер проверять бесполезно: открытая
+ * страница знает только свой адрес /sw.js?v=<старая сборка>, а сам файл
+ * sw.js между выкатками обычно не меняется, поэтому update() молчит.
+ */
+export function isNewBuild(mine: string, server: unknown): server is string {
+  return typeof server === "string" && /^[\w-]{1,40}$/.test(server) && server !== "dev" && server !== mine;
+}
+
 export function decideUpdate({ active, waiting, fresh }: { active: string | null | undefined; waiting: string | null | undefined; fresh: boolean }): UpdateAction {
   const was = swVersion(active);
   const next = swVersion(waiting);

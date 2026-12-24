@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { YgIcon } from "@/components/yg-icons";
-import { decideUpdate } from "@/lib/swUpdate";
+import { decideUpdate, isNewBuild } from "@/lib/swUpdate";
 
 /** Id сборки: подставляется в next.config, меняется на каждый билд. */
 const BUILD_ID = process.env.NEXT_PUBLIC_BUILD_ID || "dev";
@@ -13,6 +13,8 @@ const BUILD_ID = process.env.NEXT_PUBLIC_BUILD_ID || "dev";
  * Регистрирует service worker и мягко управляет обновлениями.
  *
  * Как обновляется установленное приложение (решает lib/swUpdate.ts):
+ *  - при запуске, возврате в приложение и раз в час спрашиваем у сервера номер
+ *    сборки (/api/version); он другой — регистрируем воркер новой сборки;
  *  - новый воркер ставится в ожидание (sw.js без skipWaiting);
  *  - та же сборка — ничего не показываем;
  *  - новая сборка ждала к запуску, а человек ещё ничего не нажал — тихо
@@ -70,8 +72,16 @@ export default function ServiceWorkerRegister() {
         setDismissed(false);
       }
     };
-    const checkWhenVisible = () => {
-      if (document.visibilityState === "visible") reg?.update().catch(() => {});
+    let checkedAt = 0;
+    const check = async () => {
+      if (!reg || document.visibilityState !== "visible" || Date.now() - checkedAt < 30_000) return;
+      checkedAt = Date.now();
+      try {
+        const res = await fetch("/api/version", { cache: "no-store", signal: AbortSignal.timeout(8000) });
+        const { build } = await res.json();
+        // тот же scope — та же регистрация: сработает updatefound ниже
+        if (!disposed && res.ok && isNewBuild(BUILD_ID, build)) await navigator.serviceWorker.register(`/sw.js?v=${build}`);
+      } catch { checkedAt = 0; /* нет сети — спросим при следующем возврате */ }
     };
 
     const register = () => {
@@ -93,13 +103,12 @@ export default function ServiceWorkerRegister() {
             });
           });
           // приложение может висеть открытым весь день — проверяем раз в час
-          interval = window.setInterval(
-            () => r.update().catch(() => {}),
-            60 * 60 * 1000,
-          );
+          interval = window.setInterval(check, 60 * 60 * 1000);
           // и при каждом возврате в приложение: PWA на телефоне живёт в
           // фоне сутками, и «раз в час» без этого почти никогда не наступал
-          document.addEventListener("visibilitychange", checkWhenVisible);
+          document.addEventListener("visibilitychange", check);
+          window.addEventListener("online", check);
+          void check();
         })
         .catch(() => {
           /* офлайн-режим необязателен */
@@ -114,7 +123,8 @@ export default function ServiceWorkerRegister() {
 
     return () => {
       disposed = true;
-      document.removeEventListener("visibilitychange", checkWhenVisible);
+      document.removeEventListener("visibilitychange", check);
+      window.removeEventListener("online", check);
       window.removeEventListener("pointerdown", touch, true);
       window.removeEventListener("keydown", touch, true);
       window.removeEventListener("load", register);
@@ -136,7 +146,8 @@ export default function ServiceWorkerRegister() {
 
   function apply() {
     waiting?.postMessage({ type: "SKIP_WAITING" });
-    // controllerchange перезагрузит страницу
+    // controllerchange перезагрузит страницу; если воркера уже сменила другая вкладка — сами
+    window.setTimeout(() => window.location.reload(), 3000);
   }
 
   const show = !isAuthPage && !!waiting && !dismissed;
@@ -157,9 +168,6 @@ export default function ServiceWorkerRegister() {
             </div>
             <div className="min-w-0 flex-1">
               <p className="text-[15px] font-semibold">Новая версия готова</p>
-              <p className="truncate text-[13px] text-[var(--color-muted)]">
-                Обнови, чтобы применить
-              </p>
             </div>
             <button
               onClick={apply}

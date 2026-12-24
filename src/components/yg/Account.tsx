@@ -11,6 +11,7 @@ import { useCallback, useEffect, useState } from "react";
 import { useSession } from "next-auth/react";
 import { signOut } from "@/lib/signOut";
 import { clearAccountBrowserData } from "@/lib/accountBrowserData";
+import { clearFiles } from "@/components/yg/music/files";
 import { Icon } from "./Icon";
 import { useBack, useYg } from "./state";
 
@@ -208,7 +209,7 @@ function DeleteDialog({ userId, onClose }: { userId?: string; onClose: () => voi
       const r = await fetch("/api/account", { method: "DELETE" });
       if (!r.ok) throw new Error();
       // Локальные данные тоже стираем, иначе синхронизация вернёт их обратно.
-      try { if (userId) { useStudyStore.getState().forget(userId); clearAccountBrowserData(userId, localStorage, sessionStorage); } } catch { /* хранилище недоступно */ }
+      try { if (userId) { useStudyStore.getState().forget(userId); clearAccountBrowserData(userId, localStorage, sessionStorage); await clearFiles(userId); } } catch { /* хранилище недоступно */ }
       await signOut({ callbackUrl: "/login" });
     } catch { setError("Не удалось удалить. Попробуй ещё раз."); setBusy(false); }
   };

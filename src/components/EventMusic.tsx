@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { pause } from "@/components/yg/music/player";
 import { TRACK, loadYouTube, rememberPosition, savedPosition, type YouTubePlayer } from "@/lib/events/music";
 
 /**
@@ -19,6 +20,7 @@ export default function EventMusic() {
 
   useEffect(() => {
     let alive = true;
+    pause();
     loadYouTube()
       .then((YT) => {
         if (!alive || !box.current) return;

@@ -13,10 +13,11 @@ export function YgMark({ size = 26, className }: { size?: number; className?: st
 }
 
 /** Скруглённые линейные иконки для нижней панели (обводка с круглыми концами). */
-export function SoftIcon({ name }: { name: "plan" | "feed" | "courses" | "spark" | "game" }) {
+export function SoftIcon({ name }: { name: "plan" | "feed" | "courses" | "spark" | "game" | "music" }) {
   if (name === "spark") return <svg className="soft spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c.6 3.9 2.6 5.9 6.5 6.5-3.9.6-5.9 2.6-6.5 6.5-.6-3.9-2.6-5.9-6.5-6.5 3.9-.6 5.9-2.6 6.5-6.5z" transform="translate(0 2)" /><path d="M18.5 3.5v3M17 5h3" /></svg>;
   if (name === "courses") return <svg className="soft" viewBox="0 0 24 24" aria-hidden="true"><path className="fl" d="M12 3.2 20.5 8 12 12.8 3.5 8z" /><path d="M12 3.2 20.5 8 12 12.8 3.5 8z" /><path d="m3.5 12 8.5 4.8 8.5-4.8M3.5 16l8.5 4.8 8.5-4.8" /></svg>;
   if (name === "game") return <svg className="soft" viewBox="0 0 24 24" aria-hidden="true"><path className="fl" d="M7.6 6.5h8.8a4.6 4.6 0 0 1 4.5 3.8l.9 5a3 3 0 0 1-5.2 2.5L14.6 15.5H9.4l-2 2.3a3 3 0 0 1-5.2-2.5l.9-5a4.6 4.6 0 0 1 4.5-3.8z" /><path d="M7.6 6.5h8.8a4.6 4.6 0 0 1 4.5 3.8l.9 5a3 3 0 0 1-5.2 2.5L14.6 15.5H9.4l-2 2.3a3 3 0 0 1-5.2-2.5l.9-5a4.6 4.6 0 0 1 4.5-3.8z" /><path d="M8.2 9.2v3.2M6.6 10.8h3.2M14.4 10.8h.01M17 10.8h.01" /></svg>;
+  if (name === "music") return <svg className="soft" viewBox="0 0 24 24" aria-hidden="true"><path className="fl" d="M9 8.6 19.5 6V3.4L9 6z" /><circle className="fl" cx="6.2" cy="17.6" r="2.8" /><circle className="fl" cx="16.7" cy="15.4" r="2.8" /><path d="M9 17.6V6l10.5-2.6v12" /><path d="M9 9.6 19.5 7" /><circle cx="6.2" cy="17.6" r="2.8" /><circle cx="16.7" cy="15.4" r="2.8" /></svg>;
   return name === "plan"
     ? <svg className="soft" viewBox="0 0 24 24" aria-hidden="true"><rect className="fl" x="3.5" y="5" width="17" height="15.5" rx="4" /><rect x="3.5" y="5" width="17" height="15.5" rx="4" /><path d="M8 3v4M16 3v4M3.5 10h17" /></svg>
     : <svg className="soft" viewBox="0 0 24 24" aria-hidden="true"><path className="fl" d="M3.5 11h17v7a3 3 0 0 1-3 3h-11a3 3 0 0 1-3-3z" /><path d="M3.5 11h17v7a3 3 0 0 1-3 3h-11a3 3 0 0 1-3-3z" /><path d="M20 6.2 3.6 10.8l-.7-2.3a2.4 2.4 0 0 1 1.6-3l11.6-3.3a2.4 2.4 0 0 1 3 1.6z" /><path d="m7 4.6 3 3.6M12.6 3l3 3.7" /></svg>;

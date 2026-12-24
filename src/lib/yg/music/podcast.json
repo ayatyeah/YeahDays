@@ -1,0 +1,68 @@
+[
+ {
+  "id": "sqat-01",
+  "title": "Три дорогих провала",
+  "lecture": 1,
+  "duration": 156
+ },
+ {
+  "id": "sqat-02",
+  "title": "SQA, CMMI и TMMi",
+  "lecture": 1,
+  "duration": 147
+ },
+ {
+  "id": "sqat-03",
+  "title": "V-модель и уровни тестов",
+  "lecture": 1,
+  "duration": 149
+ },
+ {
+  "id": "sqat-04",
+  "title": "Чёрный и белый ящик",
+  "lecture": 1,
+  "duration": 136
+ },
+ {
+  "id": "sqat-05",
+  "title": "Smoke, sanity, regression",
+  "lecture": 1,
+  "duration": 138
+ },
+ {
+  "id": "sqat-06",
+  "title": "Жизнь одного дефекта",
+  "lecture": 1,
+  "duration": 122
+ },
+ {
+  "id": "sqat-07",
+  "title": "Шесть фаз STLC",
+  "lecture": 2,
+  "duration": 130
+ },
+ {
+  "id": "sqat-08",
+  "title": "Требования и RTM",
+  "lecture": 2,
+  "duration": 114
+ },
+ {
+  "id": "sqat-09",
+  "title": "План, риск и оценка",
+  "lecture": 2,
+  "duration": 127
+ },
+ {
+  "id": "sqat-10",
+  "title": "Статусы, метрики, отчёт",
+  "lecture": 2,
+  "duration": 120
+ },
+ {
+  "id": "sqat-11",
+  "title": "Пирамида, рожок и квадранты",
+  "lecture": 2,
+  "duration": 130
+ }
+]

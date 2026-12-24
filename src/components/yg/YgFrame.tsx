@@ -17,6 +17,9 @@ import { isLms, isTeams, kindEn, roomText } from "@/lib/yg/schedule";
 import { buildingOf, routeUrl } from "@/lib/yg/buildings";
 import { DAYS_FULL, MON, W7, clock, pairs } from "@/lib/yg/time";
 import { AiLogo, Icon, SoftIcon, YgMark } from "./Icon";
+import { MusicFull, MusicMini, MusicRuntime, useMiniShown } from "./music/NowPlaying";
+import { Eq } from "./music/parts";
+import { usePlayer } from "./music/player";
 import { YgContext, useDeadlines, useWeek, useYg, type Anim, type YgCtx, type Zone } from "./state";
 
 const MQ = "(max-width: 760px)";
@@ -109,10 +112,12 @@ export default function YgFrame({ children, requireElective = true }: { children
   return (
     <YgContext.Provider value={ctx}>
       <RoutePrefetch />
+      <MusicRuntime />
       <div className="yg"  style={{ position: "relative", minHeight: isMob ? 0 : "100vh", background: "var(--yg-app-bg, #0B0B0D)", color: "var(--yg-app-ink, #EDEDEF)", WebkitFontSmoothing: "antialiased", ["--acc" as string]: accent }}>
         {isMob
           ? <Mobile path={path} calm={motion === "less"} pendingAnim={pendingAnim} sheet={sheet} setSheet={setSheet} ctxMenu={ctxMenu} setCtxMenu={setCtxMenu} refresh={refresh} toast={toastS}>{children}</Mobile>
           : <Desktop path={path} calm={motion === "less"} sheet={sheet} setSheet={setSheet} menuOpen={menuOpen} setMenuOpen={setMenuOpen} toast={toastS}>{children}</Desktop>}
+        <MusicFull />
       </div>
     </YgContext.Provider>
   );
@@ -126,6 +131,7 @@ const NAV = [
   { href: "/deadlines", label: "Дедлайны", icon: "hourglass-medium" },
   { href: "/courses", label: "Курсы", icon: "books" },
   { href: "/feed", label: "Лента", icon: "film-slate" },
+  { href: "/music", label: "YeahMusic", icon: "headphones" },
   { href: "/chat", label: "ИИ-помощник", icon: "star-four" },
 ];
 
@@ -166,6 +172,7 @@ function Desktop({ path, calm, sheet, setSheet, menuOpen, setMenuOpen, toast, ch
           })}
         </nav>
         <div style={{ flex: 1 }} />
+        <MusicMini rail open={open} />
         <div style={{ position: "relative" }}>
           <button className="yg-ri" onClick={() => setMenuOpen(!menuOpen)} aria-expanded={menuOpen} aria-current={path === "/today" || path.startsWith("/today/") ? "page" : undefined} aria-label={ygT("Меню профиля")} data-tip={me.name}>
             <span className="yg-tile yg-av">{me.letter}</span>
@@ -266,20 +273,23 @@ function ClassSheet({ at, onClose }: { at: [number, number]; onClose: () => void
 const MNAV = [
   { href: "/schedule", label: "План", icon: "calendar-blank" },
   { href: "/feed", label: "Лента", icon: "film-slate" },
+  { href: "/music", label: "Музыка", icon: "music" },
   { href: "/courses", label: "Курсы", icon: "books" },
   { href: "/courses/sqat/game", label: "Игра", icon: "game" },
   { href: "/profile", label: "Профиль", icon: null },
 ];
 const PROFILE_TAB = MNAV.length - 1;
+/** Кнопка ИИ стоит в середине: перед вкладкой с этим номером. */
+const AI_AT = 3;
 function tabIndex(path: string) {
   const index = MNAV.findIndex(n => path === n.href || path.startsWith(n.href + "/"));
   return index < 0 ? PROFILE_TAB : index;
 }
 /** Разделы в порядке панели — для свайпа между ними. Игры здесь нет: она на весь экран, случайный свайп не должен в неё уводить. */
-const SWIPE_TABS = ["/schedule", "/feed", "/chat", "/courses", "/profile"];
+const SWIPE_TABS = ["/schedule", "/feed", "/music", "/chat", "/courses", "/profile"];
 const isChat = (path: string) => path === "/chat" || path.startsWith("/chat/");
 /** -1 — открыт ИИ-чат: подсветка встаёт под кнопку ИИ в середине панели. */
-const tabOf = (path: string) => (isChat(path) ? -1 : path === "/deadlines" || path.startsWith("/deadlines/") ? 0 : path.startsWith("/settings") || path.startsWith("/account") || path === "/today" || path.startsWith("/today/") ? PROFILE_TAB : path === "/events" || path.startsWith("/events/") ? 2 : tabIndex(path));
+const tabOf = (path: string) => (isChat(path) ? -1 : path === "/deadlines" || path.startsWith("/deadlines/") ? 0 : path.startsWith("/settings") || path.startsWith("/account") || path === "/today" || path.startsWith("/today/") ? PROFILE_TAB : path === "/events" || path.startsWith("/events/") ? AI_AT : tabIndex(path));
 
 function Mobile({ path, calm, pendingAnim, sheet, setSheet, ctxMenu, setCtxMenu, refresh, toast, children }: {
   path: string; calm: boolean; pendingAnim: React.MutableRefObject<Anim>;
@@ -295,6 +305,7 @@ function Mobile({ path, calm, pendingAnim, sheet, setSheet, ctxMenu, setCtxMenu,
   const navRef = useRef<HTMLElement>(null);
   const sheetRef = useRef<HTMLElement>(null);
   const tabI = tabOf(path);
+  const mini = useMiniShown(), playing = usePlayer((p) => p.playing);
   const assistantHref = "/chat";
   const [wink, setWink] = useState(0);
   const winkTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -521,7 +532,7 @@ function Mobile({ path, calm, pendingAnim, sheet, setSheet, ctxMenu, setCtxMenu,
       const offset = x - r.left - 6;
       nav.style.setProperty("--nav-drag-x", `${Math.max(0, Math.min(w * MNAV.length, offset - w / 2))}px`);
       const column = Math.max(0, Math.min(MNAV.length, Math.floor(offset / w)));
-      const index = column === 2 ? (offset < w * 2.5 ? 1 : 2) : column > 2 ? column - 1 : column;
+      const index = column === AI_AT ? (offset < w * (AI_AT + 0.5) ? AI_AT - 1 : AI_AT) : column > AI_AT ? column - 1 : column;
       hover(index);
     };
     const start = () => { if (!s) return; s.on = true; nav.classList.add("scrub"); try { nav.setPointerCapture(s.id); } catch { /* ignore */ } vib(12); move(s.x); };
@@ -600,25 +611,25 @@ function Mobile({ path, calm, pendingAnim, sheet, setSheet, ctxMenu, setCtxMenu,
   }, [sheet]);
 
   return (
-    <div className={"ym" + (calm ? " calm" : "")}>
+    <div className={"ym" + (calm ? " calm" : "")} data-mini={mini || undefined}>
       <div className="ym-ptr" aria-hidden="true" />
       <div className="ym-sc" ref={scRef}>
         <div className={"ym-page " + pageCls}>{children}</div>
       </div>
-      <nav data-no-i18n className={"ym-nav" + (tabI < 0 ? " chat" : "") + (path.startsWith("/feed") ? " dark" : "")} ref={navRef} aria-label={ygT("Разделы")} style={{ "--nav-index": tabI < 0 ? 2 : tabI < 2 ? tabI : tabI + 1 } as React.CSSProperties}>
+      <nav data-no-i18n className={"ym-nav" + (tabI < 0 ? " chat" : "") + (path.startsWith("/feed") ? " dark" : "")} ref={navRef} aria-label={ygT("Разделы")} style={{ "--nav-index": tabI < 0 ? AI_AT : tabI < AI_AT ? tabI : tabI + 1 } as React.CSSProperties}>
         <span className="ym-nav-slider" aria-hidden="true"><span key={tabI} className="ym-nav-highlight" /></span>
         {MNAV.map((n, i) => {
           const on = i === tabI;
           return (
             <Fragment key={n.href}>
-              {i === 2 && <Link className={"ym-ai-launch" + (tabI < 0 ? " on" : "")} href={assistantHref} aria-label={ygT("ИИ-помощник")} aria-current={tabI < 0 ? "page" : undefined}
+              {i === AI_AT && <Link className={"ym-ai-launch" + (tabI < 0 ? " on" : "")} href={assistantHref} aria-label={ygT("ИИ-помощник")} aria-current={tabI < 0 ? "page" : undefined}
                 onClick={(e) => { e.preventDefault(); if (tabI < 0) { scRef.current?.scrollTo({ top: 0, behavior: "smooth" }); return; } vib(8); playWink(); yg.go(assistantHref); }}
                 onPointerEnter={(e) => { if (e.pointerType === "mouse") playWink(); }}>
                 <AiLogo wink={wink} />
               </Link>}
             <button className={"ym-ni" + (on ? " on" : "")} onClick={() => navGo.current[i]()} aria-current={on ? "page" : undefined} aria-label={ygT(n.label)}>
               <span className="ym-ni-ic">
-                {n.href === "/schedule" ? <SoftIcon name="plan" /> : n.href === "/feed" ? <SoftIcon name="feed" /> : n.href === "/courses" ? <SoftIcon name="courses" /> : n.icon === "game" ? <SoftIcon name="game" /> : n.icon ? <Icon name={n.icon} fill={on} /> : <span className="ym-av">{me.letter}</span>}
+                {n.href === "/schedule" ? <SoftIcon name="plan" /> : n.href === "/feed" ? <SoftIcon name="feed" /> : n.href === "/courses" ? <SoftIcon name="courses" /> : n.icon === "game" ? <SoftIcon name="game" /> : n.icon === "music" ? (playing ? <Eq on /> : <SoftIcon name="music" />) : n.icon ? <Icon name={n.icon} fill={on} /> : <span className="ym-av">{me.letter}</span>}
                 {n.href === "/schedule" && soon > 0 && (
                   <b className={"ym-badge" + (urgent > 0 ? " urg" : "")}><span className="ym-tick" style={{ ["--n" as string]: Math.min(9, soon) }}>{[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((d) => <i key={d}>{d}</i>)}</span></b>
                 )}
@@ -629,6 +640,7 @@ function Mobile({ path, calm, pendingAnim, sheet, setSheet, ctxMenu, setCtxMenu,
           );
         })}
       </nav>
+      <MusicMini />
       {sheet && <MobileSheet at={sheet} sheetRef={sheetRef} onClose={() => setSheet(null)} />}
       {ctxMenu && <CtxMenu c={ctxMenu} onClose={() => setCtxMenu(null)} onMore={(at) => { setCtxMenu(null); setSheet(at); }} />}
       {toast && <div className={"ym-toast t" + (toast.n % 2)} role="status"><Icon name="check-circle" fill />{toast.t}</div>}

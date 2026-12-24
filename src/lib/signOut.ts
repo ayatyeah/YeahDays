@@ -1,5 +1,6 @@
 import { useYgStore } from "@/store/useYgStore";
 import { useStudyStore } from "@/store/useStudyStore";
+import { stopMusic } from "@/components/yg/music/player";
 import { signOut as nextAuthSignOut } from "next-auth/react";
 
 /**
@@ -13,6 +14,7 @@ import { signOut as nextAuthSignOut } from "next-auth/react";
  */
 export function signOut(options?: Parameters<typeof nextAuthSignOut>[0]) {
   useStudyStore.getState().activate(null);
+  stopMusic();
   useYgStore.setState({ elective: null, electiveOwner: null, electiveDirty: false });
   try {
     navigator.serviceWorker?.controller?.postMessage({ type: "FORGET_SHELL" });

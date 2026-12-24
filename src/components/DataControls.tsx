@@ -7,6 +7,7 @@ import { useState } from "react";
 import { useSession } from "next-auth/react";
 import { signOut } from "@/lib/signOut";
 import { clearAccountBrowserData } from "@/lib/accountBrowserData";
+import { clearFiles } from "@/components/yg/music/files";
 import Modal from "./ui/Modal";
 import Button from "./ui/Button";
 
@@ -53,7 +54,7 @@ export default function DataControls() {
       if (!res.ok) throw new Error();
       // локальные данные тоже стираем, иначе синхронизация вернёт их обратно
       try {
-        if (session?.user?.id) { useStudyStore.getState().forget(session.user.id); clearAccountBrowserData(session.user.id, localStorage, sessionStorage); }
+        if (session?.user?.id) { useStudyStore.getState().forget(session.user.id); clearAccountBrowserData(session.user.id, localStorage, sessionStorage); await clearFiles(session.user.id); }
       } catch {}
       await signOut({ callbackUrl: "/" });
     } catch {

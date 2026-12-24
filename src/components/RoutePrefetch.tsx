@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 
 /** Warm only the primary destinations, one per idle period. Secondary links
  * retain Next's own viewport/intent prefetch instead of loading ten routes at once. */
-const ROUTES = ["/schedule", "/deadlines", "/courses"];
+const ROUTES = ["/schedule", "/deadlines", "/courses", "/music"];
 const AGAIN_AFTER = 10 * 60_000;
 
 export default function RoutePrefetch() {

@@ -142,7 +142,7 @@ async function staleWhileRevalidate(request, cacheName) {
 }
 
 /** Статические оболочки разделов, которые можно открыть при сбое сети. */
-const INSTANT = new Set(["/schedule", "/deadlines", "/courses", "/profile", "/workspace", "/app", "/today", "/calendar", "/progress", "/account", "/settings", "/learn", "/events", "/community", "/challenge30", "/chat"]);
+const INSTANT = new Set(["/schedule", "/deadlines", "/courses", "/profile", "/workspace", "/app", "/today", "/calendar", "/progress", "/account", "/settings", "/learn", "/events", "/community", "/challenge30", "/chat", "/music"]);
 const isInstant = (path) => INSTANT.has(path) || /^\/events\/[a-z0-9-]+$/.test(path);
 
 /** Актуальный HTML с сервера; сохранённая оболочка используется при сбое сети. */

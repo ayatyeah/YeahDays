@@ -107,6 +107,7 @@ const nextConfig: NextConfig = {
         "/logo-white.png",
         "/characters/:path*",
         "/shots/:path*",
+        "/yeahmusic/:path*",
       ].map((source) => ({
         source,
         headers: [

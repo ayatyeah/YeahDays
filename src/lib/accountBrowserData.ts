@@ -5,7 +5,7 @@ const exactPrefixes = [
   'yg-aws-one-day-v1:', 'yg-aws-developing-checks-v1:', 'yg-aws-foundations-checks-v1:', 'yg-trainer:', 'yg-bughunt:',
   'yg-pm-quiz2:v1:', 'yg-philosophy-v1:', 'yg-sync-v2:', 'yd-linked:',
   'yg-lesson-visits:', 'yg-learning-visits:',
-  'yg-event-game-binary:', 'yg-event-game-switch:',
+  'yg-music-v1:', 'yg-event-game-binary:', 'yg-event-game-switch:',
 ];
 const nestedPrefixes = [
   'yg-cn-bank:', 'yg-tutor:', 'yg-event:', 'yg-event-exam:', 'yg-event-drill:', 'yg-event-scroll:',

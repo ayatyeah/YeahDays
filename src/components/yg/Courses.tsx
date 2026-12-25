@@ -37,6 +37,7 @@ export function Courses() {
       <div><h1>{ygT("Курсы")}</h1><p>{ygT("Семестровые курсы и подготовка к экзаменам")}</p></div>
     </header>
     <Link href="/courses/sqat/game" prefetch={false} className="yg-exams-card yg-game-card"><span className="yg-exams-ic"><SoftIcon name="game" /></span><span className="yg-exams-t"><span className="yg-exams-k">{ygT("Игра")}</span><b>SQAT Quest</b></span><Icon name="arrow-right" /></Link>
+    <Link href="/map" className="yg-exams-card yg-game-card"><span className="yg-exams-ic"><Icon name="map-trifold" /></span><span className="yg-exams-t"><span className="yg-exams-k">{ygT("Главный корпус")}</span><b>{ygT("Карта корпуса")}</b></span><Icon name="arrow-right" /></Link>
     {isMob && loading ? <div className="ym-sk-wrap">{courses.map(c => <div key={c.key} className="ym-sk-crs"><i className="ym-sk" /></div>)}</div> :
       <div className="yg-folder-grid">
         {courses.map(c => <button key={c.key} className="yg-course-folder" onClick={() => go("/courses/" + c.key, "push")} style={{ ["--c" as string]: c.color }}>

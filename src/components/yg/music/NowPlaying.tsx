@@ -14,7 +14,7 @@ import { currentOf, cycleRepeat, jump, next, prev, seek, setRate, setSleep, setV
 import s from "./music.module.css";
 
 /** Где мини-плеер не мешает: в чате, ленте, конспектах и тестах внизу свои кнопки. */
-const HERE = ["/schedule", "/deadlines", "/courses", "/profile", "/workspace", "/settings", "/account"];
+const HERE = ["/schedule", "/deadlines", "/courses", "/profile", "/workspace", "/settings", "/account", "/map"];
 const shown = (path: string) => HERE.includes(path) || path === "/music" || path.startsWith("/music/") || /^\/courses\/[a-z]+$/.test(path);
 
 /** Медиатека аккаунта и адреса его файлов готовы до первого нажатия. */
@@ -90,21 +90,61 @@ function Full() {
     window.addEventListener("keydown", k); return () => { window.removeEventListener("keydown", k); was?.focus?.({ preventScroll: true }); };
   }, []);
   useEffect(() => { if (typeof p.sleep !== "number") return; const u = () => setLeft(Math.max(1, Math.ceil(((usePlayer.getState().sleep as number) - Date.now()) / 60_000))); u(); const i = setInterval(u, 5000); return () => clearInterval(i); }, [p.sleep]);
-  // Потянуть вниз — закрыть.
-  const g = useRef<{ y: number; d: number } | null>(null);
-  const move = (e: React.PointerEvent) => { if (!g.current || !box.current) return; g.current.d = Math.max(0, e.clientY - g.current.y); box.current.style.transform = `translateY(${g.current.d}px)`; };
-  const up = () => { const d = g.current?.d ?? 0; g.current = null; if (!box.current) return; if (d > 110) { close(); return; } box.current.style.transform = ""; };
+  // Свайп вниз из любого места сворачивает плеер. Если список прокручен, жест сначала листает его.
+  const bye = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const hide = () => {
+    const el = box.current;
+    if (!isMob || !el || matchMedia("(prefers-reduced-motion: reduce)").matches) { close(); return; }
+    if (bye.current) return;
+    el.style.transition = "transform .24s cubic-bezier(.3,0,.8,.6)"; el.style.transform = "translateY(100%)";
+    bye.current = setTimeout(close, 230);
+  };
+  const hideRef = useRef(hide); useEffect(() => { hideRef.current = hide; });
+  useEffect(() => () => clearTimeout(bye.current), []);
+  const has = !!t;
+  useEffect(() => {
+    const el = box.current; if (!el || !isMob) return;
+    let g: { x: number; y: number; on: boolean; d: number; v: number; at: number } | null = null;
+    const back = () => { if (g?.on) { el.style.transition = ""; el.style.transform = ""; delete el.dataset.drag; } g = null; };
+    const start = (e: TouchEvent) => {
+      if (e.touches.length > 1) { back(); return; }
+      const at = e.target as Element, list = at.closest("[data-scroll]");
+      if (bye.current || at.closest("input") || (list && list.scrollTop > 0)) { g = null; return; }
+      g = { x: e.touches[0].clientX, y: e.touches[0].clientY, on: false, d: 0, v: 0, at: e.timeStamp };
+    };
+    const move = (e: TouchEvent) => {
+      if (!g) return;
+      const dx = e.touches[0].clientX - g.x, dy = e.touches[0].clientY - g.y;
+      if (!g.on) {
+        if (!dx && !dy) return;
+        if (dy <= Math.abs(dx) || !e.cancelable) { g = null; return; } // вверх и вбок — не наше
+        g.on = true; el.dataset.drag = ""; el.style.transition = "none";
+      }
+      e.preventDefault();
+      const d = Math.max(0, dy), dt = Math.max(1, e.timeStamp - g.at);
+      g.v = g.v * 0.4 + ((d - g.d) / dt) * 0.6; g.d = d; g.at = e.timeStamp;
+      el.style.transform = `translateY(${d}px)`;
+    };
+    const end = (e: TouchEvent) => {
+      if (!g?.on) { g = null; return; }
+      const v = e.timeStamp - g.at > 80 ? 0 : g.v; // палец остановился — это не бросок
+      if (g.d > 120 || (g.d > 24 && v > 0.5)) { g = null; hideRef.current(); } else back();
+    };
+    el.addEventListener("touchstart", start, { passive: true }); el.addEventListener("touchmove", move, { passive: false });
+    el.addEventListener("touchend", end); el.addEventListener("touchcancel", back);
+    return () => { el.removeEventListener("touchstart", start); el.removeEventListener("touchmove", move); el.removeEventListener("touchend", end); el.removeEventListener("touchcancel", back); };
+  }, [isMob, has]);
   if (!t) return null;
   const talk = t.kind === "episode", rest = p.order.slice(p.pos + 1, p.pos + 31);
   return <>
     <div className={s.scrim} onClick={close} />
     <div className={s.full} ref={box} role="dialog" aria-modal="true" aria-label="Плеер" tabIndex={-1} data-noswipe>
-      <div className={s.grab} onPointerDown={(e) => { if (!isMob || (e.target as Element).closest("button")) return; g.current = { y: e.clientY, d: 0 }; e.currentTarget.setPointerCapture(e.pointerId); }} onPointerMove={move} onPointerUp={up} onPointerCancel={up}>
-        <button className={s.ctl} onClick={close} aria-label="Свернуть"><Icon name={isMob ? "caret-down" : "caret-right"} /></button>
+      <div className={s.grab}>
+        <button className={s.ctl} onClick={hide} aria-label="Свернуть"><Icon name={isMob ? "caret-down" : "caret-right"} /></button>
         <span data-no-i18n>YeahMusic</span>
         <button className={s.ctl} onClick={stopMusic} aria-label="Выключить"><Icon name="x" /></button>
       </div>
-      <div className={s.fullIn}>
+      <div className={s.fullIn} data-scroll>
         <Cover src={t.cover} eager className={s.art} on={p.playing} />
         <div className={s.what}><div><h2 data-no-i18n>{t.title}</h2>{t.from && t.from !== "mine" ? <button onClick={() => { close(); go(`/music/${t.from}`, "push"); }} data-no-i18n>{t.artist}</button> : <p data-no-i18n>{t.artist}</p>}</div><LikeBtn track={t} /></div>
         {p.error && <p className={s.err} role="alert">{p.error} <button onClick={toggle}>Повторить</button></p>}

@@ -710,17 +710,6 @@
 .ym.navoff::after{opacity:0}
 .yg .ym-ni{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:0;border:0;background:transparent;color:var(--y-muted,#A1A1AA);font-family:inherit;transition:color .3s}
 .yg .ym-ni.on{color:var(--y-strong,#fff)}
-.ym-nav-slider{position:absolute;inset:7px auto 7px 6px;width:calc((100% - 12px) / 5);pointer-events:none;transform:translateX(var(--nav-drag-x,calc(var(--nav-index) * 100%)));transition:transform .43s cubic-bezier(.24,.72,.24,1)}
-.ym-nav-highlight{position:absolute;inset:0 1px;border-radius:var(--r-l,18px);background:color-mix(in srgb,var(--acc) 17%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc) 24%,transparent);animation:ym-nav-settle .43s both}
-.ym-nav-highlight::before{content:"";position:absolute;top:0;left:50%;width:24px;height:3px;border-radius:0 0 4px 4px;transform:translateX(-50%);background:var(--acc)}
-.ym-nav.scrub .ym-nav-slider{transition:none}
-.ym-nav.scrub .ym-nav-highlight{animation:none;transform:scale(1.05,.94)}
-.ym-nav.scrub.out .ym-nav-highlight{opacity:.4}
-@keyframes ym-nav-settle{
-  0%,100%{transform:none}
-  28%{transform:scale(1.19,.9)}
-  67%{transform:scale(.94,1.035)}
-}
 .yg .ym-ni:focus-visible{outline:2px solid var(--acc);outline-offset:-5px;border-radius:var(--r-l,18px)}
 .ym-ai-launch{position:relative;z-index:2;display:grid;place-items:center;align-self:center;justify-self:center;width:46px;height:46px;box-sizing:border-box;border-radius:var(--r-l,18px);color:#18234d;background:linear-gradient(150deg,#e4f5ff 4%,#acbaff 52%,#b6a4f4);box-shadow:0 6px 16px -4px #7088ff70,inset 0 1px 1px #fffb,inset 0 -2px 4px #6a5fd040;transition:transform .26s var(--spring),box-shadow .2s,border-radius .3s var(--spring),filter .18s;touch-action:manipulation}
 .ym-ai-launch svg{width:22px;height:22px;color:#18234d;transition:transform .28s var(--spring)}
@@ -731,7 +720,6 @@
   .ym-ai-launch:hover svg{transform:rotate(14deg) scale(1.08)}
 }
 .ym-nav .ym-ai-launch:active{transform:scale(.9)}
-.ym-nav.chat .ym-nav-slider{opacity:0}
 .yg .ym-ai-launch:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 :root[data-theme=light] .ym-nav{--nav-surface:#fff;--nav-edge:#d6dce7}
 @media(max-width:374px){.ym .ym-ni-l{font-size:10px;letter-spacing:-.02em}}
@@ -1200,6 +1188,8 @@
 .yg .yg-route svg{width:18px;height:18px;color:#3FCB6B}
 .yg .yg-route svg:last-child{margin-left:auto}
 .yg .yg-route:active{transform:scale(.98)}
+.yg .yg-route.in{width:100%;border:0;text-align:left;background:color-mix(in srgb,var(--acc) 18%,var(--y-card,#16161B));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc) 42%,transparent)}
+.yg .yg-route.in svg{color:var(--acc)}
 /* Кабинет целиком: корпус уходит в бейдж, кабинет не сжимается первым */
 .ym-c2-top{gap:7px}
 .ym-c2-top .yg-rm{flex:0 1 auto;font-size:12px;gap:4px}
@@ -1240,20 +1230,18 @@
 .ym-ai-launch.on svg.spark{transform:scale(.92)}
 
 /* Лента: тёмный полупрозрачный бар поверх видео в любой теме, без белого растворения */
-:root .yg .ym-nav.dark,:root[data-theme=light] .yg .ym-nav.dark{--nav-surface:rgba(14,14,18,.72);--nav-edge:rgba(255,255,255,.12);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);color-scheme:dark}
+:root .yg .ym-nav.dark,:root[data-theme=light] .yg .ym-nav.dark{--nav-surface:rgba(14,14,18,.72);--nav-edge:rgba(255,255,255,.12);backdrop-filter:blur(18px) saturate(1.4);color-scheme:dark}
 .ym-nav.dark::before{display:none}
 :root .yg .ym-nav.dark .ym-ni{color:rgba(255,255,255,.62)}
 :root .yg .ym-nav.dark .ym-ni.on{color:#fff}
 .ym-nav.dark .ym-ni-l{color:inherit}
 :root .yg .ym-nav.dark .ym-av{color:#fff;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1.4px rgba(255,255,255,.25)}
-.ym-nav.dark .ym-nav-highlight{background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
 /* Под лентой — тёмный фон, чтобы между видео и баром не было белой полосы */
 .yg .ym:has(.ym-nav.dark),.yg .ym:has(.ym-nav.dark) .ym-sc{background:#000}
 /* Переход в Ленту: бар не перестраивается рывком — фон, цвета и размытие меняются плавно,
    а подсветка вкладки доезжает до «Ленты», как в других разделах. */
-.yg .ym-nav{backdrop-filter:blur(0px);-webkit-backdrop-filter:blur(0px);transition:background-color .35s,box-shadow .35s,backdrop-filter .35s}
+.yg .ym-nav{backdrop-filter:blur(0px);transition:background-color .35s,box-shadow .35s,backdrop-filter .35s}
 .yg .ym-ni,.yg .ym-av{transition:color .35s,background-color .35s,box-shadow .35s}
-:root .yg .ym-nav.dark .ym-nav-highlight{background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);transition:background-color .35s}
 
 /* Логотип YG в центре бара */
 .ym-ai-launch{padding:0;overflow:hidden;border-radius:50%;background:#0d130f;box-shadow:0 6px 18px -6px #000a,0 0 0 1px rgba(255,255,255,.08)}
@@ -1315,3 +1303,19 @@
 :root[data-lite] .yg .ym-cl,:root[data-lite] .yg .yg-main2>*{animation:none!important}
 :root[data-lite] .yg .ym-card{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 28%,transparent)!important}
 :root[data-lite] .yg .ym-nav.dark{--nav-surface:#0e0e12}
+
+/* ---- нижний бар: светлое стекло и капля, которая перетекает между вкладками (NavLiquid) ---- */
+.yg .ym{--bar:rgba(44,44,54,.8);--bar-solid:#2b2b34;--bar-edge:rgba(255,255,255,.1);--bubble:rgba(255,255,255,.2)}
+:root[data-theme=light] .yg .ym{--bar:rgba(255,255,255,.8);--bar-solid:#fff;--bar-edge:rgba(32,38,55,.1);--bubble:#dde3f4}
+:root .yg .ym .ym-nav,:root[data-theme=light] .yg .ym .ym-nav{--nav-surface:var(--bar);--nav-edge:var(--bar-edge);border-radius:33px;background:var(--bar);backdrop-filter:blur(20px) saturate(1.5)}
+:root .yg .ym .ym-nav.dark,:root[data-theme=light] .yg .ym .ym-nav.dark{--bar:rgba(24,24,32,.62);--bar-edge:rgba(255,255,255,.12);--bubble:rgba(255,255,255,.24)}
+:root[data-lite] .yg .ym{--bar:var(--bar-solid)}
+:root[data-lite] .yg .ym .ym-nav{backdrop-filter:none}
+.ym-nav-liquid{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;transition:opacity .2s}
+.ym-nav-liquid path{fill:var(--bubble)}
+.ym-nav.scrub.out .ym-nav-liquid{opacity:.4}
+.yg .ym-ni{transition:color .25s}
+.yg .ym-ni:not(.on){color:var(--y-muted,#B4B4BE)}
+.ym-ni .ym-ni-ic{transition:transform .35s var(--spring)}
+.ym-ni:active .ym-ni-ic{transform:scale(.86)}
+@media (prefers-reduced-motion:reduce){.ym-ni .ym-ni-ic{transition:none}}

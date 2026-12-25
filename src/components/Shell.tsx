@@ -12,7 +12,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
   // Исследование открыто и гостю: меню приложения ему не показываем.
   const guestResearch = path === "/research" && status !== "authenticated";
   const plain = guestResearch || PUBLIC.has(path) || path.startsWith("/invite/") || path === "/admin" || path.startsWith("/admin/") || isRmtPath(path) || isVersionPicker(path);
-  if (["/schedule", "/deadlines", "/courses", "/settings", "/account", "/profile", "/workspace", "/chat", "/feed", "/music"].includes(path) || path.startsWith("/courses/") || path.startsWith("/music/")) return children;
+  if (["/schedule", "/deadlines", "/courses", "/settings", "/account", "/profile", "/workspace", "/chat", "/feed", "/music", "/map"].includes(path) || path.startsWith("/courses/") || path.startsWith("/music/")) return children;
   if (plain) return <div className="yg-standalone min-h-dvh">{children}</div>;
   return <YgFrame requireElective={false}><AppChrome>{children}</AppChrome></YgFrame>;
 }

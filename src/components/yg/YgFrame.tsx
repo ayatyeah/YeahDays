@@ -20,6 +20,7 @@ import { AiLogo, Icon, SoftIcon, YgMark } from "./Icon";
 import { MusicFull, MusicMini, MusicRuntime, useMiniShown } from "./music/NowPlaying";
 import { Eq } from "./music/parts";
 import { usePlayer } from "./music/player";
+import NavLiquid, { type NavLiquidApi } from "./NavLiquid";
 import { YgContext, useDeadlines, useWeek, useYg, type Anim, type YgCtx, type Zone } from "./state";
 
 const MQ = "(max-width: 760px)";
@@ -132,6 +133,7 @@ const NAV = [
   { href: "/courses", label: "Курсы", icon: "books" },
   { href: "/feed", label: "Лента", icon: "film-slate" },
   { href: "/music", label: "YeahMusic", icon: "headphones" },
+  { href: "/map", label: "Карта корпуса", icon: "map-trifold" },
   { href: "/chat", label: "ИИ-помощник", icon: "star-four" },
 ];
 
@@ -211,12 +213,15 @@ function useSheetData(at: [number, number]) {
     .map((x) => ({ id: x.id, title: x.title, when: dayWord(x.due, w.today === 6 ? null : w.dateOf(w.today)) + ", " + clock(x.due.getHours() * 60 + x.due.getMinutes()) }));
   const date = w.dateOf(d);
   const [room, building] = b.room.split(" · ");
+  const before = w.blocks(d).filter((x) => x.e <= b.s && x.room.endsWith(" · Главный") && x.room !== b.room).pop();
   return {
     name: C.name, abbr: C.code, color: C.color, tint: `color-mix(in srgb, ${C.color} 14%, transparent)`, kind: kindEn(b.kind),
     time: clock(b.s) + "–" + clock(b.e), when: `${DAYS_FULL[d % 7]}, ${date.getDate()} ${MON[date.getMonth()]} · ${pairs(b.n)}`,
     room: isTeams(b.room) ? "Microsoft Teams" : isLms(b.room) ? "learn.astanait.edu.kz/" : room,
     roomSub: isTeams(b.room) ? ygT("Онлайн, вживую: пропускать нельзя") : isLms(b.room) ? ygT("Онлайн-курс, в своём темпе") : building ? ygT("Корпус ") + (buildingOf(b.room)?.label ?? building) : "",
     route: buildingOf(b.room),
+    // Внутри главного корпуса ведём до двери; начало — кабинет прошлой пары этого дня, если она тут же.
+    inside: building === "Главный" ? `/map?${new URLSearchParams({ ...(before ? { from: before.room.split(" · ")[0].split(" ")[0] } : {}), to: room.split(" ")[0] })}` : null,
     teacher: b.kind === PRACTICE ? C.prac : C.lec, teacherSub: kindEn(b.kind), dls,
   };
 }
@@ -236,12 +241,13 @@ export function dayWord(due: Date, today: Date | null): string {
 }
 
 function SheetBody({ sh }: { sh: NonNullable<ReturnType<typeof useSheetData>> }) {
-  const ygT = useCopy();
+  const ygT = useCopy(), { go } = useYg();
   return <>
     <h2>{sh.name}</h2>
     <div className="yg-rows">
       <div className="yg-row"><Icon name="clock" /><span>{sh.time}<small>{sh.when}</small></span></div>
       <div className="yg-row"><Icon name="map-pin" /><span>{sh.room}{sh.roomSub && <small>{sh.roomSub}</small>}</span></div>
+      {sh.inside && <button className="yg-route in" onClick={() => go(sh.inside!, "push")}><Icon name="map-trifold" /><span>{ygT("Как пройти до кабинета")}</span><Icon name="arrow-right" /></button>}
       {sh.route && <a className="yg-route" href={routeUrl(sh.route)} target="_blank" rel="noopener noreferrer"><Icon name="map-pin" /><span>{ygT("Маршрут в 2ГИС ·")} {sh.route.label}</span><Icon name="arrow-right" /></a>}
       <div className="yg-row"><Icon name="chalkboard-teacher" /><span>{sh.teacher}<small>{sh.teacherSub}</small></span></div>
     </div>
@@ -291,7 +297,7 @@ function tabIndex(path: string) {
 const SWIPE_TABS = ["/schedule", "/music", "/chat", "/courses", "/profile"];
 const isChat = (path: string) => path === "/chat" || path.startsWith("/chat/");
 /** -1 — открыт ИИ-чат: подсветка встаёт под кнопку ИИ в середине панели. */
-const tabOf = (path: string) => (isChat(path) ? -1 : path === "/deadlines" || path.startsWith("/deadlines/") ? 0 : path === "/feed" || path.startsWith("/feed/") ? 1 : path.startsWith("/settings") || path.startsWith("/account") || path === "/today" || path.startsWith("/today/") ? PROFILE_TAB : path === "/events" || path.startsWith("/events/") ? AI_AT : tabIndex(path));
+const tabOf = (path: string) => (isChat(path) ? -1 : path === "/deadlines" || path.startsWith("/deadlines/") || path === "/map" ? 0 : path === "/feed" || path.startsWith("/feed/") ? 1 : path.startsWith("/settings") || path.startsWith("/account") || path === "/today" || path.startsWith("/today/") ? PROFILE_TAB : path === "/events" || path.startsWith("/events/") ? AI_AT : tabIndex(path));
 
 function Mobile({ path, calm, pendingAnim, sheet, setSheet, ctxMenu, setCtxMenu, refresh, toast, children }: {
   path: string; calm: boolean; pendingAnim: React.MutableRefObject<Anim>;
@@ -306,7 +312,13 @@ function Mobile({ path, calm, pendingAnim, sheet, setSheet, ctxMenu, setCtxMenu,
   const scRef = useRef<HTMLDivElement>(null);
   const navRef = useRef<HTMLElement>(null);
   const sheetRef = useRef<HTMLElement>(null);
-  const tabI = tabOf(path);
+  const at = tabOf(path);
+  // Подсветка отвечает на нажатие сразу, не дожидаясь, пока раздел загрузится (ИИ — это -1).
+  const [want, setWant] = useState<{ tab: number; from: string } | null>(null);
+  const tabI = want && want.from === path ? want.tab : at;
+  useEffect(() => { if (!want) return; const t = setTimeout(() => setWant(null), 6000); return () => clearTimeout(t); }, [want]);
+  useEffect(() => { setWant(null); }, [path]);
+  const liquid = useRef<NavLiquidApi>(null);
   const mini = useMiniShown(), playing = usePlayer((p) => p.playing);
   const assistantHref = "/chat";
   const [wink, setWink] = useState(0);
@@ -333,7 +345,8 @@ function Mobile({ path, calm, pendingAnim, sheet, setSheet, ctxMenu, setCtxMenu,
 
   const navGo = useRef<(() => void)[]>([]);
   navGo.current = MNAV.map((n, i) => () => {
-    if (i === tabI) {
+    if (i === at) {
+      setWant(null);
       // повторное нажатие: к началу раздела
       if (path !== n.href && !(i === PROFILE_TAB && path === "/profile")) { yg.go(n.href, "pop"); return; }
       scRef.current?.scrollTo({ top: 0, behavior: "smooth" });
@@ -341,10 +354,11 @@ function Mobile({ path, calm, pendingAnim, sheet, setSheet, ctxMenu, setCtxMenu,
       return;
     }
     vib(8);
+    setWant({ tab: i, from: path });
     yg.go(n.href);
   });
-  const tabRef = useRef(tabI);
-  tabRef.current = tabI;
+  const tabRef = useRef(at);
+  tabRef.current = at;
   const refreshRef = useRef(refresh);
   refreshRef.current = refresh;
   const setCtxRef = useRef(setCtxMenu);
@@ -525,34 +539,36 @@ function Mobile({ path, calm, pendingAnim, sheet, setSheet, ctxMenu, setCtxMenu,
     el.addEventListener("click", clickGuard, true);
 
     // Навбар: зажми вкладку (или сразу веди пальцем вбок), тащи к другой и отпусти.
-    let s: { id: number; x0: number; y0: number; x: number; i: number; on: boolean; out: boolean; t?: number } | null = null;
+    let s: { id: number; x0: number; y0: number; x: number; i: number; first: number; on: boolean; out: boolean; t?: number } | null = null;
     let navSuppress = 0;
     const cell = () => { const r = nav.getBoundingClientRect(); return { r, w: (r.width - 12) / (MNAV.length + 1) }; };
     const hover = (i: number) => { if (!s || s.i === i) return; s.i = i; nav.querySelectorAll(".ym-ni").forEach((b, j) => b.classList.toggle("hov", j === i)); vib(6); };
     const move = (x: number) => {
       const { r, w } = cell();
       const offset = x - r.left - 6;
-      nav.style.setProperty("--nav-drag-x", `${Math.max(0, Math.min(w * MNAV.length, offset - w / 2))}px`);
+      liquid.current?.drag(x - r.left);
       const column = Math.max(0, Math.min(MNAV.length, Math.floor(offset / w)));
       const index = column === AI_AT ? (offset < w * (AI_AT + 0.5) ? AI_AT - 1 : AI_AT) : column > AI_AT ? column - 1 : column;
       hover(index);
+      if (s && s.first < 0) s.first = index; else if (s && s.first !== index) s.first = 99;
     };
     const start = () => { if (!s) return; s.on = true; nav.classList.add("scrub"); try { nav.setPointerCapture(s.id); } catch { /* ignore */ } vib(12); move(s.x); };
     const end = (cancel: boolean) => {
       if (!s) return; clearTimeout(s.t);
-      const was = s.on, i = s.i, out = s.out; s = null;
+      const was = s.on, i = s.i, out = s.out, held = s.first === s.i; s = null;
       if (!was) return;
       navSuppress = performance.now();
-      nav.style.removeProperty("--nav-drag-x");
+      liquid.current?.drag(null);
       nav.classList.remove("scrub", "out"); nav.querySelectorAll(".ym-ni.hov").forEach((b) => b.classList.remove("hov"));
-      if (!cancel && !out && i !== tabRef.current) navGo.current[i]?.();
+      // held — палец просто задержали на вкладке: это обычное нажатие, в том числе на текущей
+      if (!cancel && !out && (held || i !== tabRef.current)) navGo.current[i]?.();
     };
     const nd = (e: PointerEvent) => {
       if (!e.isPrimary || (e.pointerType === "mouse" && e.button !== 0)) return;
       end(true);
       navSuppress = 0;
       if ((e.target as Element).closest(".ym-ai-launch")) return;
-      s = { id: e.pointerId, x0: e.clientX, y0: e.clientY, x: e.clientX, i: -1, on: false, out: false };
+      s = { id: e.pointerId, x0: e.clientX, y0: e.clientY, x: e.clientX, i: -1, first: -1, on: false, out: false };
       s.t = window.setTimeout(() => { if (s && !s.on) start(); }, 260);
     };
     const nm = (e: PointerEvent) => {
@@ -618,14 +634,14 @@ function Mobile({ path, calm, pendingAnim, sheet, setSheet, ctxMenu, setCtxMenu,
       <div className="ym-sc" ref={scRef}>
         <div className={"ym-page " + pageCls}>{children}</div>
       </div>
-      <nav data-no-i18n className={"ym-nav" + (tabI < 0 ? " chat" : "") + (path.startsWith("/feed") ? " dark" : "")} ref={navRef} aria-label={ygT("Разделы")} style={{ "--nav-index": tabI < 0 ? AI_AT : tabI < AI_AT ? tabI : tabI + 1 } as React.CSSProperties}>
-        <span className="ym-nav-slider" aria-hidden="true"><span key={tabI} className="ym-nav-highlight" /></span>
+      <nav data-no-i18n className={"ym-nav" + (tabI < 0 ? " chat" : "") + (path.startsWith("/feed") ? " dark" : "")} ref={navRef} aria-label={ygT("Разделы")}>
+        <NavLiquid index={tabI < 0 ? AI_AT : tabI < AI_AT ? tabI : tabI + 1} count={MNAV.length + 1} calm={calm} api={liquid} />
         {MNAV.map((n, i) => {
           const on = i === tabI;
           return (
             <Fragment key={n.href}>
               {i === AI_AT && <Link className={"ym-ai-launch" + (tabI < 0 ? " on" : "")} href={assistantHref} aria-label={ygT("ИИ-помощник")} aria-current={tabI < 0 ? "page" : undefined}
-                onClick={(e) => { e.preventDefault(); if (tabI < 0) { scRef.current?.scrollTo({ top: 0, behavior: "smooth" }); return; } vib(8); playWink(); yg.go(assistantHref); }}
+                onClick={(e) => { e.preventDefault(); if (at < 0) { scRef.current?.scrollTo({ top: 0, behavior: "smooth" }); return; } vib(8); playWink(); setWant({ tab: -1, from: path }); yg.go(assistantHref); }}
                 onPointerEnter={(e) => { if (e.pointerType === "mouse") playWink(); }}>
                 <AiLogo wink={wink} />
               </Link>}

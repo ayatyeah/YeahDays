@@ -1,6 +1,6 @@
 # Память приложения
 
-Production запускается через `railway.json`: Node с `--optimize-for-size`,
+Production запускается по `.railway/railway.ts`: Node с `--optimize-for-size`,
 кучей V8 до 256 МиБ, young-generation semi-space 2 МиБ и `MALLOC_ARENA_MAX=2`.
 256 МиБ — предел old-generation V8, а не всего RSS контейнера: нативные
 библиотеки, буферы, код и кэши расходуют память отдельно.
@@ -60,8 +60,8 @@ railway metrics -s YeahDays -e production --memory --cpu --since 1h --json
 
 С 1 ноября 2026 для YeahDays включён Serverless, `PUSH_SCHEDULER=off` и
 `NEXT_TELEMETRY_DISABLED=1`. Минутный запрос к БД мешал бы автоматическому сну.
-Внешний `ordinary-push.yml` запускается раз в час: напоминания могут опаздывать,
-GitHub не гарантирует точное время. LMS обновляется трижды в день, резервная
+Внешний `ordinary-push.yml` стоит на каждый час, но по замеру 2026-12-25 GitHub
+запускает его раз в 4–8 часов: напоминания о парах почти всегда пропускаются. LMS обновляется трижды в день, резервная
 копия и очистка research выполняются ежедневно. Уведомления с истёкшим окном
 могут быть пропущены; это выбранный владельцем компромисс максимальной экономии.
 

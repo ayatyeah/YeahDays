@@ -59,8 +59,8 @@ npm run check
 на временной PostgreSQL, затем репетирует backup/restore с синтетическими
 данными. Для обязательного статуса перед merge настрой защиту `main`:
 required check `quality`. Настройки GitHub/Railway не изменяются файлами CI
-автоматически. В `railway.json` задан build command `npm run check`;
-применение миграций — отдельный шаг перед запуском новой версии.
+автоматически. Сборка в `Dockerfile` выполняет `npm run check`; запуск, миграции
+перед ним и проверка здоровья описаны в `.railway/railway.ts` (как менять — в самом файле).
 
 [Обновление и восстановление БД](docs/operations/database.md) ·
 [Синхронизация](docs/operations/sync.md) ·

@@ -4,52 +4,75 @@ import type { Part, Question, Term } from "../../types";
 
 export const PARTS: Part[] = [
   {
+    block: { ru: "Основы качества", en: "Quality basics" },
     title: { ru: "Тестирование и обеспечение качества", en: "Testing and quality assurance" },
     notes: {
       ru: `## Почему нельзя проверить всё
 - Полностью протестировать любой нетривиальный модуль или систему **невозможно**.
 - **Теоретическое ограничение**: **halting problem** (проблема остановки). Не существует универсального алгоритма, который для любой программы и любого входа скажет, завершится она или зациклится.
 - **Практическое ограничение**: на перебор всех вариантов не хватит ни времени, ни денег.
-> Пример со слайда: внутри цикла есть 5 разных маршрутов по ветвлениям, а цикл выполняется 200 раз. Маршрутов получается 5 в степени 200, это число примерно из 140 цифр.
-- Отсюда мысль Дейкстры: **testing can show the presence of bugs, not their absence**. Упавший тест доказывает, что дефект есть. Тысяча пройденных тестов не доказывает, что дефектов нет.
+> Со слайда: внутри цикла есть 5 разных маршрутов по ветвлениям, а цикл выполняется 200 раз. Маршрутов получается 5 в степени 200, это число примерно из 140 цифр.
+>* Дейкстра: **testing can show the presence of bugs, not their absence**. Упавший тест доказывает, что дефект есть. Тысяча пройденных тестов не доказывает, что дефектов нет.
 ## Три способа бороться с дефектами (Fault Handling)
 - **Fault Avoidance** (предотвращение): не дать дефекту появиться или остаться до запуска. Сюда входят **Design Methodology** (методика проектирования), **Verification** (проверка соответствия спецификации), **Configuration Management** (управление версиями и изменениями), **Reviews** (просмотры).
 - **Fault Detection** (обнаружение): найти то, что уже есть. Это **Testing** и **Debugging**.
 - **Fault Tolerance** (отказоустойчивость): система продолжает работать, даже если дефект проявился. Это **Atomic Transactions** (операция выполняется целиком или не выполняется совсем) и **Modular Redundancy** (дублирующие модули подменяют сломавшийся или голосуют за результат).
-> Как запомнить: Avoid — не допустить, Detect — найти, Tolerate — пережить.
+>* Avoid — не допустить, Detect — найти, Tolerate — пережить.
 ## Testing и Debugging
-- **Testing** показывает, что есть проблема. Уровни: **Unit** (отдельный модуль), **Integration** (стыки модулей), **System** (вся система).
-- **Debugging** ищет причину и устраняет её. Бывает **Correctness Debugging** (результат неверный) и **Performance Debugging** (результат верный, но медленно).
+::vs
+# Testing
+- Показывает, что проблема **есть**
+- **Unit**: отдельный модуль
+- **Integration**: стыки модулей
+- **System**: вся система
+# Debugging
+- Ищет **причину** и устраняет её
+- **Correctness Debugging**: результат неверный
+- **Performance Debugging**: результат верный, но медленно
+::
 ## QA шире тестирования
 - **Quality Assurance** включает тестирование как одну из частей. Кроме Fault Avoidance, Fault Detection и Fault Tolerance в QA входит **Usability Testing** (удобство для пользователя): **Scenario**, **Prototype** и **Product Testing**.
 - Reviews делятся на **Walkthrough** (автор сам проводит коллег по своей работе, обстановка менее формальная) и **Inspection** (формальная проверка с ролями, чек-листом и протоколом).
 ## Вопрос на экзамене
-Why is exhaustive testing impossible?
-> There are theoretical limits (the halting problem) and practical limits: the number of inputs and execution paths is so large that testing them all costs too much time and money.
-What is the difference between QA and testing?
-> Testing detects faults by running the software. QA is broader: it also prevents faults (reviews, verification, configuration management), tolerates them and checks usability.`,
+::ask
+? Why is exhaustive testing impossible?
+= There are theoretical limits (the halting problem) and practical limits: the number of inputs and execution paths is so large that testing them all costs too much time and money.
+? What is the difference between QA and testing?
+= Testing detects faults by running the software. QA is broader: it also prevents faults (reviews, verification, configuration management), tolerates them and checks usability.
+::`,
       en: `## Why you cannot test everything
 - Completely testing any nontrivial module or system is **impossible**.
 - **Theoretical limit**: the **halting problem**. No general algorithm can tell, for every program and input, whether it will finish or loop forever.
 - **Practical limit**: trying every case is prohibitive in time and cost.
-> The slide example: the loop body has 5 different routes through its branches and the loop runs 200 times. That gives 5 to the power of 200 paths, a number about 140 digits long.
-- Hence Dijkstra's point: **testing can show the presence of bugs, not their absence**. A failed test proves a defect exists. A thousand passed tests do not prove there are none.
+> From the slide: the loop body has 5 different routes through its branches and the loop runs 200 times. That gives 5 to the power of 200 paths, a number about 140 digits long.
+>* Dijkstra: **testing can show the presence of bugs, not their absence**. A failed test proves a defect exists. A thousand passed tests do not prove there are none.
 ## Three ways to handle faults
 - **Fault Avoidance**: stop faults from appearing or surviving until the software runs. It includes **Design Methodology**, **Verification** (checking against the specification), **Configuration Management** (controlling versions and changes) and **Reviews**.
 - **Fault Detection**: find what is already there, through **Testing** and **Debugging**.
 - **Fault Tolerance**: the system keeps working even when a fault shows up. It uses **Atomic Transactions** (an operation happens completely or not at all) and **Modular Redundancy** (duplicate modules replace a broken one or vote on the result).
-> Memory hook: avoid it, detect it, tolerate it.
+>* Avoid it, detect it, tolerate it.
 ## Testing and debugging
-- **Testing** reveals that there is a problem. Levels: **Unit** (one module), **Integration** (the joints between modules), **System** (the whole system).
-- **Debugging** locates the cause and removes it: **Correctness Debugging** (wrong result) and **Performance Debugging** (right result, too slow).
+::vs
+# Testing
+- Reveals that there **is** a problem
+- **Unit**: one module
+- **Integration**: the joints between modules
+- **System**: the whole system
+# Debugging
+- Locates the **cause** and removes it
+- **Correctness Debugging**: wrong result
+- **Performance Debugging**: right result, too slow
+::
 ## QA is wider than testing
 - **Quality Assurance** contains testing as one part. Besides fault avoidance, detection and tolerance it includes **Usability Testing**: **Scenario**, **Prototype** and **Product Testing**.
 - Reviews split into **Walkthrough** (the author leads colleagues through the work, less formal) and **Inspection** (formal, with roles, a checklist and records).
 ## Exam question
-Why is exhaustive testing impossible?
-> There are theoretical limits (the halting problem) and practical limits: the number of inputs and execution paths is so large that testing them all costs too much time and money.
-What is the difference between QA and testing?
-> Testing detects faults by running the software. QA is broader: it also prevents faults (reviews, verification, configuration management), tolerates them and checks usability.`,
+::ask
+? Why is exhaustive testing impossible?
+= There are theoretical limits (the halting problem) and practical limits: the number of inputs and execution paths is so large that testing them all costs too much time and money.
+? What is the difference between QA and testing?
+= Testing detects faults by running the software. QA is broader: it also prevents faults (reviews, verification, configuration management), tolerates them and checks usability.
+::`,
     },
     short: {
       ru: "- Тесты показывают **наличие** дефектов, но не их отсутствие.\n- Fault Handling: **Avoidance**, **Detection**, **Tolerance**.\n- QA шире тестирования.",
@@ -62,53 +85,89 @@ What is the difference between QA and testing?
       ru: `## Что такое SQA
 - **Software Quality Assurance (SQA)** — постоянный процесс, который обеспечивает соответствие продукта принятым в организации стандартам качества. Качество задают **quality factors** (какие свойства важны: надёжность, удобство и т. д.) и **quality metrics** (числа, которыми эти свойства измеряют).
 - SQA идёт **через всю разработку**: требования, проектирование, код, релиз. Это не этап «в конце перед выпуском».
-> Пример: фактор — надёжность, метрика — среднее время между отказами (MTBF).
+> фактор — надёжность, метрика — среднее время между отказами (MTBF).
 ## SQAP и SRS: не путать
-- **SRS (Software Requirements Specification)** отвечает на вопрос **что** должна делать система: требования к продукту.
-- **SQAP (Software Quality Assurance Plan)** отвечает на вопрос **как** мы убедимся, что продукт соответствует SRS: процедуры, техники и инструменты.
-> SRS: «Страница поиска открывается не дольше 2 секунд». SQAP: «Перед каждым релизом проводим нагрузочный тест выбранным инструментом, отчёт проверяет QA lead».
-- На слайде есть круговая схема этапов: Development (research, analysis), Baseline System (prototype, design), Production (planning, testing), Release to Market (deliver, support). Смысл: качеством занимаются на всём круге. Слово «Planing» на схеме — опечатка, нужно planning.
+::vs
+# SRS: что делать
+- Software Requirements Specification
+- Требования к продукту
+- «Страница поиска открывается не дольше 2 секунд»
+# SQAP: как убедиться
+- Software Quality Assurance Plan
+- Процедуры, техники и инструменты
+- «Перед каждым релизом проводим нагрузочный тест, отчёт проверяет QA lead»
+::
+Качеством занимаются на всём круге разработки. На слайде он показан схемой:
+::flow
+- Development :: research, analysis
+- Baseline System :: prototype, design
+- Production :: planning, testing
+- Release to Market :: deliver, support
+::
+>! Слово «Planing» на схеме — опечатка, нужно planning.
 ## 10 элементов SQA
-- **Software engineering standards**: следовать принятым стандартам.
-- **Technical reviews and audits**: reviews ищут дефекты в рабочих материалах, audits проверяют соблюдение процесса.
-- **Software testing**: контроль качества, поиск дефектов запуском.
-- **Error collection and analysis**: собирать данные об ошибках и понимать, откуда они берутся.
-- **Change management**: изменения не должны ломать качество.
-- **Educational programs**: обучать команду.
-- **Vendor management**: следить за качеством того, что берут у поставщиков и подрядчиков.
-- **Security management**: защита данных и системы от злоумышленников.
-- **Safety**: сбой не должен причинить вред людям или имуществу.
-- **Risk management**: заранее находить риски и готовить меры.
-> Security — защита системы **от** людей с плохими намерениями. Safety — защита людей **от** системы.
-> Как запомнить четвёрками смысла: проверяем (standards, reviews, testing), учимся (errors, education), управляем (change, vendor, risk), защищаем (security, safety).
+::cards
+- @scales Software engineering standards :: Следовать принятым стандартам.
+- @eye Technical reviews and audits :: Reviews ищут дефекты в рабочих материалах, audits проверяют соблюдение процесса.
+- @flask Software testing :: Контроль качества, поиск дефектов запуском.
+- @bug Error collection and analysis :: Собирать данные об ошибках и понимать, откуда они берутся.
+- @arrows-clockwise Change management :: Изменения не должны ломать качество.
+- @books Educational programs :: Обучать команду.
+- @users Vendor management :: Следить за качеством того, что берут у поставщиков и подрядчиков.
+- @shield-check Security management :: Защита данных и системы от злоумышленников.
+- @heart Safety :: Сбой не должен причинить вред людям или имуществу.
+- @warning Risk management :: Заранее находить риски и готовить меры.
+::
+>* Security — защита системы **от** людей с плохими намерениями. Safety — защита людей **от** системы.
+>* Четыре группы: проверяем (standards, reviews, testing), учимся (errors, education), управляем (change, vendor, risk), защищаем (security, safety).
 ## Вопрос на экзамене
-What is an SQAP and how is it related to the SRS?
-> The Software Quality Assurance Plan describes the procedures, techniques and tools used to make sure the product meets the requirements. The SRS defines those requirements; the SQAP defines how conformance to them is ensured.`,
+::ask
+? What is an SQAP and how is it related to the SRS?
+= The Software Quality Assurance Plan describes the procedures, techniques and tools used to make sure the product meets the requirements. The SRS defines those requirements; the SQAP defines how conformance to them is ensured.
+::`,
       en: `## What SQA is
 - **Software Quality Assurance (SQA)** is an ongoing process that ensures the product complies with the organization's quality specifications. These are expressed as **quality factors** (which properties matter: reliability, usability and so on) and **quality metrics** (the numbers that measure them).
 - SQA runs **through the whole development**: requirements, design, code, release. It is not a stage at the very end.
-> Example: the factor is reliability, the metric is mean time between failures (MTBF).
+> the factor is reliability, the metric is mean time between failures (MTBF).
 ## SQAP versus SRS
-- **SRS (Software Requirements Specification)** answers **what** the system must do: the product requirements.
-- **SQAP (Software Quality Assurance Plan)** answers **how** we make sure the product meets the SRS: procedures, techniques and tools.
-> SRS: "The search page opens within 2 seconds". SQAP: "Before each release we run a load test with the chosen tool and the QA lead reviews the report".
-- The slide shows a circle of stages: Development (research, analysis), Baseline System (prototype, design), Production (planning, testing), Release to Market (deliver, support). The point: quality work covers the whole circle. "Planing" on the picture is a typo for planning.
+::vs
+# SRS: what to do
+- Software Requirements Specification
+- The product requirements
+- "The search page opens within 2 seconds"
+# SQAP: how to make sure
+- Software Quality Assurance Plan
+- Procedures, techniques and tools
+- "Before each release we run a load test and the QA lead reviews the report"
+::
+Quality work covers the whole circle of development. The slide shows it as a diagram:
+::flow
+- Development :: research, analysis
+- Baseline System :: prototype, design
+- Production :: planning, testing
+- Release to Market :: deliver, support
+::
+>! "Planing" on the picture is a typo for planning.
 ## The 10 elements of SQA
-- **Software engineering standards**: follow agreed standards.
-- **Technical reviews and audits**: reviews find defects in work products, audits check that the process is followed.
-- **Software testing**: quality control, finding defects by running the software.
-- **Error collection and analysis**: gather error data and understand where errors come from.
-- **Change management**: changes must not damage quality.
-- **Educational programs**: train the team.
-- **Vendor management**: watch the quality of what comes from suppliers and contractors.
-- **Security management**: protect data and the system from attackers.
-- **Safety**: a failure must not harm people or property.
-- **Risk management**: identify risks early and prepare responses.
-> Security protects the system **from** hostile people. Safety protects people **from** the system.
-> Memory hook: we check (standards, reviews, testing), learn (errors, education), manage (change, vendors, risk) and protect (security, safety).
+::cards
+- @scales Software engineering standards :: Follow agreed standards.
+- @eye Technical reviews and audits :: Reviews find defects in work products, audits check that the process is followed.
+- @flask Software testing :: Quality control, finding defects by running the software.
+- @bug Error collection and analysis :: Gather error data and understand where errors come from.
+- @arrows-clockwise Change management :: Changes must not damage quality.
+- @books Educational programs :: Train the team.
+- @users Vendor management :: Watch the quality of what comes from suppliers and contractors.
+- @shield-check Security management :: Protect data and the system from attackers.
+- @heart Safety :: A failure must not harm people or property.
+- @warning Risk management :: Identify risks early and prepare responses.
+::
+>* Security protects the system **from** hostile people. Safety protects people **from** the system.
+>* Four groups: we check (standards, reviews, testing), learn (errors, education), manage (change, vendors, risk) and protect (security, safety).
 ## Exam question
-What is an SQAP and how is it related to the SRS?
-> The Software Quality Assurance Plan describes the procedures, techniques and tools used to make sure the product meets the requirements. The SRS defines those requirements; the SQAP defines how conformance to them is ensured.`,
+::ask
+? What is an SQAP and how is it related to the SRS?
+= The Software Quality Assurance Plan describes the procedures, techniques and tools used to make sure the product meets the requirements. The SRS defines those requirements; the SQAP defines how conformance to them is ensured.
+::`,
     },
     short: {
       ru: "- SQA — постоянный процесс по всему циклу разработки.\n- **SRS** — что делать, **SQAP** — как обеспечить соответствие.\n- Элементов SQA **10**.",
@@ -123,7 +182,7 @@ What is an SQAP and how is it related to the SRS?
 - **2. Setting the Checkpoints**: контрольные точки, на которых оценивают качество работ и соблюдение графика.
 ## Инженерная часть
 - **3. Applying Software Engineering Techniques**: приёмы, помогающие получить хорошую спецификацию. Сведения собирают через интервью и **FAST**, затем оценивают объём проекта: **WBS** (Work Breakdown Structure, разбиение работ на части), **SLOC** (Source Lines of Code, строки кода), **FP** (Function Points, объём в функциональных точках).
-> На слайде FAST расшифрован как Functional Analysis System Technique. В литературе о сборе требований FAST обычно — Facilitated Application Specification Technique (совместные встречи заказчика и разработчиков). Также правильно Function Points, а не «functional point».
+>! На слайде FAST расшифрован как Functional Analysis System Technique. В литературе о сборе требований FAST обычно — Facilitated Application Specification Technique (совместные встречи заказчика и разработчиков). Также правильно Function Points, а не «functional point».
 - **4. Executing Formal Technical Reviews (FTR)**: встреча технических специалистов, где обсуждают требования к качеству и качество дизайна прототипа. Ошибки находятся **рано**, и переделок позже меньше.
 - **5. Having a Multi-Testing Strategy**: не полагаться на один вид тестирования, проверять продукт с разных сторон.
 ## Контроль процесса и изменений
@@ -138,16 +197,18 @@ What is an SQAP and how is it related to the SRS?
 - **Process adherence** (6) — заставляем следовать процессу по ходу работы. **Audit** (9) — проверяем, следовали ли на самом деле.
 - **FTR** (4) смотрит на **технический результат** (дизайн, требования), **audit** — на **соблюдение процесса**.
 - **Controlling change** (7) управляет самим изменением, **measuring impact** (8) измеряет, что оно затронуло.
-> Как запомнить порядок: план → точки → техники → ревью → тесты → дисциплина → изменения → влияние → аудит → записи → отношения.
+>* Порядок: план → точки → техники → ревью → тесты → дисциплина → изменения → влияние → аудит → записи → отношения.
 ## Вопрос на экзамене
-Name any five SQA activities and explain one of them.
-> SQA management plan, checkpoints, formal technical reviews, multi-testing strategy, SQA audits. An audit compares the actual process with the defined one and exposes non-compliance.`,
+::ask
+? Name any five SQA activities and explain one of them.
+= SQA management plan, checkpoints, formal technical reviews, multi-testing strategy, SQA audits. An audit compares the actual process with the defined one and exposes non-compliance.
+::`,
       en: `## Planning
 - **1. Creating an SQA Management Plan**: how SQA will be done in the project, which approach, which engineering activities, and whether the team has the right skills.
 - **2. Setting the Checkpoints**: points at which the quality of the work and the schedule are evaluated.
 ## Engineering
 - **3. Applying Software Engineering Techniques**: methods that help produce a good specification. Information is gathered through interviews and **FAST**, then the project is estimated with **WBS** (Work Breakdown Structure), **SLOC** (Source Lines of Code) and **FP** (Function Points).
-> The slide expands FAST as Functional Analysis System Technique. In requirements gathering FAST usually means Facilitated Application Specification Technique (joint meetings of customers and developers). The correct term is also Function Points, not "functional point".
+>! The slide expands FAST as Functional Analysis System Technique. In requirements gathering FAST usually means Facilitated Application Specification Technique (joint meetings of customers and developers). The correct term is also Function Points, not "functional point".
 - **4. Executing Formal Technical Reviews (FTR)**: a meeting of technical staff on the quality requirements and the design quality of the prototype. Errors are found **early**, so there is less rework later.
 - **5. Having a Multi-Testing Strategy**: do not rely on a single testing approach; test the product from several angles.
 ## Process and change control
@@ -162,10 +223,12 @@ Name any five SQA activities and explain one of them.
 - **Process adherence** (6) makes people follow the process as they work. An **audit** (9) checks whether they actually did.
 - An **FTR** (4) looks at the **technical product** (design, requirements), an **audit** at **process compliance**.
 - **Controlling change** (7) manages the change itself, **measuring impact** (8) finds what it affected.
-> Order: plan → checkpoints → techniques → reviews → testing → discipline → change → impact → audit → records → relations.
+>* Order: plan → checkpoints → techniques → reviews → testing → discipline → change → impact → audit → records → relations.
 ## Exam question
-Name any five SQA activities and explain one of them.
-> SQA management plan, checkpoints, formal technical reviews, multi-testing strategy, SQA audits. An audit compares the actual process with the defined one and exposes non-compliance.`,
+::ask
+? Name any five SQA activities and explain one of them.
+= SQA management plan, checkpoints, formal technical reviews, multi-testing strategy, SQA audits. An audit compares the actual process with the defined one and exposes non-compliance.
+::`,
     },
     short: {
       ru: "- 11 активностей: от плана SQA до отношений в команде.\n- **FTR** — ранняя проверка дизайна, **audit** — проверка соблюдения процесса.\n- После фикса проверяем и сам дефект, и влияние на остальное.",
@@ -176,71 +239,95 @@ Name any five SQA activities and explain one of them.
     title: { ru: "Стандарты: ISO 9000, CMMI, TMMi", en: "Standards: ISO 9000, CMMI, TMMi" },
     notes: {
       ru: `## ISO 9000
-- Семейство стандартов управления качеством. Опирается на **7 принципов**, помогающих делать продукты и услуги под потребности клиента. На слайде «SO 9000» — опечатка.
-- **Customer focus**: ориентация на клиента.
-- **Leadership**: руководство задаёт цели и направление.
-- **Engagement of people**: вовлечённость людей.
-- **Process approach**: работа как связанные процессы.
-- **Improvement**: постоянное улучшение.
-- **Evidence-based decision making**: решения по данным, а не по ощущениям.
-- **Relationship management**: управление отношениями с поставщиками и партнёрами.
-> Как запомнить: клиент и лидер вовлекают людей в процесс, улучшают его по фактам и берегут отношения.
-- Сверх слайда: ISO 9000 описывает основы и словарь, а сертифицируют организацию по **ISO 9001**.
+Семейство стандартов управления качеством. Опирается на **7 принципов**, помогающих делать продукты и услуги под потребности клиента.
+::cards
+- @user Customer focus :: Ориентация на клиента
+- @flag Leadership :: Руководство задаёт цели и направление
+- @users Engagement of people :: Вовлечённость людей
+- @path Process approach :: Работа как связанные процессы
+- @arrows-clockwise Improvement :: Постоянное улучшение
+- @scales Evidence-based decision making :: Решения по данным, а не по ощущениям
+- @link Relationship management :: Отношения с поставщиками и партнёрами
+::
+>* Клиент и лидер вовлекают людей в процесс, улучшают его по фактам и берегут отношения.
+>! «SO 9000» на слайде — опечатка. Сверх слайда: ISO 9000 описывает основы и словарь, а сертифицируют организацию по **ISO 9001**.
 ## CMMI
-- **Capability Maturity Model Integration**: модель зрелости процессов. Появилась в software engineering, помогает улучшать процессы в проекте, отделе или всей организации. **5 уровней**.
-- **1 Initial**: процессы непредсказуемы, плохо управляются, команда только реагирует.
-- **2 Managed**: процессы управляются **на уровне проекта**, работа часто всё ещё реактивная.
-- **3 Defined**: есть **общие стандарты организации**, проекты адаптируют их под себя, подход проактивный.
-- **4 Quantitatively Managed**: процессы **измеряются** и контролируются числами.
-- **5 Optimizing**: фокус на **постоянном улучшении** процессов.
+**Capability Maturity Model Integration**: модель зрелости процессов. Появилась в software engineering, помогает улучшать процессы в проекте, отделе или всей организации. Уровней **пять**.
+::ladder
+- Initial :: Процессы непредсказуемы, плохо управляются, команда только реагирует
+- Managed :: Процессы управляются **на уровне проекта**, работа часто всё ещё реактивная
+- Defined :: Есть **общие стандарты организации**, проекты адаптируют их под себя, подход проактивный
+- Quantitatively Managed :: Процессы **измеряются** и контролируются числами
+- Optimizing :: Фокус на **постоянном улучшении** процессов
+::
 ## TMMi
-- **Test Maturity Model integration**: построена по образцу CMMI, но про зрелость **тестирования** и управления качеством.
-- **1 Initial**: на схеме без областей, тестирование хаотично.
-- **2 Managed**: test policy and strategy, test planning, monitoring and control, test design and execution, test environment.
-- **3 Defined**: test organization, training programme, test life cycle and integration, non-functional testing, peer reviews.
-- **4 Measured**: test measurement, product quality evaluation, advanced reviews.
-- **5 Optimization**: defect prevention, test process optimization, quality control.
+**Test Maturity Model integration**: построена по образцу CMMI, но про зрелость **тестирования** и управления качеством.
+::ladder
+- Initial :: На схеме без областей, тестирование хаотично
+- Managed :: Test policy and strategy, test planning, monitoring and control, test design and execution, test environment
+- Defined :: Test organization, training programme, test life cycle and integration, non-functional testing, peer reviews
+- Measured :: Test measurement, product quality evaluation, advanced reviews
+- Optimization :: Defect prevention, test process optimization, quality control
+::
 ## CMMI и TMMi: сравнение
-- CMMI — процессы разработки в целом, TMMi — процесс тестирования.
-- Уровни 1–3 называются одинаково: **Initial, Managed, Defined**.
-- Уровень 4: **Quantitatively Managed** (CMMI) и **Measured** (TMMi). Уровень 5: **Optimizing** и **Optimization**.
-> Лестница: хаос → управляем проектом → единый стандарт → измеряем → улучшаем.
+::table
+ | CMMI | TMMi
+О чём | Процессы разработки в целом | Процесс тестирования
+Уровни 1–3 | Initial, Managed, Defined | Initial, Managed, Defined
+Уровень 4 | **Quantitatively Managed** | **Measured**
+Уровень 5 | **Optimizing** | **Optimization**
+::
+>* Лестница: хаос → управляем проектом → единый стандарт → измеряем → улучшаем.
 ## Вопрос на экзамене
-List the five CMMI maturity levels. What distinguishes level 3 from level 2?
-> Initial, Managed, Defined, Quantitatively Managed, Optimizing. At level 2 processes are managed per project; at level 3 they are standardized for the whole organization, projects tailor them, and the approach is proactive.`,
+::ask
+? List the five CMMI maturity levels. What distinguishes level 3 from level 2?
+= Initial, Managed, Defined, Quantitatively Managed, Optimizing. At level 2 processes are managed per project; at level 3 they are standardized for the whole organization, projects tailor them, and the approach is proactive.
+::`,
       en: `## ISO 9000
-- A family of quality management standards built on **7 principles** that help align products and services with customer needs. "SO 9000" on the slide is a typo.
-- **Customer focus**.
-- **Leadership**: leaders set goals and direction.
-- **Engagement of people**.
-- **Process approach**: work seen as linked processes.
-- **Improvement**: continual.
-- **Evidence-based decision making**: decide from data, not impressions.
-- **Relationship management**: with suppliers and partners.
-> Memory hook: the customer and the leader engage people in a process, improve it using evidence and look after relationships.
-- Beyond the slide: ISO 9000 covers fundamentals and vocabulary; organizations are certified against **ISO 9001**.
+A family of quality management standards built on **7 principles** that help align products and services with customer needs.
+::cards
+- @user Customer focus :: Start from what the customer needs
+- @flag Leadership :: Leaders set goals and direction
+- @users Engagement of people :: Everyone is involved
+- @path Process approach :: Work seen as linked processes
+- @arrows-clockwise Improvement :: Continual
+- @scales Evidence-based decision making :: Decide from data, not impressions
+- @link Relationship management :: With suppliers and partners
+::
+>* The customer and the leader engage people in a process, improve it using evidence and look after relationships.
+>! "SO 9000" on the slide is a typo. Beyond the slide: ISO 9000 covers fundamentals and vocabulary; organizations are certified against **ISO 9001**.
 ## CMMI
-- **Capability Maturity Model Integration**: a process maturity model. It originated in software engineering and guides process improvement in a project, department or whole organization. **5 levels**.
-- **1 Initial**: processes are unpredictable, poorly controlled and reactive.
-- **2 Managed**: processes are managed **per project** and often still reactive.
-- **3 Defined**: **organization-wide standards** that projects tailor; proactive.
-- **4 Quantitatively Managed**: processes are **measured** and controlled with numbers.
-- **5 Optimizing**: focus on **continuous process improvement**.
+**Capability Maturity Model Integration**: a process maturity model. It originated in software engineering and guides process improvement in a project, department or whole organization. It has **five** levels.
+::ladder
+- Initial :: Processes are unpredictable, poorly controlled and reactive
+- Managed :: Processes are managed **per project** and often still reactive
+- Defined :: **Organization-wide standards** that projects tailor; proactive
+- Quantitatively Managed :: Processes are **measured** and controlled with numbers
+- Optimizing :: Focus on **continuous process improvement**
+::
 ## TMMi
-- **Test Maturity Model integration**: modelled on CMMI, but about the maturity of **testing** and quality management.
-- **1 Initial**: no process areas on the picture, testing is chaotic.
-- **2 Managed**: test policy and strategy, test planning, monitoring and control, test design and execution, test environment.
-- **3 Defined**: test organization, training programme, test life cycle and integration, non-functional testing, peer reviews.
-- **4 Measured**: test measurement, product quality evaluation, advanced reviews.
-- **5 Optimization**: defect prevention, test process optimization, quality control.
+**Test Maturity Model integration**: modelled on CMMI, but about the maturity of **testing** and quality management.
+::ladder
+- Initial :: No process areas on the picture, testing is chaotic
+- Managed :: Test policy and strategy, test planning, monitoring and control, test design and execution, test environment
+- Defined :: Test organization, training programme, test life cycle and integration, non-functional testing, peer reviews
+- Measured :: Test measurement, product quality evaluation, advanced reviews
+- Optimization :: Defect prevention, test process optimization, quality control
+::
 ## CMMI versus TMMi
-- CMMI covers development processes in general, TMMi the testing process.
-- Levels 1–3 share names: **Initial, Managed, Defined**.
-- Level 4: **Quantitatively Managed** (CMMI) and **Measured** (TMMi). Level 5: **Optimizing** and **Optimization**.
-> The ladder: chaos → managed project → common standard → measure → improve.
+::table
+ | CMMI | TMMi
+About | Development processes in general | The testing process
+Levels 1–3 | Initial, Managed, Defined | Initial, Managed, Defined
+Level 4 | **Quantitatively Managed** | **Measured**
+Level 5 | **Optimizing** | **Optimization**
+::
+>* The ladder: chaos → managed project → common standard → measure → improve.
 ## Exam question
-List the five CMMI maturity levels. What distinguishes level 3 from level 2?
-> Initial, Managed, Defined, Quantitatively Managed, Optimizing. At level 2 processes are managed per project; at level 3 they are standardized for the whole organization, projects tailor them, and the approach is proactive.`,
+::ask
+? List the five CMMI maturity levels. What distinguishes level 3 from level 2?
+= Initial, Managed, Defined, Quantitatively Managed, Optimizing. At level 2 processes are managed per project; at level 3 they are standardized for the whole organization, projects tailor them, and the approach is proactive.
+::`,
     },
     short: {
       ru: "- ISO 9000: **7** принципов управления качеством.\n- CMMI: Initial, Managed, Defined, Quantitatively Managed, Optimizing.\n- TMMi: то же про тестирование; 4-й — **Measured**, 5-й — **Optimization**.",
@@ -248,6 +335,7 @@ List the five CMMI maturity levels. What distinguishes level 3 from level 2?
     },
   },
   {
+    block: { ru: "Словарь", en: "Vocabulary" },
     title: { ru: "Терминология и роли", en: "Terminology and roles" },
     notes: {
       ru: `## Четыре термина
@@ -256,10 +344,13 @@ List the five CMMI maturity levels. What distinguishes level 3 from level 2?
 - **Error** (ошибочное состояние): система внутри уже в таком состоянии, что дальнейшая работа приведёт к отказу.
 - **Fault (Bug)** (дефект): механическая или алгоритмическая **причина** error.
 ## Цепочка
-> Fault (причина в коде или устройстве) → Error (неверное внутреннее состояние) → Failure (видимое неверное поведение).
-> Пример: программист не обнулил переменную суммы (fault). При запуске в ней лежит мусор (error). Пользователь видит неверный итог в чеке (failure).
+::flow
+- Fault :: Причина в коде или устройстве. Программист не обнулил сумму
+- Error :: Неверное состояние внутри. В переменной лежит мусор
+- Failure :: Видимое неверное поведение. В чеке неверный итог
+::
 - Fault может годами не проявляться, если этот участок не выполняется или данные «удачные».
-- Важно: это терминология лекции. В **ISTQB** слово error означает **ошибку человека**, которая порождает defect, а тот может вызвать failure. На экзамене по этой лекции используйте определения выше.
+>! Это терминология лекции. В **ISTQB** слово error означает **ошибку человека**, которая порождает defect, а тот может вызвать failure. На экзамене по этой лекции используйте определения выше.
 ## Примеры faults и errors
 - **Faults in the interface specification**: клиенту нужно одно, а сервер предлагает другое; реализация не совпадает с требованиями.
 - **Algorithmic faults**: **missing initialization** (не задано начальное значение), **branching errors** (переход слишком рано или слишком поздно), **missing test for nil** (не проверили пустую ссылку).
@@ -267,24 +358,37 @@ List the five CMMI maturity levels. What distinguishes level 3 from level 2?
 - **Errors**: **stress or overload** (перегрузка), **capacity or boundary** (выход за ёмкость или границу), **timing** (неверное время или порядок событий), **throughput or performance** (не хватает скорости или пропускной способности).
 > Stress — слишком большая нагрузка в моменте. Capacity — превышен предел объёма, например 1001-я запись при лимите 1000.
 ## Кто тестирует
-- **Developer**: хорошо понимает систему, но тестирует **бережно** («gently») и нацелен на **delivery** (сдать в срок).
-- **Independent tester**: должен сначала изучить систему, зато пытается её **сломать** и нацелен на **quality**.
-- Они дополняют друг друга: знание устройства плюс свежий и критичный взгляд.
+::vs
+# Developer
+- Хорошо понимает систему
+- Тестирует **бережно** («gently»)
+- Нацелен на **delivery**: сдать в срок
+# Independent tester
+- Должен сначала изучить систему
+- Пытается её **сломать**
+- Нацелен на **quality**
+::
+Они дополняют друг друга: знание устройства плюс свежий и критичный взгляд.
 ## Вопрос на экзамене
-Explain the difference between fault, error and failure with an example.
-> A fault is the cause (a missing initialization), an error is the resulting bad internal state (the variable holds garbage), a failure is the observed deviation from the specification (a wrong total on the receipt).
-Why is an independent tester useful?
-> A developer tends to test gently and is driven by delivery. An independent tester tries to break the system and is driven by quality.`,
+::ask
+? Explain the difference between fault, error and failure with an example.
+= A fault is the cause (a missing initialization), an error is the resulting bad internal state (the variable holds garbage), a failure is the observed deviation from the specification (a wrong total on the receipt).
+? Why is an independent tester useful?
+= A developer tends to test gently and is driven by delivery. An independent tester tries to break the system and is driven by quality.
+::`,
       en: `## Four terms
 - **Reliability**: how successfully the observed behaviour of a system conforms to its specification. "confirms to" on the slide is a typo for **conforms to**.
 - **Failure**: any deviation of observed behaviour from specified behaviour. It is what you **see** from outside.
 - **Error**: the system is internally in a state from which further processing will lead to a failure.
 - **Fault (Bug)**: the mechanical or algorithmic **cause** of an error.
 ## The chain
-> Fault (the cause in code or hardware) → Error (wrong internal state) → Failure (visible wrong behaviour).
-> Example: a programmer did not initialize the total variable (fault). At run time it holds garbage (error). The user sees a wrong total on the receipt (failure).
+::flow
+- Fault :: The cause in code or hardware. The total was never initialized
+- Error :: A wrong internal state. The variable holds garbage
+- Failure :: Visible wrong behaviour. The receipt shows a wrong total
+::
 - A fault can stay hidden for years if that code never runs or the data happens to be harmless.
-- Note: this is the lecture's terminology. In **ISTQB** an error is a **human mistake** that produces a defect, which may cause a failure. In an exam on this lecture use the definitions above.
+>! This is the lecture's terminology. In **ISTQB** an error is a **human mistake** that produces a defect, which may cause a failure. In an exam on this lecture use the definitions above.
 ## Examples of faults and errors
 - **Faults in the interface specification**: the client needs one thing and the server offers another; the implementation does not match the requirements.
 - **Algorithmic faults**: **missing initialization**, **branching errors** (branching too soon or too late), **missing test for nil**.
@@ -292,14 +396,24 @@ Why is an independent tester useful?
 - **Errors**: **stress or overload**, **capacity or boundary**, **timing** (wrong moment or order of events), **throughput or performance**.
 > Stress is too much load at once. Capacity is a size limit exceeded, such as record 1001 when the limit is 1000.
 ## Who tests
-- **Developer**: understands the system but tests it **gently** and is driven by **delivery**.
-- **Independent tester**: must learn the system first, but will try to **break** it and is driven by **quality**.
-- They complement each other: inside knowledge plus a fresh, critical view.
+::vs
+# Developer
+- Understands the system
+- Tests it **gently**
+- Driven by **delivery**
+# Independent tester
+- Must learn the system first
+- Tries to **break** it
+- Driven by **quality**
+::
+They complement each other: inside knowledge plus a fresh, critical view.
 ## Exam question
-Explain the difference between fault, error and failure with an example.
-> A fault is the cause (a missing initialization), an error is the resulting bad internal state (the variable holds garbage), a failure is the observed deviation from the specification (a wrong total on the receipt).
-Why is an independent tester useful?
-> A developer tends to test gently and is driven by delivery. An independent tester tries to break the system and is driven by quality.`,
+::ask
+? Explain the difference between fault, error and failure with an example.
+= A fault is the cause (a missing initialization), an error is the resulting bad internal state (the variable holds garbage), a failure is the observed deviation from the specification (a wrong total on the receipt).
+? Why is an independent tester useful?
+= A developer tends to test gently and is driven by delivery. An independent tester tries to break the system and is driven by quality.
+::`,
     },
     short: {
       ru: "- **Fault** → **Error** → **Failure**: причина → состояние → видимый сбой.\n- **Reliability** — соответствие поведения спецификации.\n- Разработчик тестирует бережно, независимый тестировщик пытается сломать.",

@@ -1,7 +1,6 @@
 "use client";
 
 import "./study.css";
-import { Fragment } from "react";
 import { COURSES, type CourseKey } from "@/lib/yg/data";
 import { getMaterials, type CourseMaterials, type Text } from "@/lib/yg/study";
 import { plural } from "@/lib/yg/time";
@@ -26,21 +25,6 @@ export function BackBtn({ href, label }: { href: string; label: string }) {
   const { go } = useYg();
   useBack(() => go(href, "pop"));
   return <button className="yg-st-back" onClick={() => go(href, "pop")}><Icon name="caret-left" />{label}</button>;
-}
-
-/** Строка конспекта: **жирный** → ключевой термин. */
-function Inline({ s }: { s: string }) {
-  return <>{s.split(/(\*\*[^*]+\*\*)/).filter(Boolean).map((x, i) => x.startsWith("**") ? <span key={i} className="yg-st-strong">{x.slice(2, -2)}</span> : <Fragment key={i}>{x}</Fragment>)}</>;
-}
-
-/** Мини-markdown конспекта: "## " заголовок, "- " пункт, "> " выделенный блок. */
-export function Notes({ text }: { text: string }) {
-  return <>{text.split("\n").filter(Boolean).map((ln, i) => {
-    if (ln.startsWith("## ")) return <h3 key={i} className="yg-st-b h"><Inline s={ln.slice(3)} /></h3>;
-    if (ln.startsWith("- ")) return <p key={i} className="yg-st-b li"><Inline s={ln.slice(2)} /></p>;
-    if (ln.startsWith("> ")) return <p key={i} className="yg-st-b q"><Inline s={ln.slice(2)} /></p>;
-    return <p key={i} className="yg-st-b"><Inline s={ln} /></p>;
-  })}</>;
 }
 
 /** Подсветка совпадения поиска. */

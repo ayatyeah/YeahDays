@@ -2,6 +2,7 @@ import type { Part, Question, Term } from "../../types";
 
 export const PARTS: Part[] = [
   {
+    block: { ru: "Билды и регрессия", en: "Builds and regression" },
     title: { ru: "Build, Smoke Testing и Sanity Testing", en: "Build, Smoke Testing and Sanity Testing" },
     notes: {
       ru: `## Что такое build
@@ -11,18 +12,26 @@ export const PARTS: Part[] = [
 **Smoke Testing** (дымовое тестирование) выполняют сразу после сборки: работают ли критически важные функции. Идёт до подробного функционального и регрессионного тестирования.
 Цель: отклонить сломанный билд, чтобы QA не тратили на него время. Проверяют самое главное, а не всё подряд.
 > Интернет-магазин: приложение запускается, интерфейс откликается, вход работает, товар кладётся в корзину, заказ оформляется.
-Как запомнить название: включили прибор и смотрим, не пошёл ли дым. Если пошёл, дальше проверять нечего.
+>* Включили прибор и смотрим, не пошёл ли дым. Если пошёл, дальше проверять нечего.
 ## Sanity Testing
 **Sanity Testing** (проверка здравого смысла) выполняют, когда пришёл билд с небольшими изменениями: исправили ли баги, работает ли новая функция примерно как ожидалось и не появилось ли рядом новых проблем. Если проверка провалена, билд отклоняют.
 Это не тщательная проверка новой функции, а ответ на вопрос «разумно ли то, что нам отдали».
 > Научный калькулятор отвечает, что 2 + 2 = 5. Проверять после этого sin 30 + cos 50 бессмысленно.
 ## Когда какой
-- Ранние билды (1, 2, 3…), продукт ещё нестабилен: **Smoke**.
-- Поздние, уже довольно стабильные билды (30, 31, 32…) после нескольких кругов regression: **Sanity**.
-- Прошёл проверку: дальше идут system и/или regression testing. Не прошёл: билд возвращают разработчикам.
+::vs
+# Smoke
+- Ранние билды: 1, 2, 3…
+- Продукт ещё нестабилен
+# Sanity
+- Поздние билды: 30, 31, 32…
+- Продукт уже довольно стабилен после нескольких кругов regression
+::
+Билд прошёл проверку: дальше идут system и/или regression testing. Не прошёл: его возвращают разработчикам.
 ## Вопрос на экзамене
-- What is the purpose of smoke testing?
-> To quickly verify that the critical functions of a new build work, and to reject a broken build before the QA team spends time on detailed testing.`,
+::ask
+? What is the purpose of smoke testing?
+= To quickly verify that the critical functions of a new build work, and to reject a broken build before the QA team spends time on detailed testing.
+::`,
       en: `## What a build is
 A one-file program only needs to be compiled and linked. A real project has hundreds or thousands of files, so a dedicated tool assembles them. The process is called a **Software Build**, and the resulting version is usually called a build too: "build 31".
 A tester receives build after build. Before spending hours on one, you need to know quickly whether it deserves them. Two short checks do that.
@@ -30,18 +39,26 @@ A tester receives build after build. Before spending hours on one, you need to k
 **Smoke Testing** is run right after the build: do the critical functions work? It comes before detailed functional and regression testing.
 The goal is to reject a broken build so that QA does not waste time on it. You check what matters most, not everything.
 > Online shop: the app launches, the interface responds, login works, an item goes into the cart, an order can be placed.
-How to remember the name: you switch a device on and watch for smoke. If there is smoke, there is nothing else to check.
+>* You switch a device on and watch for smoke. If there is smoke, there is nothing else to check.
 ## Sanity Testing
 **Sanity Testing** is run on a build with minor changes: are the bugs fixed, does the new function work roughly as expected, and did new problems appear nearby? If it fails, the build is rejected.
 It is not a thorough check of the new function. It answers "is what we were given reasonable?".
 > A scientific calculator says 2 + 2 = 5. There is no point testing sin 30 + cos 50 after that.
 ## Which one when
-- Early builds (1, 2, 3…), the product is still unstable: **Smoke**.
-- Later, fairly stable builds (30, 31, 32…) after several rounds of regression: **Sanity**.
-- Passed: system and/or regression testing follows. Failed: the build goes back to developers.
+::vs
+# Smoke
+- Early builds: 1, 2, 3…
+- The product is still unstable
+# Sanity
+- Later builds: 30, 31, 32…
+- Fairly stable after several rounds of regression
+::
+The build passed: system and/or regression testing follows. It failed: it goes back to developers.
 ## Exam question
-- What is the purpose of smoke testing?
-> To quickly verify that the critical functions of a new build work, and to reject a broken build before the QA team spends time on detailed testing.`,
+::ask
+? What is the purpose of smoke testing?
+= To quickly verify that the critical functions of a new build work, and to reject a broken build before the QA team spends time on detailed testing.
+::`,
     },
     short: {
       ru: `- Smoke: после сборки проверяет критические функции, сломанный билд отклоняется.
@@ -54,16 +71,19 @@ It is not a thorough check of the new function. It answers "is what we were give
     title: { ru: "Smoke vs Sanity: различия", en: "Smoke vs Sanity: the differences" },
     notes: {
       ru: `## Сравнение по пунктам
-Формат каждой строки: сначала Smoke, потом Sanity.
-- Что проверяет: критические функции системы / новую функциональность и исправления багов.
-- Цель: **stability** (стабильность) / **rationality** (разумность). Обе решают, идти ли к более глубокому тестированию.
-- Кто делает: разработчики или тестировщики / обычно тестировщики.
-- Документация: обычно есть сценарии (documented, scripted) / обычно нет (unscripted).
-- Частью чего считается: **acceptance testing** / **regression testing**.
-- Охват: вся система из конца в конец / только конкретный компонент.
-- Аналогия: общий медосмотр / приём у узкого специалиста.
+::table
+ | Smoke | Sanity
+Что проверяет | Критические функции системы | Новую функциональность и исправления багов
+Цель | **Stability**: стабильность | **Rationality**: разумность
+Кто делает | Разработчики или тестировщики | Обычно тестировщики
+Сценарии | Обычно есть (documented, scripted) | Обычно нет (unscripted)
+Часть чего | **Acceptance testing** | **Regression testing**
+Охват | Вся система из конца в конец | Только конкретный компонент
+Аналогия | Общий медосмотр | Приём у узкого специалиста
+::
+Обе решают, идти ли к более глубокому тестированию.
 ## Как запомнить
-**Smoke = широко и неглубоко. Sanity = узко и чуть глубже.**
+::fig smoke
 «Из конца в конец» у smoke не значит «подробно»: он проходит по всем главным путям, но по одной простой проверке на каждый.
 ## Что их объединяет и что ещё знать
 - Обе экономят время: быстро показывают, что приложение слишком дырявое для серьёзного тестирования.
@@ -73,19 +93,24 @@ It is not a thorough check of the new function. It answers "is what we were give
 - Если нужны обе, сначала **smoke**, потом **sanity**.
 - На практике их тест-кейсы нередко объединяют ради скорости, поэтому термины часто путают. На экзамене различай их.
 ## Вопрос на экзамене
-- Name three differences between smoke and sanity testing.
-> Smoke verifies stability, sanity verifies rationality. Smoke covers the whole system end to end, sanity only a particular component. Smoke is usually scripted and is a subset of acceptance testing, sanity is usually unscripted and is a subset of regression testing.`,
+::ask
+? Name three differences between smoke and sanity testing.
+= Smoke verifies stability, sanity verifies rationality. Smoke covers the whole system end to end, sanity only a particular component. Smoke is usually scripted and is a subset of acceptance testing, sanity is usually unscripted and is a subset of regression testing.
+::`,
       en: `## Point by point
-In each line Smoke comes first, then Sanity.
-- What it checks: critical functions of the system / new functionality and bug fixes.
-- Goal: **stability** / **rationality**. Both decide whether to go on to deeper testing.
-- Who does it: developers or testers / usually testers.
-- Documentation: usually documented or scripted / usually unscripted.
-- Subset of: **acceptance testing** / **regression testing**.
-- Coverage: the whole system end to end / only a particular component.
-- Analogy: a general health check-up / a specialised check-up.
+::table
+ | Smoke | Sanity
+What it checks | Critical functions of the system | New functionality and bug fixes
+Goal | **Stability** | **Rationality**
+Who does it | Developers or testers | Usually testers
+Scripts | Usually documented or scripted | Usually unscripted
+Subset of | **Acceptance testing** | **Regression testing**
+Coverage | The whole system end to end | Only a particular component
+Analogy | A general health check-up | A specialised check-up
+::
+Both decide whether to go on to deeper testing.
 ## How to remember
-**Smoke = wide and shallow. Sanity = narrow and a bit deeper.**
+::fig smoke
 "End to end" does not mean "in detail": smoke walks through all main paths with one simple check on each.
 ## What they share and what else to know
 - Both save time by quickly showing that an application is too flawed for rigorous testing.
@@ -95,8 +120,10 @@ In each line Smoke comes first, then Sanity.
 - If you need both, run **smoke** first, then **sanity**.
 - In practice their test cases are often combined for speed, so the terms get mixed up. Keep them apart in the exam.
 ## Exam question
-- Name three differences between smoke and sanity testing.
-> Smoke verifies stability, sanity verifies rationality. Smoke covers the whole system end to end, sanity only a particular component. Smoke is usually scripted and is a subset of acceptance testing, sanity is usually unscripted and is a subset of regression testing.`,
+::ask
+? Name three differences between smoke and sanity testing.
+= Smoke verifies stability, sanity verifies rationality. Smoke covers the whole system end to end, sanity only a particular component. Smoke is usually scripted and is a subset of acceptance testing, sanity is usually unscripted and is a subset of regression testing.
+::`,
     },
     short: {
       ru: `- Smoke: стабильность, вся система, со сценариями, часть acceptance.
@@ -119,27 +146,33 @@ In each line Smoke comes first, then Sanity.
 - **Prioritization of Test Cases**: расставить тесты по важности и выполнять сначала главные.
 ## Какие тест-кейсы брать
 Удобно запомнить четырьмя группами.
-- Рискованное: кейсы, где часто находят дефекты; модули с частыми и недавними изменениями.
-- Важное для пользователя: самые заметные функции; ядро продукта.
-- Сложное: все integration test cases; все complex test cases; boundary value (граничные значения).
-- Выборка по прошлым результатам: часть успешных и часть упавших кейсов.
+::cards
+- @warning Рискованное :: Кейсы, где часто находят дефекты; модули с частыми и недавними изменениями.
+- @user Важное для пользователя :: Самые заметные функции; ядро продукта.
+- @stack Сложное :: Все integration test cases; все complex test cases; boundary value (граничные значения).
+- @shuffle Выборка по прошлым результатам :: Часть успешных и часть упавших кейсов.
+::
 ## Retesting
 **Retesting** (повторное тестирование) проверяет, что конкретный баг действительно исправлен. Тестировщик нашёл баг и отдал разработчику, тот исправил и вернул, тестировщик снова выполняет **упавший** тест-кейс на новом билде.
 ## Чем отличаются
-Сначала Retesting, потом Regression.
-- Вопрос: «исправлена ли исходная ошибка?» / «не появились ли побочные эффекты?»
-- Какие кейсы: только failed / в основном ранее passed.
-- Проверка дефекта (defect verification): входит / не входит.
-- Основание: исправления дефектов / любое изменение в существующем проекте.
-- Приоритет: выше, делается первым / ниже; при наличии людей можно вести параллельно.
-- Тесты заранее: нельзя, пока не найден дефект / можно взять из спецификации, руководств пользователя и отчётов об исправленных проблемах.
-- По слайду: retesting это planned testing, regression это generic testing.
+::table
+ | Retesting | Regression
+Вопрос | Исправлена ли исходная ошибка? | Не появились ли побочные эффекты?
+Какие кейсы | Только **failed** | В основном ранее **passed**
+Проверка дефекта | Входит (defect verification) | Не входит
+Основание | Исправления дефектов | Любое изменение в проекте
+Приоритет | Выше, делается **первым** | Ниже; при наличии людей можно параллельно
+Тесты заранее | Нельзя, пока не найден дефект | Можно: из спецификации, руководств, отчётов об исправлениях
+По слайду | Planned testing | Generic testing
+::
 ## Где слайд неточен
-- «Retesting нельзя автоматизировать»: это слишком категорично. Упавший автотест можно просто запустить снова. Верно другое: автоматизация особенно окупается в regression, потому что один и тот же набор гоняют много раз. Если на экзамене спрашивают по лекции, ожидают ответ «regression automates, retesting does not».
-- В таблице есть фраза «те же данные и окружение с другими входами»: она противоречит сама себе. Retesting повторяет те же шаги с теми же данными в том же окружении, но на новом билде.
+>! «Retesting нельзя автоматизировать»: это слишком категорично. Упавший автотест можно просто запустить снова. Верно другое: автоматизация особенно окупается в regression, потому что один и тот же набор гоняют много раз. Если на экзамене спрашивают по лекции, ожидают ответ «regression automates, retesting does not».
+>! В таблице есть фраза «те же данные и окружение с другими входами»: она противоречит сама себе. Retesting повторяет те же шаги с теми же данными в том же окружении, но на новом билде.
 ## Вопрос на экзамене
-- What is the difference between retesting and regression testing?
-> Retesting re-runs failed test cases to confirm that a specific defect is fixed. Regression testing re-runs previously passed test cases to make sure the change did not break existing functionality. Retesting has higher priority and is done first.`,
+::ask
+? What is the difference between retesting and regression testing?
+= Retesting re-runs failed test cases to confirm that a specific defect is fixed. Regression testing re-runs previously passed test cases to make sure the change did not break existing functionality. Retesting has higher priority and is done first.
+::`,
       en: `## Regression Testing
 **Regression Testing** confirms that a recent code change has not broken what already worked. All or some previously executed test cases are run again.
 > Apple Pay was added, so card payment, the cart and receipts are checked again to see if they were affected.
@@ -149,27 +182,33 @@ In each line Smoke comes first, then Sanity.
 - **Prioritization of Test Cases**: rank tests by importance and run the key ones first.
 ## Which test cases to pick
 Remember them as four groups.
-- Risky: cases that often find defects; modules with many recent changes.
-- Important to users: the most visible functions; core features.
-- Difficult: all integration test cases; all complex test cases; boundary value cases.
-- A sample of past results: some successful and some failed cases.
+::cards
+- @warning Risky :: Cases that often find defects; modules with many recent changes.
+- @user Important to users :: The most visible functions; core features.
+- @stack Difficult :: All integration test cases; all complex test cases; boundary value cases.
+- @shuffle A sample of past results :: Some successful and some failed cases.
+::
 ## Retesting
 **Retesting** confirms that a specific bug is really fixed. The tester reports it, the developer fixes it and sends it back, and the tester runs the **failed** test case again on the new build.
 ## The differences
-Retesting first, then Regression.
-- Question: "is the original fault corrected?" / "are there side effects?"
-- Which cases: failed only / mainly previously passed ones.
-- Defect verification: included / not included.
-- Basis: defect fixes / any change to an existing project.
-- Priority: higher, done first / lower; can run in parallel if resources allow.
-- Tests in advance: impossible until a defect is found / can come from the functional specification, user manuals and reports on corrected problems.
-- Per the slide: retesting is planned testing, regression is generic testing.
+::table
+ | Retesting | Regression
+Question | Is the original fault corrected? | Are there side effects?
+Which cases | **Failed** only | Mainly previously **passed** ones
+Defect verification | Included | Not included
+Basis | Defect fixes | Any change to an existing project
+Priority | Higher, done **first** | Lower; can run in parallel if resources allow
+Tests in advance | Impossible until a defect is found | Possible: from the specification, manuals, reports on corrected problems
+Per the slide | Planned testing | Generic testing
+::
 ## Where the slide is inaccurate
-- "Retesting cannot be automated" is too strong: a failed automated test can simply be run again. What is true is that automation pays off most in regression, where the same suite runs many times. If the exam follows the lecture, the expected answer is "regression can be automated, retesting cannot".
-- The table says "same data and environment with different inputs", which contradicts itself. Retesting repeats the same steps with the same data in the same environment, on a new build.
+>! "Retesting cannot be automated" is too strong: a failed automated test can simply be run again. What is true is that automation pays off most in regression, where the same suite runs many times. If the exam follows the lecture, the expected answer is "regression can be automated, retesting cannot".
+>! The table says "same data and environment with different inputs", which contradicts itself. Retesting repeats the same steps with the same data in the same environment, on a new build.
 ## Exam question
-- What is the difference between retesting and regression testing?
-> Retesting re-runs failed test cases to confirm that a specific defect is fixed. Regression testing re-runs previously passed test cases to make sure the change did not break existing functionality. Retesting has higher priority and is done first.`,
+::ask
+? What is the difference between retesting and regression testing?
+= Retesting re-runs failed test cases to confirm that a specific defect is fixed. Regression testing re-runs previously passed test cases to make sure the change did not break existing functionality. Retesting has higher priority and is done first.
+::`,
     },
     short: {
       ru: `- Retesting: упавшие кейсы, баг исправлен? Делается первым.
@@ -181,56 +220,81 @@ Retesting first, then Regression.
     },
   },
   {
+    block: { ru: "Дефекты и план", en: "Defects and the plan" },
     title: { ru: "Bug, Defect и жизненный цикл дефекта", en: "Bug, Defect and the defect life cycle" },
     notes: {
       ru: `## Bug и Defect
-- **Bug**: последствие (результат) ошибки в коде.
-- **Defect**: отклонение программы от требований пользователя или бизнеса. Тестировщик замечает его, когда фактический результат тест-кейса расходится с ожидаемым.
+::vs
+# Bug
+- Последствие (результат) ошибки в коде
+# Defect
+- Отклонение программы от требований пользователя или бизнеса
+- Виден, когда фактический результат тест-кейса расходится с ожидаемым
+::
 Грань очень тонкая: и то и другое нужно исправить, и многие команды используют слова как синонимы. В разных компаниях это ещё называют issue, problem или incident.
-Слайд называет defect также «ошибкой в коде», но причина может быть и в требованиях или дизайне: код работает как написан, а пользователю нужно другое.
+>! Слайд называет defect также «ошибкой в коде», но причина может быть и в требованиях или дизайне: код работает как написан, а пользователю нужно другое.
 ## Путь дефекта
-- Тестировщик находит дефект, статус **New**.
-- Дефект уходит на анализ менеджеру проекта, который решает, что с ним делать.
-- Принят: назначается разработчику (**Assigned**), тот берёт в работу (**Open**, в тексте слайда **In Progress**).
-- Код исправлен: **Fixed**.
-- Ждёт проверки: **Pending Retest**, затем тестировщик проверяет: **Retest**.
-- Тест прошёл: **Verified**, затем **Closed**.
-- Тест снова упал: **Reopened**, и дефект возвращается разработчику.
+::steps
+- New :: Тестировщик нашёл дефект. Менеджер проекта анализирует его и решает, что делать
+- Assigned :: Дефект принят и назначен разработчику
+- Open :: Разработчик взял в работу (в тексте слайда **In Progress**)
+- Fixed :: Код исправлен
+- Pending Retest :: Ждёт проверки
+- Retest :: Тестировщик проверяет на новом билде. Упал снова: **Reopened**, и дефект возвращается разработчику
+- Verified :: Тест прошёл
+- Closed :: Работа закончена
+::
 ## Боковые статусы
-- **Rejected**: дефект признан недействительным.
-- **Deferred** (Postponed): дефект настоящий, но не входит в текущий релиз. Например, проблема в email-функции, которую сейчас не выпускают. На схеме опечатка «Deffered».
-- **Duplicate**: такой дефект уже заведён.
-- **Not a Bug**: это ожидаемое поведение.
+::cards
+- @x-circle Rejected :: Дефект признан недействительным.
+- @calendar-blank Deferred (Postponed) :: Дефект настоящий, но не входит в текущий релиз. Например, проблема в email-функции, которую сейчас не выпускают. На схеме опечатка «Deffered».
+- @copy Duplicate :: Такой дефект уже заведён.
+- @check-circle Not a Bug :: Это ожидаемое поведение.
+::
 Закрытый дефект тоже может стать **Reopened**: в первом релизе системы бронирования авиабилетов исправили и закрыли ошибку факс-заказа, а после обновления она вернулась.
 ## Как запомнить
-**New → Assigned → Open → Fixed → Pending Retest → Retest → Verified → Closed**. Названия статусов в разных инструментах отличаются.
+>* **New → Assigned → Open → Fixed → Pending Retest → Retest → Verified → Closed**. Названия статусов в разных инструментах отличаются.
 ## Вопрос на экзамене
-- Describe the defect life cycle. When is a defect reopened or deferred?
-> New, Assigned, Open, Fixed, Pending Retest, Retest, Verified, Closed. It is reopened if the retest fails or the defect appears again after closing. It is deferred if it is valid but will not be fixed in the current release.`,
+::ask
+? Describe the defect life cycle. When is a defect reopened or deferred?
+= New, Assigned, Open, Fixed, Pending Retest, Retest, Verified, Closed. It is reopened if the retest fails or the defect appears again after closing. It is deferred if it is valid but will not be fixed in the current release.
+::`,
       en: `## Bug and Defect
-- **Bug**: the consequence (outcome) of a coding fault.
-- **Defect**: a deviation of the software from user or business requirements. The tester notices it when the actual result of a test case differs from the expected one.
+::vs
+# Bug
+- The consequence (outcome) of a coding fault
+# Defect
+- A deviation of the software from user or business requirements
+- Visible when the actual result of a test case differs from the expected one
+::
 The line is very thin: both must be fixed, and many teams use the words as synonyms. Companies also say issue, problem or incident.
-The slide also calls a defect "an error in coding", but the cause can be in requirements or design: the code does what was written while the user needs something else.
+>! The slide also calls a defect "an error in coding", but the cause can be in requirements or design: the code does what was written while the user needs something else.
 ## The path of a defect
-- The tester finds it, status **New**.
-- It goes to the project manager for analysis and a decision.
-- Accepted: assigned to a developer (**Assigned**), who starts work (**Open**, called **In Progress** in the slide text).
-- Code fixed: **Fixed**.
-- Waiting for a check: **Pending Retest**, then the tester checks it: **Retest**.
-- Test passes: **Verified**, then **Closed**.
-- Test fails again: **Reopened**, and it goes back to the developer.
+::steps
+- New :: The tester found it. The project manager analyses it and decides what to do
+- Assigned :: Accepted and assigned to a developer
+- Open :: The developer starts work (**In Progress** in the slide text)
+- Fixed :: The code is fixed
+- Pending Retest :: Waiting for a check
+- Retest :: The tester checks it on a new build. Fails again: **Reopened**, and it goes back to the developer
+- Verified :: The test passes
+- Closed :: The work is finished
+::
 ## Side statuses
-- **Rejected**: the defect is not valid.
-- **Deferred** (Postponed): a real defect that is not part of the current release, for example a problem in an email function that is not being shipped now. The diagram misspells it "Deffered".
-- **Duplicate**: already reported.
-- **Not a Bug**: this is expected behaviour.
+::cards
+- @x-circle Rejected :: The defect is not valid.
+- @calendar-blank Deferred (Postponed) :: A real defect that is not part of the current release, for example a problem in an email function that is not being shipped now. The diagram misspells it "Deffered".
+- @copy Duplicate :: Already reported.
+- @check-circle Not a Bug :: This is expected behaviour.
+::
 A closed defect can also be **Reopened**: in release 1 of a flight reservation system a fax order defect was fixed and closed, and it resurfaced after an upgrade.
 ## How to remember
-**New → Assigned → Open → Fixed → Pending Retest → Retest → Verified → Closed**. Status names differ between tools.
+>* **New → Assigned → Open → Fixed → Pending Retest → Retest → Verified → Closed**. Status names differ between tools.
 ## Exam question
-- Describe the defect life cycle. When is a defect reopened or deferred?
-> New, Assigned, Open, Fixed, Pending Retest, Retest, Verified, Closed. It is reopened if the retest fails or the defect appears again after closing. It is deferred if it is valid but will not be fixed in the current release.`,
+::ask
+? Describe the defect life cycle. When is a defect reopened or deferred?
+= New, Assigned, Open, Fixed, Pending Retest, Retest, Verified, Closed. It is reopened if the retest fails or the defect appears again after closing. It is deferred if it is valid but will not be fixed in the current release.
+::`,
     },
     short: {
       ru: `- New → Assigned → Open → Fixed → Pending Retest → Retest → Verified → Closed.
@@ -248,58 +312,104 @@ A closed defect can also be **Reopened**: in release 1 of a flight reservation s
 - Как повторить: **Steps** (шаги и скриншоты), **Reference** (требования, дизайн, архитектура, скриншоты ошибки).
 - Кто и когда: **Detected By**, **Date Raised**, **Fixed By**, **Date Closed**.
 - Состояние и оценка: **Status**, **Severity**, **Priority**.
-> Defect_ID: BUG-142. Description: в модуле Cart сумма не пересчитывается после удаления товара. Version: 2.3.1. Steps: добавить два товара, удалить один, посмотреть Total. Severity: High. Priority: High.
+::table
+Поле | Пример
+Defect_ID | BUG-142
+Description | В модуле Cart сумма не пересчитывается после удаления товара
+Version | 2.3.1
+Steps | 1) добавить два товара 2) удалить один 3) посмотреть Total
+Severity | [bad] High
+Priority | [bad] High
+::
 ## Severity и Priority
-- **Severity**: насколько сильно дефект влияет на приложение. Это техническая оценка.
-- **Priority**: насколько срочно его исправлять. Это решение с точки зрения бизнеса.
-Обе бывают High / Medium / Low и не обязаны совпадать. Фраза про это на слайде склеена с опечаткой: имеется в виду, что Severity зависит от влияния, а Priority от срочности.
-- High severity, High priority: не проходит оплата.
-- High severity, Low priority: приложение падает при выгрузке отчёта, который нужен раз в год и не скоро.
-- Low severity, High priority: опечатка в названии компании на главной странице.
-- Low severity, Low priority: кнопка на редкой странице смещена на пару пикселей.
+::vs
+# Severity
+- Насколько **сильно** дефект влияет на приложение
+- Техническая оценка
+# Priority
+- Насколько **срочно** его исправлять
+- Решение с точки зрения бизнеса
+::
+Обе бывают High / Medium / Low и не обязаны совпадать.
+::matrix
+x: Low priority | High priority
+y: High severity | Low severity
+- Подождёт :: Приложение падает при выгрузке отчёта, который нужен раз в год и не скоро
+- Чинить сейчас :: Не проходит оплата
+- Когда-нибудь :: Кнопка на редкой странице смещена на пару пикселей
+- Быстро, хоть и мелочь :: Опечатка в названии компании на главной странице
+::
+>! Фраза про это на слайде склеена с опечаткой: имеется в виду, что Severity зависит от влияния, а Priority от срочности.
 ## Test Plan
 **Test Plan** (план тестирования) охватывает все виды и фазы тестирования и направляет весь процесс. Он отвечает на вопросы **who, why, when, what**.
 Его пишут параллельно с требованиями, функциональной спецификацией и high-level design и должны закончить до начала реализации.
 Что входит:
-- **test objectives**: цели;
-- **schedule and logistics**: сроки и организация;
-- **test strategies**: стратегии;
-- **test cases**: у каждого procedure (шаги), data (данные), expected result (ожидаемый результат);
-- **procedures for handling problems**: что делать при проблемах.
+::cards
+- @target Test objectives :: Цели
+- @calendar-blank Schedule and logistics :: Сроки и организация
+- @path Test strategies :: Стратегии
+- @list-checks Test cases :: Procedure (шаги), data (данные), expected result (ожидаемый результат)
+- @warning Procedures for handling problems :: Что делать при проблемах
+::
 ## Вопрос на экзамене
-- Explain severity vs priority and give an example of low severity but high priority.
-> Severity is the impact of a defect on the application, priority is the urgency of fixing it. A misspelled company name on the home page breaks nothing but must be fixed immediately.
-- What does a test plan include?
-> Test objectives, schedule and logistics, test strategies, test cases (procedure, data, expected result) and procedures for handling problems.`,
+::ask
+? Explain severity vs priority and give an example of low severity but high priority.
+= Severity is the impact of a defect on the application, priority is the urgency of fixing it. A misspelled company name on the home page breaks nothing but must be fixed immediately.
+? What does a test plan include?
+= Test objectives, schedule and logistics, test strategies, test cases (procedure, data, expected result) and procedures for handling problems.
+::`,
       en: `## Bug Report
 A **Bug Report** lets a developer understand and reproduce a problem without talking to the tester.
 - What the defect is: **Defect_ID** (unique number), **Defect Description** (detailed, naming the module), **Version** (of the application).
 - How to repeat it: **Steps** (with screenshots), **Reference** (requirements, design, architecture, screenshots of the error).
 - Who and when: **Detected By**, **Date Raised**, **Fixed By**, **Date Closed**.
 - State and rating: **Status**, **Severity**, **Priority**.
-> Defect_ID: BUG-142. Description: in the Cart module the total is not recalculated after removing an item. Version: 2.3.1. Steps: add two items, remove one, check Total. Severity: High. Priority: High.
+::table
+Field | Example
+Defect_ID | BUG-142
+Description | In the Cart module the total is not recalculated after removing an item
+Version | 2.3.1
+Steps | 1) add two items 2) remove one 3) check Total
+Severity | [bad] High
+Priority | [bad] High
+::
 ## Severity and Priority
-- **Severity**: how strongly the defect affects the application. A technical rating.
-- **Priority**: how urgently it must be fixed. A business decision.
-Both can be High / Medium / Low and need not match. The sentence on the slide is garbled: it means that Severity depends on impact and Priority on urgency.
-- High severity, High priority: payment fails.
-- High severity, Low priority: the app crashes while exporting a report needed once a year, not soon.
-- Low severity, High priority: the company name is misspelled on the home page.
-- Low severity, Low priority: a button on a rare page is a couple of pixels off.
+::vs
+# Severity
+- How **strongly** the defect affects the application
+- A technical rating
+# Priority
+- How **urgently** it must be fixed
+- A business decision
+::
+Both can be High / Medium / Low and need not match.
+::matrix
+x: Low priority | High priority
+y: High severity | Low severity
+- It can wait :: The app crashes while exporting a report needed once a year, not soon
+- Fix it now :: Payment fails
+- Some day :: A button on a rare page is a couple of pixels off
+- Small but urgent :: The company name is misspelled on the home page
+::
+>! The sentence on the slide is garbled: it means that Severity depends on impact and Priority on urgency.
 ## Test Plan
 A **Test Plan** covers all types and phases of testing and guides the whole process. It answers **who, why, when, what**.
 It is developed alongside the requirements, functional specification and high-level design, and should be done before implementation starts.
 It includes:
-- **test objectives**;
-- **schedule and logistics**;
-- **test strategies**;
-- **test cases**: each with a procedure, data and expected result;
-- **procedures for handling problems**.
+::cards
+- @target Test objectives :: What we want to find out
+- @calendar-blank Schedule and logistics :: Dates and organisation
+- @path Test strategies :: How we will test
+- @list-checks Test cases :: Each with a procedure, data and expected result
+- @warning Procedures for handling problems :: What to do when something goes wrong
+::
 ## Exam question
-- Explain severity vs priority and give an example of low severity but high priority.
-> Severity is the impact of a defect on the application, priority is the urgency of fixing it. A misspelled company name on the home page breaks nothing but must be fixed immediately.
-- What does a test plan include?
-> Test objectives, schedule and logistics, test strategies, test cases (procedure, data, expected result) and procedures for handling problems.`,
+::ask
+? Explain severity vs priority and give an example of low severity but high priority.
+= Severity is the impact of a defect on the application, priority is the urgency of fixing it. A misspelled company name on the home page breaks nothing but must be fixed immediately.
+? What does a test plan include?
+= Test objectives, schedule and logistics, test strategies, test cases (procedure, data, expected result) and procedures for handling problems.
+::`,
     },
     short: {
       ru: `- Bug report: ID, описание, версия, шаги, кто и когда, статус, severity, priority.
